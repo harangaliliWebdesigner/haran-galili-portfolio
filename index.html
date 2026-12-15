@@ -326,13 +326,12 @@
 
   // timeline
   const TL = [
-    ['Haran Galili Design', 'Freelance designer-developer', '2024 – now', 'Websites, brands and AI workflows for startups and businesses, from rebrand and UX/UI through Webflow build, launch and automation.'],
-    ['Chargeflow', 'Web & creative developer', '2025', 'Stabilised and then owned a complex Webflow marketing site; built Careers, Brand, Product and the Prevent experience with GSAP.'],
-    ['root.io', 'Web developer & motion designer', '2024', 'Interactive product demo platform and marketing pages for a cybersecurity startup.'],
-    ['Motion Array (Artlist)', 'Graphic curator', '2023 – 2024', 'Curated and edited a high-end graphics catalogue with the design team; set standards for consistency and quality.'],
-    ['OBA', 'Industrial & exhibition designer, maker', '2020 – 2022', 'Designed, modelled and built complex exhibitions and industrial pieces for museums and private clients.'],
+    ['Chargeflow', 'Marketing website designer & developer', 'May 2025 – Feb 2026', 'Stabilised and then owned a complex Webflow marketing site; built Careers, Brand, Product and the Prevent experience with GSAP. Site speed, SEO structure and scalable CMS.'],
+    ['root.io', 'Web designer & Webflow developer', 'Aug 2024 – Jan 2025', 'Led design and front-end development for root.io and open.root.io: design systems, complex interactive animation and an interactive product demo.'],
+    ['Freelance', 'Web designer & Webflow developer', 'Jan – Aug 2024', 'Branding, UX/UI and Webflow builds from concept to launch, including Nisha Gardens, FaceAI and Bidud 360.'],
+    ['Artlist / Motion Array', 'Graphics curator', 'Sep 2022 – Jan 2024', 'Curated and refined a premium graphics library with the design team.'],
+    ['OBA Industrial Design', 'Industrial & exhibition designer, maker', 'Jan 2020 – Aug 2022', 'Designed and fabricated complex industrial and exhibition displays for museums and private clients.'],
     ['Swipe', 'Team lead · Branding & marketing', '2017 – 2019', 'Led a build team at a solar-tech startup, then created its brand, pitch decks and marketing to help it raise funds.'],
-    ['Freelance', 'Graphic designer', '2014 – 2015', 'Presentations, logos, video clips and graphics for businesses and private clients.'],
     ['Nissim Porat', 'Furniture design intern', '2014 – 2015', 'Designed high-end custom furniture, public spaces and exhibitions with the artist Nissim Porat.']
   ];
   $('tl').innerHTML = TL.map(([a, r, y, d]) => `<li><span><b>${esc(a)}</b><em>${esc(r)}</em></span><span class="yr">${esc(y)}</span><small>${esc(d)}</small></li>`).join('');
@@ -343,7 +342,7 @@
   const tl = a => a.map(([n, i]) => `<span class="tool">${i.startsWith('img/') ? `<img src="${i}" alt="">` : `<i>${i}</i>`}${esc(n)}</span>`).join('');
   $('m1').innerHTML = $('m1b').innerHTML = tl(TOOLS);
   $('m2').innerHTML = $('m2b').innerHTML = tl(TOOLS2);
-  const LEARN = [['Google UX Design Professional Certificate','Coursera'],['Architecture & Interior Design Certificate','School of Management'],['Music mixing & synthesis','Muzik college'],['Responsive Real-World Websites with HTML & CSS','Jonas Schmedtmann'],['Advanced CSS and Sass','Jonas Schmedtmann'],['Complete Web Design: Figma to Webflow','Vako Shvili'],['Master Web Design in Photoshop','Cristian Doru Barin'],['Photoshop In-Depth','Chad Neuman']];
+  const LEARN = [['Innovative Web Design Certificate','Awwwards · 2025'],['Webflow Partner Certification','Webflow · 2024'],['Google UX Design Professional Certificate','Google · 2021 – 2023'],['Architecture & Interior Design Diploma','School of Management · 2017 – 2020'],['Music production studies','Muzik · 2015'],['Advanced CSS and Sass','Jonas Schmedtmann'],['Complete Web Design: Figma to Webflow','Vako Shvili'],['Responsive Real-World Websites with HTML & CSS','Jonas Schmedtmann']];
   $('learn').innerHTML = LEARN.map(([a, b]) => `<li><span>${esc(a)}</span><small>${esc(b)}</small></li>`).join('');
 
   // music reel
