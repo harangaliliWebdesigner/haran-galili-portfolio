@@ -182,6 +182,34 @@ window.PROJECTS = [
   ]
 },
 {
+  slug: "bonopro",
+  name: "BonoPro",
+  tag: "Brand language · UX/UI · Illustration",
+  line: "A light, playful brand for a philanthropy startup that made giving part of every online purchase.",
+  color: "#f684a2", ink: "dark", accent: "#17b8a0",
+  cover: "img/bonopro-cover.webp",
+  meta: { role: "Brand designer · UX/UI designer", scope: "Brand language, shop dashboard, landing page", launched: "Unreleased" },
+  blocks: [
+    { h: "Giving, at checkout", p: [
+      "BonoPro was a philanthropy startup with a simple idea: make donating as easy as shopping. Its add-on sat inside online shops, so a customer could add a small donation to a cause right at checkout, and the shop could see the good its customers were doing.",
+      "Charity is usually presented as heavy and serious. The founders wanted the opposite: giving that feels light, joyful and a little bit fun."] },
+    { imgs: ["img/bonopro-landing.webp"], cols: 1, caption: "Landing page: a donation step that lives inside the checkout" },
+    { h: "Building the brand language with the founders", p: [
+      "I worked closely with the founders to find a visual language for that lightness. We landed on hand-drawn hands as the brand's main character: a peace sign, an OK, a wave, each one a small gesture of doing good, drawn loose and expressive rather than corporate.",
+      "The copy follows the same spirit. Instead of reports, shops get little moments of celebration: \"OMG!\", \"YAY!\", \"Hmmmm…\""] },
+    { imgs: ["img/bonopro-banner-ranked.webp", "img/bonopro-banner-kittens.webp", "img/bonopro-banner-recycling.webp", "img/bonopro-banner-womens-day.webp"], cols: 2, caption: "In-app banners that turn data into good news and gentle nudges" },
+    { h: "Colour", p: ["A fresh teal for trust and calm, a warm pink for care, a sunny yellow for the hands and the joy, and a deep blue to keep the product grounded."] },
+    { palette: [["#17b8a0", "Teal: calm, trust"], ["#f684a2", "Pink: care, warmth"], ["#ffcd0a", "Yellow: joy, the hands"], ["#344d8f", "Deep blue: product, action"]] },
+    { h: "A dashboard that feels like good news", p: [
+      "For shop owners I designed a dashboard that makes impact easy to read: total donations, how the giving splits across causes, average donation per cart, where the shop ranks, and which cause to highlight next. Numbers that could feel dry show up with the same playful voice as the rest of the brand."] },
+    { imgs: ["img/bonopro-dashboard.webp"], cols: 1 },
+    { imgs: ["img/bonopro-landing-2.webp"], cols: 1, caption: "Landing page: bridging the gap between organisations, brands and consumers" },
+    { imgs: ["img/bonopro-signup.webp"], cols: 1, caption: "Sign-up modal: the hands follow you all the way in" },
+    { h: "Where it ended", p: [
+      "The startup didn't go ahead, for reasons that had nothing to do with the design work. The brand language stays one of my favourite projects: proof that a serious mission can still feel light."] }
+  ]
+},
+{
   slug: "swipe",
   name: "Swipe",
   tag: "Branding · Mini-app · Pitch materials",
