@@ -49,7 +49,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;paddin
 
 /* ---------- media fallback ---------- */
 .media{position:relative;overflow:hidden;background:var(--mist)}
-.media img{width:100%;height:100%;object-fit:cover;transition:transform .9s var(--ease)}
+.media img,.media video{width:100%;height:100%;object-fit:cover;display:block;transition:transform .9s var(--ease)}
 .chip{display:inline-flex;align-items:center;gap:8px;padding:7px 14px;border-radius:999px;font-size:14px;font-weight:600;background:var(--mist)}
 
 /* ---------- designed covers ---------- */

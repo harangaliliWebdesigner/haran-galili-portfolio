@@ -7,6 +7,7 @@
   /* ---------- covers: image, or a designed cover in the project colour ---------- */
   const PILLS = { chargeflow: ['Prevent', 'Careers', 'Brand', 'GSAP', 'ScrollTrigger', 'Webflow'] };
   window.cover = p => {
+    if (p.video) return `<video src="${esc(p.video)}" poster="${esc(p.poster || '')}" muted loop playsinline preload="metadata" aria-label="${esc(p.name)} preview" data-loop${p.fit === 'contain' ? ' style="object-fit:contain"' : ''}></video>`;
     if (p.cover) return `<img src="${esc(p.cover)}" alt="${esc(p.name)}" loading="lazy">`;
     const name = p.name.toLowerCase();
     const pills = (PILLS[p.slug] || []).map((t, i) => {
@@ -21,6 +22,7 @@
 
   /* TOTEM-style constellation: twinkling stars + a slowly turning wolf-like figure */
   window.paintCovers = () => {
+    window.watchVideos();
     document.querySelectorAll('canvas[data-stars]').forEach(cv => {
       const ctx = cv.getContext('2d'); let w, h, t = 0, raf;
       const bg = Array.from({ length: 140 }, () => [Math.random(), Math.random(), Math.random() * 1.4 + .3, Math.random() * 6]);
@@ -44,6 +46,13 @@
       io.observe(cv);
     });
   };
+
+  /* ---------- looping video previews: play while on screen ---------- */
+  const vidIO = new IntersectionObserver(es => es.forEach(e => {
+    const v = e.target;
+    if (e.isIntersecting && !reduce) { const pr = v.play(); if (pr) pr.catch(() => {}); } else v.pause();
+  }), { threshold: .15 });
+  window.watchVideos = () => document.querySelectorAll('video[data-loop]:not([data-w])').forEach(v => { v.dataset.w = 1; v.muted = true; vidIO.observe(v); });
 
   /* ---------- nav: hide on scroll down, show on scroll up; mark current section ---------- */
   const nav = document.getElementById('nav');

@@ -9,6 +9,9 @@
      ink      : "light" if text on that colour should be white.
      meta     : role / scope / launched.
      youtube  : optional YouTube id, shown as a video on the page.
+     video    : optional short muted MP4 (in /video) that loops on the
+                card instead of the cover; poster = its still frame;
+                fit: "contain" shows the whole frame (for videos on black).
      blocks   : the case study, in order. Types:
                 { h:"Heading", p:["paragraph", ...] }
                 { imgs:["img/a.webp", ...], cols:1|2|3, caption:"" }
@@ -26,8 +29,9 @@ window.PROJECTS = [
   name: "Chargeflow",
   tag: "SaaS marketing site · Webflow · GSAP",
   line: "Took over a complex, bug-heavy Webflow site, stabilised it, then built its most ambitious, animation-heavy pages.",
-  color: "#0d0d0d", ink: "light", accent: "#2cf51a",
+  color: "#000000", ink: "light", accent: "#2cf51a",
   cover: "", youtube: "W3CwyWPkSKQ",
+  video: "video/chargeflow.mp4", poster: "video/chargeflow-poster.jpg", fit: "contain",
   link: "https://www.chargeflow.io/",
   meta: { role: "Web developer · Creative developer · Motion", scope: "~30 pages", launched: "2025" },
   blocks: [
@@ -60,6 +64,7 @@ window.PROJECTS = [
   line: "An interactive demo platform that introduces a cybersecurity product, plus pages for its marketing site.",
   color: "#101a2e", ink: "light", accent: "#14d9ec",
   cover: "img/root-cover.webp", youtube: "eTS3XXvo6qo",
+  video: "video/root-io.mp4", poster: "video/root-io-poster.jpg",
   link: "https://root.io",
   meta: { role: "Web developer · Motion designer", scope: "~10 pages", launched: "2024" },
   blocks: [
