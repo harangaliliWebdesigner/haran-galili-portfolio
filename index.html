@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Haran Galili portfolio</title>
+<meta name="claude:search" content="A designer-developer's portfolio website with a giant lowercase wordmark, colourful sticky-note services, a grid of project case studies, a résumé timeline, a toolkit and a contact footer with floating cut-out heads. Black, white, neon green, mustard and cyan, set in one bold geometric sans. Similar to a freelance studio or creative developer portfolio.">
+<meta name="description" content="Haran Galili designs and builds distinctive websites and brands, and puts practical AI to work for businesses.">
+<link rel="icon" href="img/head-4.webp">
+<link rel="preload" href="fonts/Satoshi-Variable.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="stylesheet" href="assets/style.css">
+<script>document.documentElement.classList.add('js')</script>
+</head>
+<body>
+
+<header class="nav" id="nav">
+  <div class="wrap">
+    <a class="logo" href="#top" aria-label="Home">harangalili<b>.</b></a>
+    <nav class="pill" aria-label="Main">
+      <a href="#work">work</a><a href="#services" class="hide-s">services</a><a href="#about">about</a><a href="#contact">contact</a>
+    </nav>
+  </div>
+</header>
+
+<style>
+.hero{background:var(--ink);color:#fff;border-radius:0 0 var(--r) var(--r);padding-top:130px;padding-bottom:0;overflow:hidden}
+.mark{font-size:clamp(44px,13.4vw,210px);line-height:.86;letter-spacing:-.055em;font-weight:900}
+.mark .suf{display:block;color:var(--green);min-height:.9em}
+.mark .suf::after{content:"";display:inline-block;width:.06em;height:.72em;margin-left:.04em;background:currentColor;vertical-align:-.02em;animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.hero-row{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(32px,6vw,96px);align-items:end;margin-top:clamp(36px,5vw,64px)}
+.hero h1{font-size:clamp(30px,3.6vw,52px);max-width:15em}
+.hero .sub{color:#bdbcb6;font-size:clamp(17px,1.5vw,20px);max-width:33em;margin:22px 0 34px}
+.cta{display:flex;flex-wrap:wrap;gap:12px}
+.portrait{position:relative;justify-self:end;width:min(100%,400px);margin-bottom:-28px}
+.portrait .media{aspect-ratio:4/5;border-radius:22px;transform:rotate(2.5deg);transition:transform .6s var(--ease);background:#1d1d1d}
+.portrait:hover .media{transform:rotate(0) scale(1.02)}
+.badge{position:absolute;left:-46px;top:28px;width:120px;height:120px;border-radius:50%;background:var(--mustard);color:var(--ink);display:grid;place-items:center;box-shadow:0 10px 30px #0006}
+.badge svg{position:absolute;inset:0;animation:spin 14s linear infinite}
+.badge b{font-size:30px}
+@keyframes spin{to{transform:rotate(1turn)}}
+.ticker{margin-top:clamp(60px,7vw,96px);border-top:1px solid #ffffff1f;overflow:hidden;white-space:nowrap;padding:22px 0;color:#8d8c87;font-weight:700;font-size:clamp(18px,2vw,26px)}
+.ticker div{display:inline-flex;gap:48px;padding-right:48px;animation:tick 38s linear infinite}
+.ticker span::before{content:"✳";color:var(--green);margin-right:48px;font-size:.8em}
+.ticker:hover div{animation-play-state:paused}
+@keyframes tick{to{transform:translateX(-100%)}}
+@media(max-width:820px){.hero-row{grid-template-columns:minmax(0,1fr)}.portrait{justify-self:start;width:min(78%,340px);margin:24px 0 0 40px}.badge{left:-40px;width:100px;height:100px}}
+</style>
+<section class="hero" id="top">
+  <div class="wrap">
+    <p class="mark" aria-label="harangalili.webdesigner">harangalili<span class="suf" id="suf">.webdesigner</span></p>
+    <div class="hero-row">
+      <div>
+        <h1>I help businesses look sharp and work smarter.</h1>
+        <p class="sub">Distinctive websites, brands and interactive experiences, designed and built by one senior designer-developer. Now with practical AI workflows on the inside.</p>
+        <div class="cta">
+          <a class="btn solid magnet" href="https://wa.me/972524572048">Work with me <span class="arr">→</span></a>
+          <a class="btn line on-dark magnet" href="#work">See projects</a>
+        </div>
+      </div>
+      <div class="portrait">
+        <div class="media"><img src="img/portrait.webp" alt="Haran Galili" width="1186" height="1162" fetchpriority="high"></div>
+        <div class="badge" aria-label="Available for new projects">
+          <svg viewBox="0 0 120 120" aria-hidden="true"><defs><path id="c" d="M60,60 m-44,0 a44,44 0 1,1 88,0 a44,44 0 1,1 -88,0"/></defs><text font-size="12.5" font-weight="700" letter-spacing="2.2"><textPath href="#c">AVAILABLE FOR PROJECTS · AVAILABLE FOR PROJECTS ·</textPath></text></svg>
+          <b>✳</b>
+        </div>
+      </div>
+    </div>
+    <div class="ticker" aria-hidden="true"><div id="tick"></div><div id="tick2"></div></div>
+  </div>
+</section>
+
+<style>
+.svc .head{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap;margin-bottom:clamp(40px,5vw,72px)}
+.svc h2,.work h2,.tools h2,.music h2{font-size:clamp(40px,5.6vw,84px)}
+.svc .head p{max-width:26em;color:var(--soft)}
+.notes{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(14px,1.8vw,24px);align-items:start}
+.note{padding:28px 26px 30px;min-height:330px;display:flex;flex-direction:column;transition:transform .5s var(--ease),box-shadow .5s var(--ease)}
+.note:nth-child(1){background:var(--green);transform:rotate(-2deg)}
+.note:nth-child(2){background:var(--mustard);transform:rotate(1.5deg) translateY(36px)}
+.note:nth-child(3){background:var(--cyan);transform:rotate(-1deg) translateY(8px)}
+.note:nth-child(4){background:var(--ink);color:#fff;transform:rotate(2deg) translateY(44px)}
+.note:hover{transform:rotate(0) translateY(-6px);box-shadow:0 24px 48px #0002}
+.note h3{font-size:26px;margin-bottom:14px}
+.note p{font-size:16px}
+.note p::first-letter{float:left;font-size:4.2em;line-height:.8;font-weight:900;margin:4px 8px 0 0}
+.note:nth-child(4) p::first-letter{color:var(--green)}
+.note .tag{margin-top:auto;padding-top:22px;font-weight:700;font-size:14px}
+.svc .after{margin-top:clamp(70px,8vw,110px);font-size:18px;color:var(--soft)}
+.svc .after a{color:var(--ink)}
+@media(max-width:1000px){.notes{grid-template-columns:repeat(2,minmax(0,1fr))}.note{min-height:280px}}
+@media(max-width:560px){.notes{grid-template-columns:minmax(0,1fr)}.note:nth-child(n){transform:rotate(0)}}
+</style>
+<section class="band svc" id="services">
+  <div class="wrap">
+    <div class="head rv">
+      <h2>What I do</h2>
+      <p>One person from first sketch to live site: design taste, the skills to build it, and no hand-offs in between.</p>
+    </div>
+    <div class="notes">
+      <article class="note"><h3>Signature websites</h3><p>Websites that look like you and sell like your best salesperson. Strategy, UX/UI, Webflow or code, animation and launch.</p><span class="tag">2–6 weeks</span></article>
+      <article class="note"><h3>Launch sprint</h3><p>A sharp landing page for a launch, campaign or new offer, designed, built and live in about a week.</p><span class="tag">About 1 week</span></article>
+      <article class="note"><h3>Website rescue</h3><p>Stuck at 80%? I finish the last 20%: bugs, responsiveness, performance and the polish that makes it feel premium.</p><span class="tag">Like I did for Chargeflow</span></article>
+      <article class="note"><h3>AI &amp; automation</h3><p>Practical AI where it saves real hours: smart forms, lead routing, content workflows, and AI-assisted builds.</p><span class="tag">New · see TOTEM</span></article>
+    </div>
+    <p class="after rv">Running a studio or agency? I also work white-label as your design-and-build partner. <a class="link" href="#contact">Let's talk</a></p>
+  </div>
+</section>
+
+<style>
+.work{background:var(--mist);border-radius:var(--r)}
+.work .head{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap;margin-bottom:clamp(36px,5vw,64px)}
+.work .head p{color:var(--soft);max-width:24em}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(40px,5vw,72px) clamp(20px,2.6vw,36px)}
+.card{display:flex;flex-direction:column;gap:18px;cursor:none}
+.card.big{grid-column:1/-1}
+.card .media{aspect-ratio:16/11;border-radius:22px;background:var(--c)}
+.card.big .media{aspect-ratio:16/8}
+.card:hover .media img{transform:scale(1.045)}
+.card .row{display:flex;justify-content:space-between;align-items:baseline;gap:16px;flex-wrap:wrap}
+.card h3{font-size:clamp(28px,3vw,40px)}
+.card .yr{color:var(--soft);font-weight:600;font-size:15px}
+.card p{color:var(--soft);max-width:36em}
+.card .tags{display:flex;flex-wrap:wrap;gap:8px}
+.card .chip{background:#fff}
+.cursor{position:fixed;left:0;top:0;z-index:60;width:96px;height:96px;margin:-48px 0 0 -48px;border-radius:50%;background:var(--green);color:var(--ink);display:grid;place-items:center;font-weight:800;font-size:15px;pointer-events:none;transform:scale(0);transition:transform .35s var(--ease)}
+.cursor.on{transform:scale(1)}
+@media(max-width:760px){.grid{grid-template-columns:minmax(0,1fr)}.card.big .media{aspect-ratio:16/11}.card{cursor:pointer}}
+@media(hover:none){.card{cursor:pointer}.cursor{display:none}}
+</style>
+<section class="band work" id="work">
+  <div class="wrap">
+    <div class="head rv">
+      <h2>Selected work</h2>
+      <p>Marketing sites, products and brands, from early ideas to sites that are live and selling.</p>
+    </div>
+    <div class="grid" id="grid"></div>
+  </div>
+  <div class="cursor" id="cursor" aria-hidden="true">View</div>
+</section>
+
+<style>
+.colors{text-align:center;overflow:hidden}
+.colors .big{color:var(--ink);margin:0;font-size:clamp(56px,12vw,200px);font-weight:900;letter-spacing:-.06em;line-height:.95;display:flex;flex-wrap:wrap;justify-content:center;gap:0 .18em}
+.colors .big span{padding:0 .08em;border-radius:.12em;transition:background .35s,color .35s,transform .45s var(--ease)}
+.colors .big span.on{background:var(--hl);transform:rotate(var(--rot))}
+.colors p.rv{max-width:34em;margin:clamp(28px,4vw,48px) auto 0;font-size:clamp(18px,1.6vw,21px);color:var(--soft)}
+</style>
+<section class="band colors" aria-label="Show your true colors">
+  <div class="wrap">
+    <p class="big" id="tc"><span style="--hl:var(--green);--rot:-2deg">show</span><span style="--hl:var(--mustard);--rot:1.5deg">your</span><span style="--hl:var(--cyan);--rot:-1deg">true</span><span style="--hl:#ff4f9a;--rot:2deg">colors</span></p>
+    <p class="rv">That's been the idea behind my work from day one: interfaces that help people and businesses show what makes them different, not another template.</p>
+  </div>
+</section>
+
+<style>
+.about{background:var(--ink);color:#fff;border-radius:var(--r)}
+.about .cols{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(40px,6vw,100px)}
+.about h2{font-size:clamp(40px,5.2vw,76px)}
+.about .intro p{color:#c9c8c2;font-size:18px;margin-top:22px;max-width:30em}
+.about .intro .cta{margin-top:34px}
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:40px}
+.facts div{border:1px solid #ffffff24;border-radius:18px;padding:18px}
+.facts b{display:block;font-size:clamp(30px,3vw,42px);font-weight:900;letter-spacing:-.04em;color:var(--green)}
+.facts span{color:#a6a5a0;font-size:14px}
+.tl{list-style:none;margin:0;padding:0;border-top:1px solid #ffffff30}
+.tl li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 18px;padding:20px 0 20px 0;border-bottom:1px solid #ffffff1f;transition:padding .4s var(--ease),background .4s}
+.tl li:hover{padding-left:16px;background:linear-gradient(90deg,#ffffff0d,transparent)}
+.tl b{font-size:20px;font-weight:700}
+.tl em{font-style:normal;color:var(--green);font-size:15px;display:block}
+.tl small{grid-column:1/-1;color:#a6a5a0;font-size:15px;max-width:44em}
+.tl .yr{color:#a6a5a0;font-size:15px;white-space:nowrap}
+@media(max-width:900px){.about .cols{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band about" id="about">
+  <div class="wrap cols">
+    <div class="intro rv">
+      <h2>Designer who builds.</h2>
+      <p>I'm Haran Galili, a senior web designer and developer based in Israel. For over ten years I've designed and made things, from furniture and museum exhibitions to brands, apps and marketing websites for tech companies.</p>
+      <p>Clients get one person who cares about how it looks <em>and</em> how it works: UX/UI, Webflow and front-end development, GSAP motion, and now AI-assisted building and automation. I work in a personal, step-by-step way, so the result fits your taste and where the web is going.</p>
+      <div class="facts">
+        <div><b>10+</b><span>years designing &amp; making</span></div>
+        <div><b>9</b><span>featured projects</span></div>
+        <div><b>48</b><span>3D models built with AI</span></div>
+      </div>
+      <div class="cta"><a class="btn line on-dark magnet" href="documents/Haran-Galili-CV.pdf">Download CV <span class="arr">↓</span></a></div>
+    </div>
+    <ol class="tl rv" id="tl"></ol>
+  </div>
+</section>
+
+<style>
+.tools .head{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap;margin-bottom:40px}
+.tools .head p{color:var(--soft);max-width:24em}
+.marq{display:flex;overflow:hidden;padding-block:8px;mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+.marq div{flex:none;display:flex;gap:12px;padding-right:12px;white-space:nowrap;animation:tick 46s linear infinite}
+.marq.rev div{animation-direction:reverse}
+.marq:hover div{animation-play-state:paused}
+.tool{display:inline-flex;align-items:center;gap:12px;padding:12px 22px 12px 12px;border-radius:999px;background:var(--mist);font-weight:700;font-size:18px;transition:background .3s,transform .3s var(--ease)}
+.tool:hover{background:var(--green);transform:translateY(-3px)}
+.tool img,.tool i{width:36px;height:36px;border-radius:50%;object-fit:contain;background:#fff;padding:5px;display:grid;place-items:center;font-style:normal;font-size:16px}
+.learn{padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:0 40px;margin-top:clamp(48px,6vw,80px);border-top:2px solid var(--ink)}
+.learn li{list-style:none;display:flex;flex-direction:column;gap:2px;padding:16px 0;font-weight:600;border-bottom:1px solid var(--line)}
+.learn small{color:var(--soft);font-weight:400;font-size:15px}
+.learn-h{font-size:22px;margin-top:clamp(48px,6vw,80px);margin-bottom:-28px}
+</style>
+<section class="band tools" id="toolkit">
+  <div class="wrap">
+    <div class="head rv">
+      <h2>Toolkit</h2>
+      <p>The tools change. The craft stays: good taste, clean builds, and motion that means something.</p>
+    </div>
+  </div>
+  <div class="marq"><div id="m1"></div><div id="m1b"></div></div>
+  <div class="marq rev"><div id="m2"></div><div id="m2b"></div></div>
+  <div class="wrap">
+    <h3 class="learn-h">Learning</h3>
+    <ul class="learn" id="learn"></ul>
+  </div>
+</section>
+
+<style>
+.music{padding-top:0}
+.music .head{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap;margin-bottom:28px}
+.music h2{font-size:clamp(32px,3.6vw,52px)}
+.music .head p{color:var(--soft);margin-top:12px}
+.reel{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:var(--gut);padding:4px var(--gut) 16px;scrollbar-width:thin}
+.reel a{flex:0 0 clamp(250px,28vw,380px);scroll-snap-align:start}
+.reel .media{aspect-ratio:16/9;border-radius:16px;background:#151515}
+.reel a:hover img{transform:scale(1.05)}
+.play{position:absolute;inset:0;display:grid;place-items:center}
+.play::before{content:"";width:58px;height:58px;border-radius:50%;background:#fffffff0;transition:transform .35s var(--ease)}
+.play::after{content:"";position:absolute;border-left:16px solid var(--ink);border-block:10px solid transparent;margin-left:5px}
+.reel a:hover .play::before{transform:scale(1.15);background:var(--green)}
+.reel span.t{display:block;margin-top:10px;font-weight:600}
+.reel-nav{display:flex;gap:8px}
+.reel-nav button{width:48px;height:48px;border-radius:50%;background:var(--mist);font-size:20px;transition:background .25s}
+.reel-nav button:hover{background:var(--green)}
+</style>
+<section class="band music" id="music">
+  <div class="wrap">
+    <div class="head rv">
+      <div><h2>Side work: music &amp; soundtracks</h2><p>I also compose and mix music for video.</p></div>
+      <div class="reel-nav"><button id="rp" aria-label="Previous">←</button><button id="rn" aria-label="Next">→</button></div>
+    </div>
+  </div>
+  <div class="reel" id="reel"></div>
+</section>
+
+<style>
+.foot{background:var(--cyan);border-radius:var(--r) var(--r) 0 0;position:relative;overflow:hidden;padding-bottom:0}
+.foot h2{font-size:clamp(44px,7vw,112px);max-width:9.5em;position:relative;z-index:2}
+.foot .lead{font-size:clamp(18px,1.6vw,21px);max-width:30em;margin:24px 0 40px;position:relative;z-index:2}
+.reach{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:14px;max-width:820px;position:relative;z-index:2}
+.reach a,.reach button{display:flex;flex-direction:column;align-items:flex-start;text-align:left;padding:22px 24px;border-radius:20px;background:#ffffff73;backdrop-filter:blur(6px);transition:background .3s,transform .4s var(--ease)}
+.reach a:hover,.reach button:hover{background:#fff;transform:translateY(-4px)}
+.reach .main{background:var(--ink);color:#fff}
+.reach .main:hover{background:var(--ink)}
+.reach small{font-size:14px;opacity:.7}
+.reach b{font-size:clamp(18px,1.8vw,22px);overflow-wrap:anywhere}
+.social{display:flex;gap:8px;margin-top:22px;flex-wrap:wrap;position:relative;z-index:2}
+.social a{padding:10px 16px;border-radius:999px;box-shadow:inset 0 0 0 1.5px var(--ink);font-weight:700;font-size:15px;transition:background .3s,color .3s}
+.social a:hover{background:var(--ink);color:var(--cyan)}
+.heads img{position:absolute;width:clamp(90px,12vw,190px);z-index:1;filter:grayscale(1) contrast(1.1);transition:transform .8s var(--ease)}
+.heads img:nth-child(1){right:6%;top:12%;animation:bob 7s ease-in-out infinite}
+.heads img:nth-child(2){right:26%;top:30%;width:clamp(70px,9vw,140px);animation:bob 8s ease-in-out -2s infinite}
+.heads img:nth-child(3){right:4%;top:52%;width:clamp(80px,10vw,160px);animation:bob 9s ease-in-out -4s infinite}
+@keyframes bob{50%{translate:0 -16px;rotate:4deg}}
+.giant{font-size:clamp(70px,17.5vw,290px);font-weight:900;letter-spacing:-.06em;line-height:.8;color:#ffffff59;margin-top:clamp(60px,8vw,110px);white-space:nowrap;transform:translateY(12%)}
+.legal{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:14px;padding:18px 0;border-top:1px solid #0b0b0b26;position:relative;z-index:2}
+@media(max-width:700px){.heads img:nth-child(2){display:none}.heads img{opacity:.55}}
+</style>
+<footer class="band foot" id="contact">
+  <div class="heads" id="heads" aria-hidden="true"><img src="img/head-1.webp" alt=""><img src="img/head-2.webp" alt=""><img src="img/head-3.webp" alt=""></div>
+  <div class="wrap">
+    <h2>Got a project? Let's make it stand out.</h2>
+    <p class="lead">Tell me what you're building and where you're stuck. I'll reply within a day with honest next steps.</p>
+    <div class="reach">
+      <a class="main" href="https://wa.me/972524572048"><small>WhatsApp, fastest</small><b>+972 52-457-2048</b></a>
+      <button id="copy" type="button" data-email="harangalilidesign@gmail.com"><small id="copyl">Email, click to copy</small><b>harangalilidesign@gmail.com</b></button>
+    </div>
+    <div class="social">
+      <a href="https://www.linkedin.com/in/harangalilixyz/">LinkedIn</a>
+      <a href="https://www.instagram.com/harangalili/">Instagram</a>
+      <a href="https://www.facebook.com/haran.galili/">Facebook</a>
+    </div>
+    <p class="giant" aria-hidden="true">harangalili</p>
+    <div class="legal"><span>© <span id="yr"></span> Haran Galili · Webflow &amp; web design, Israel</span><a class="link" href="#top">Back to top ↑</a></div>
+  </div>
+</footer>
+
+<script src="assets/data.js"></script>
+<script src="assets/main.js"></script>
+<script>
+{
+  const P = window.PROJECTS, esc = window.esc, $ = id => document.getElementById(id);
+
+  // hero ticker
+  const t = P.map(p => `<span>${esc(p.name)}</span>`).join('');
+  $('tick').innerHTML = t; $('tick2').innerHTML = t;
+
+  // typed suffix
+  const words = ['.webdesigner', '.developer', '.ai builder', '.motion maker'], suf = $('suf');
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    let w = 0, i = words[0].length, del = true;
+    const step = () => {
+      const word = words[w];
+      i += del ? -1 : 1; suf.textContent = word.slice(0, i);
+      let d = del ? 45 : 85;
+      if (!del && i === word.length) { del = true; d = 2200; }
+      else if (del && i <= 1) { del = false; w = (w + 1) % words.length; }
+      setTimeout(step, d);
+    };
+    setTimeout(step, 2600);
+  }
+
+  // project grid
+  $('grid').innerHTML = P.map((p, n) => `
+    <a class="card rv ${n < 3 ? 'big' : ''}" href="project.html#${esc(p.slug)}" style="--c:${esc(p.color)}">
+      <div class="media">${window.cover(p)}</div>
+      <div class="row"><h3>${esc(p.name)}</h3><span class="yr">${esc(p.meta.launched)}</span></div>
+      <p>${esc(p.line)}</p>
+      <div class="tags">${p.tag.split(' · ').map(x => `<span class="chip">${esc(x)}</span>`).join('')}</div>
+    </a>`).join('');
+  window.paintCovers();
+
+  // timeline
+  const TL = [
+    ['Haran Galili Design', 'Freelance designer-developer', '2024 – now', 'Websites, brands and AI workflows for startups and businesses, from rebrand and UX/UI through Webflow build, launch and automation.'],
+    ['Chargeflow', 'Web & creative developer', '2025', 'Stabilised and then owned a complex Webflow marketing site; built Careers, Brand, Product and the Prevent experience with GSAP.'],
+    ['root.io', 'Web developer & motion designer', '2024', 'Interactive product demo platform and marketing pages for a cybersecurity startup.'],
+    ['Motion Array (Artlist)', 'Graphic curator', '2023 – 2024', 'Curated and edited a high-end graphics catalogue with the design team; set standards for consistency and quality.'],
+    ['OBA', 'Industrial & exhibition designer, maker', '2020 – 2022', 'Designed, modelled and built complex exhibitions and industrial pieces for museums and private clients.'],
+    ['Swipe', 'Team lead · Branding & marketing', '2017 – 2019', 'Led a build team at a solar-tech startup, then created its brand, pitch decks and marketing to help it raise funds.'],
+    ['Freelance', 'Graphic designer', '2014 – 2015', 'Presentations, logos, video clips and graphics for businesses and private clients.'],
+    ['Nissim Porat', 'Furniture design intern', '2014 – 2015', 'Designed high-end custom furniture, public spaces and exhibitions with the artist Nissim Porat.']
+  ];
+  $('tl').innerHTML = TL.map(([a, r, y, d]) => `<li><span><b>${esc(a)}</b><em>${esc(r)}</em></span><span class="yr">${esc(y)}</span><small>${esc(d)}</small></li>`).join('');
+
+  // toolkit
+  const TOOLS = [['Figma','img/tool-figma.webp'],['Webflow','img/tool-webflow.webp'],['GSAP','✦'],['HTML','img/tool-html.webp'],['CSS','img/tool-css.webp'],['JavaScript','img/tool-js.webp'],['Three.js','△'],['Claude + MCP','✳']];
+  const TOOLS2 = [['Make','◎'],['Zapier','⚡'],['Memberstack','◐'],['Photoshop','img/tool-photoshop.webp'],['Illustrator','img/tool-illustrator.webp'],['Midjourney','img/tool-midjourney.webp'],['3D modelling','◇'],['Video editing','▶']];
+  const tl = a => a.map(([n, i]) => `<span class="tool">${i.startsWith('img/') ? `<img src="${i}" alt="">` : `<i>${i}</i>`}${esc(n)}</span>`).join('');
+  $('m1').innerHTML = $('m1b').innerHTML = tl(TOOLS);
+  $('m2').innerHTML = $('m2b').innerHTML = tl(TOOLS2);
+  const LEARN = [['Google UX Design Professional Certificate','Coursera'],['Architecture & Interior Design Certificate','School of Management'],['Music mixing & synthesis','Muzik college'],['Responsive Real-World Websites with HTML & CSS','Jonas Schmedtmann'],['Advanced CSS and Sass','Jonas Schmedtmann'],['Complete Web Design: Figma to Webflow','Vako Shvili'],['Master Web Design in Photoshop','Cristian Doru Barin'],['Photoshop In-Depth','Chad Neuman']];
+  $('learn').innerHTML = LEARN.map(([a, b]) => `<li><span>${esc(a)}</span><small>${esc(b)}</small></li>`).join('');
+
+  // music reel
+  $('reel').innerHTML = window.MUSIC.map((id, n) => {
+    const vimeo = id.startsWith('vimeo:'), v = id.replace('vimeo:', '');
+    const url = vimeo ? `https://vimeo.com/${v}` : `https://www.youtube.com/watch?v=${v}`;
+    const th = vimeo ? '' : `<img src="https://i.ytimg.com/vi/${v}/hqdefault.jpg" alt="" loading="lazy">`;
+    return `<a href="${url}" target="_blank" rel="noopener"><div class="media">${th}<span class="play"></span></div><span class="t">Soundtrack ${n + 1}</span></a>`;
+  }).join('');
+  const reel = $('reel'), by = d => reel.scrollBy({ left: d * reel.clientWidth * .8, behavior: 'smooth' });
+  $('rp').onclick = () => by(-1); $('rn').onclick = () => by(1);
+
+  // "show your true colors" cycle
+  const tc = [...$('tc').children]; let k = 0;
+  const cyc = () => { tc.forEach((s, i) => s.classList.toggle('on', i === k)); k = (k + 1) % tc.length; };
+  cyc(); setInterval(cyc, 1400);
+  tc.forEach((s, i) => s.addEventListener('mouseenter', () => { k = i; cyc(); }));
+
+  // view cursor over cards
+  const cur = $('cursor');
+  if (matchMedia('(hover:hover)').matches) {
+    document.addEventListener('pointermove', e => { cur.style.translate = `${e.clientX}px ${e.clientY}px`; });
+    $('grid').addEventListener('pointerover', e => cur.classList.toggle('on', !!e.target.closest('.card')));
+    $('grid').addEventListener('pointerleave', () => cur.classList.remove('on'));
+  }
+
+  // heads follow the pointer a little
+  const heads = [...$('heads').children], foot = $('contact');
+  foot.addEventListener('pointermove', e => {
+    const r = foot.getBoundingClientRect(), x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5;
+    heads.forEach((h, i) => h.style.transform = `translate(${x * (18 + i * 14)}px,${y * (14 + i * 10)}px)`);
+  });
+
+  // copy email
+  $('copy').addEventListener('click', async () => {
+    const em = $('copy').dataset.email, l = $('copyl');
+    try { await navigator.clipboard.writeText(em); l.textContent = 'Copied ✓'; }
+    catch { location.href = 'mailto:' + em; }
+    setTimeout(() => l.textContent = 'Email, click to copy', 2200);
+  });
+
+  $('yr').textContent = new Date().getFullYear();
+}
+</script>
+</body>
+</html>
