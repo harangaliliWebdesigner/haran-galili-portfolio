@@ -31,7 +31,7 @@
 .blk ul{margin:0;padding:0;list-style:none;display:grid;gap:10px}
 .blk li{padding-left:30px;position:relative}
 .blk li::before{content:"";position:absolute;left:0;top:.55em;width:14px;height:14px;border-radius:50%;background:var(--a2)}
-.gal{margin:0;display:grid;gap:clamp(12px,1.6vw,20px);grid-template-columns:repeat(var(--n),minmax(0,1fr))}
+.gal{margin:0;display:grid;align-items:start;gap:clamp(12px,1.6vw,20px);grid-template-columns:repeat(var(--n),minmax(0,1fr))}
 .gal .media{border-radius:18px;background:var(--mist)}
 .gal .media img{height:auto;cursor:zoom-in}
 .gal figcaption,.vid figcaption{grid-column:1/-1;color:var(--soft);font-size:15px}
@@ -100,7 +100,8 @@
 
   const block = (b, p) => {
     if (b.imgs) return `<figure class="gal rv" style="--n:${b.cols || b.imgs.length}" >${b.imgs.map(u => `<div class="media"><img src="${esc(u)}" alt="${esc(p.name)}" loading="lazy"></div>`).join('')}${b.caption ? `<figcaption>${esc(b.caption)}</figcaption>` : ''}</figure>`;
-    if (b.video) return `<div class="rv">${window.video(b.video, '', b.caption)}</div>`;
+    if (b.loop) return `<figure class="gal rv" style="--n:1"><div class="media"><video src="${esc(b.loop)}" poster="${esc(b.poster || '')}" muted loop playsinline preload="metadata" data-loop aria-label="${esc(p.name)} site walkthrough"></video></div>${b.caption ? `<figcaption>${esc(b.caption)}</figcaption>` : ''}</figure>`;
+    if (b.video) return `<div class="rv">${window.video(b.video, b.poster || '', b.caption)}</div>`;
     if (b.pull) return `<p class="pull rv">${esc(b.pull)}</p>`;
     if (b.stats) return `<div class="blk rv"><h2>${esc(b.h || '')}</h2><div class="stats">${b.stats.map(([n, l]) => `<div><b>${esc(n)}</b>${esc(l)}</div>`).join('')}</div></div>`;
     if (b.quotes) return `<div class="blk rv"><h2>${esc(b.h || '')}</h2><div class="quotes">${b.quotes.map(([q, n, r]) => `<blockquote>${esc(q)}<cite><b>${esc(n)}</b>${esc(r)}</cite></blockquote>`).join('')}</div></div>`;

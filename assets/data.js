@@ -19,7 +19,8 @@
                 { quotes:[["“quote”","name","role"], ...] }
                 { palette:[["#hex","label"], ...] }
                 { list:["item", ...] }
-                { video:"youtubeId", caption:"" }
+                { video:"youtubeId", poster:"img.jpg", caption:"" }
+                { loop:"video/x.mp4", poster:"video/x.jpg", caption:"" }
                 { pull:"A pull quote" }
 ================================================================= */
 
@@ -28,30 +29,33 @@ window.PROJECTS = [
   slug: "chargeflow",
   name: "Chargeflow",
   tag: "SaaS marketing site · Webflow · GSAP",
-  line: "Took over a complex, bug-heavy Webflow site, stabilised it, then built its most ambitious, animation-heavy pages.",
+  line: "Took over a complex, bug-heavy Webflow site, stabilised it, then built and shipped its most ambitious, animation-heavy pages.",
   color: "#000000", ink: "light", accent: "#2cf51a",
   cover: "", youtube: "W3CwyWPkSKQ",
   video: "video/chargeflow.mp4", poster: "video/chargeflow-poster.jpg", fit: "contain",
   link: "https://www.chargeflow.io/",
-  meta: { role: "Web developer · Creative developer · Motion", scope: "~30 pages", launched: "2025" },
+  meta: { role: "Web developer · Creative developer · Motion", scope: "~30 pages", launched: "May 2025 – Feb 2026" },
   blocks: [
     { h: "Building a complex SaaS marketing experience", p: [
-      "Chargeflow helps businesses recover revenue lost to payment disputes and chargebacks.",
+      "Chargeflow helps e-commerce businesses recover revenue lost to payment disputes and chargebacks.",
       "I joined after its marketing site had gone through a long, highly iterative build with an established agency. The result was a sophisticated but increasingly fragile Webflow project: layers of custom code, interactions and functionality, and a long list of bugs and inconsistencies.",
-      "My first job was to get under the hood. I traced how the components and interactions fit together, found the sources of the issues, and systematically fixed and stabilised the site. From there my role grew into ongoing ownership: new pages and experiences, complex interactions, animation, and the systems behind Chargeflow's marketing operation."] },
+      "My first job was to get under the hood. I traced how the components and interactions fit together, found the sources of the issues, and systematically fixed and stabilised the site. From there my role grew into ongoing ownership of the website's development."] },
+    { h: "Pages I built and shipped", p: [
+      "I usually worked from designs by Chargeflow's design team and owned everything after the static frame: development, interaction, motion and the plumbing behind it."] },
+    { imgs: ["img/cf-og-prevent.webp", "img/cf-og-careers.webp", "img/cf-og-brand.webp", "img/cf-og-automation.webp", "img/cf-og-alerts.webp", "img/cf-og-demo.webp", "img/cf-og-integration.webp", "img/cf-og-security.webp", "img/cf-og-customers.webp"], cols: 3, caption: "A selection of the product, campaign and company pages" },
     { h: "My role", list: [
-      "Developing and maintaining a complex Webflow environment",
-      "Reverse-engineering and debugging an inherited codebase",
-      "Building new pages from concept through launch, including Careers, Brand and key Product pages",
-      "Custom interactions and animation with GSAP and ScrollTrigger",
-      "Reusable components and CMS-driven experiences",
-      "Connecting forms, tracking, CRM and automation workflows"] },
-    { h: "From static design to a living experience", p: [
-      "A big part of the work was turning visual concepts into experiences that respond, move and behave: how an element enters the viewport, how a section reacts to scroll, how interactions hold up across breakpoints, and how to make ambitious ideas work in a real production environment."] },
+      "Product and marketing pages: Careers, Pricing, Swag, campaign pages, webinar templates and a knowledge centre",
+      "Interactive experiences with JavaScript, GSAP, Lottie and Three.js, including a 3D experience on the Prevent page with a fallback",
+      "A multi-step quiz on the Automation page, UTM handling, and lead flows connected through Make and HubSpot",
+      "GA4 events, form behaviour and duplicate-submission prevention",
+      "Reverse-engineering, debugging and maintaining a live, complex Webflow environment",
+      "Responsive QA and working across design, marketing, development and operations"] },
     { h: "Prevent", p: [
-      "One of the larger initiatives was Prevent, a product marketing experience that combined detailed product storytelling with custom interactions, animation and marketing functionality. I owned the Webflow implementation, interactions and animation, working closely with the wider team through many iterations."] },
-    { video: "eW_7JDNOe84", caption: "Making of the Black Friday campaign page" },
-    { h: "The stack", p: ["Webflow · JavaScript · GSAP · ScrollTrigger · Webflow CMS · Make · APIs · Google Tag Manager · CRM integrations · Analytics"] },
+      "One of the larger initiatives was Prevent, a product marketing experience combining detailed product storytelling with custom interactions, animation and marketing functionality. I owned the Webflow implementation, interactions and animation through many iterations."] },
+    { video: "eW_7JDNOe84", poster: "video/cf-blackfriday-poster.jpg", caption: "Making of the Black Friday campaign page" },
+    { h: "Swag page", p: ["A playful page for Chargeflow's merch: product shots that float, react and open in a lightbox."] },
+    { imgs: ["img/cf-swag-glove.webp", "img/cf-swag-keychain.webp"], cols: 2 },
+    { h: "The stack", p: ["Webflow · JavaScript · GSAP · ScrollTrigger · Lottie · Three.js · Webflow CMS · Make · HubSpot · Google Tag Manager · GA4"] },
     { pull: "Reverse engineering → Stabilisation → Development → Motion & interaction → Automation → Launch" },
     { h: "The outcome", p: [
       "A website that had become hard to maintain turned into a platform that could keep evolving with the business, with me taking increasing ownership of its technical execution and ongoing development."] }
@@ -60,18 +64,32 @@ window.PROJECTS = [
 {
   slug: "root-io",
   name: "root.io",
-  tag: "Product demo + marketing pages · Motion",
-  line: "An interactive demo platform that introduces a cybersecurity product, plus pages for its marketing site.",
-  color: "#101a2e", ink: "light", accent: "#14d9ec",
+  tag: "Product site · Dashboards · Motion",
+  line: "Design and front-end for a cybersecurity startup: marketing site, interactive product demo and data-heavy dashboards.",
+  color: "#13261f", ink: "light", accent: "#c8f169",
   cover: "img/root-cover.webp", youtube: "eTS3XXvo6qo",
   video: "video/root-io.mp4", poster: "video/root-io-poster.jpg",
   link: "https://root.io",
-  meta: { role: "Web developer · Motion designer", scope: "~10 pages", launched: "2024" },
+  meta: { role: "Web designer & Webflow developer · Motion", scope: "root.io + open.root.io", launched: "Aug 2024 – Jan 2025" },
   blocks: [
     { h: "The brief", p: [
-      "root.io is a cybersecurity startup with a sophisticated B2B product. They needed a way to show what the product does before a sales call: clearly, quickly, and with some polish."] },
-    { h: "What I built", p: [
-      "A demo platform that walks visitors through the product's capabilities, built with refined interactions so each step feels like using the real app. I also designed and developed several pages for their marketing website."] }
+      "root.io builds automated vulnerability remediation for container images: it finds the security issues in the open-source layers your software runs on and patches them for you.",
+      "The technology was strong but hard to picture. The site had to make a complex, invisible process feel simple, and show the product working before anyone booked a call."] },
+    { h: "Three steps, one idea", p: ["The whole story was built around one flow: assess the image, triage what matters, resolve it automatically."] },
+    { imgs: ["img/root-process.webp"], cols: 1 },
+    { h: "Making the data readable", p: [
+      "For the public images area I designed structured dashboards: how many vulnerabilities each image had, how many Root removed, and what to do next. Big numbers first, details on demand."] },
+    { imgs: ["img/root-dashboard-1.webp", "img/root-dashboard-2.webp"], cols: 2 },
+    { h: "Showing what's connected", p: ["Dependency diagrams show how one popular image links to the libraries underneath it, and where the risk sits."] },
+    { imgs: ["img/root-diagram-1.webp", "img/root-diagram-2.webp"], cols: 2 },
+    { h: "Triage centre", p: ["Product screens for the triage flow: progress at a glance, findings by severity, and a focused view for assessing a single vulnerability."] },
+    { imgs: ["img/root-triage.webp", "img/root-triage-2.webp"], cols: 2 },
+    { h: "My role", list: [
+      "End-to-end design and front-end development for root.io and open.root.io",
+      "A custom design system for the marketing site and product pages",
+      "Complex interactive animations, including the product demo platform",
+      "Structured dashboards that support onboarding and brand positioning"] },
+    { imgs: ["img/root-mockup.webp"], cols: 1 }
   ]
 },
 {
@@ -79,24 +97,26 @@ window.PROJECTS = [
   name: "TOTEM",
   tag: "AI-built web experience · Three.js · Webflow MCP",
   line: "48 spirit animals, each a rotating 3D star constellation. Designed and built in conversation with AI.",
-  color: "#07071a", ink: "light", accent: "#f2c014",
+  color: "#000000", ink: "light", accent: "#f2c014",
   cover: "", cover_style: "stars",
+  video: "video/totem.mp4", poster: "video/totem-poster.jpg", fit: "contain",
   link: "https://totem-6a3a4d.webflow.io",
-  meta: { role: "Concept, design & AI-assisted development", scope: "48 animals · 19 sessions", launched: "2026" },
+  meta: { role: "Concept, design & AI-assisted development", scope: "48 animals", launched: "2026" },
   blocks: [
     { h: "The spark", p: [
       "It started at the zoo. My daughter was mesmerised by the wolves, and I was thinking about spirit animals: how cultures around the world gave meaning to the creatures around them. What if there were a place to discover your spirit animal through something more intentional than a quiz?",
-      "TOTEM became a collection of 48 spirit animals, each with spiritual content, personality traits and, at its centre, a unique 3D constellation you can rotate and explore: stars forming the animal's silhouette against a dark sky."] },
+      "TOTEM became a collection of 48 spirit animals, each with bilingual content, personality traits and, at its centre, a unique 3D constellation you can rotate and explore."] },
+    { h: "48 constellations", p: ["Every animal is a hand-tuned set of stars, lines and translucent surfaces, rendered live with Three.js against a night sky."] },
+    { imgs: ["img/totem-wolf.webp", "img/totem-eagle.webp", "img/totem-bear.webp", "img/totem-peacock.webp", "img/totem-butterfly.webp", "img/totem-cheetah.webp"], cols: 3, caption: "Wolf, eagle, bear, peacock, butterfly and cheetah" },
     { h: "The stack: Webflow CMS meets Three.js", p: [
       "Webflow's CMS holds the animal data: names, traits, meanings, compatibility. Custom Three.js code powers the 3D viewer on each animal's page. 48 animals meant 48 unique star models, each needing coordinates for stars, connecting lines and mesh surfaces."] },
     { pull: "AI didn't just help me code faster. It collapsed the distance between having an idea and seeing it live on the page." },
     { h: "AI as a creative partner", p: [
       "I built TOTEM with Claude connected to Webflow through MCP, so it could read and change the project directly: create pages, edit styles, fill CMS items and write custom code, all through conversation. Structuring the CMS collection, which would normally take an hour of manual setup, happened in a single turn."] },
     { h: "The bug that nearly broke everything", p: [
-      "Halfway through, every constellation stopped rendering. No console errors, just blank canvases. After hours of debugging, the cause turned out to be Webflow's rich-text editor silently encoding arrow functions. The fix meant rewriting every arrow function across all 48 models, and that refactor ran across every CMS item in one session."] },
+      "Halfway through, every constellation stopped rendering. No console errors, just blank canvases. The cause turned out to be Webflow's rich-text editor silently encoding arrow functions. The fix meant rewriting the functions across every model, and that refactor ran across all the CMS items in one session."] },
     { h: "A new workflow", p: [
-      "The traditional loop is think, plan, open tools, execute, review, iterate. Here it became think, describe, review. Content that would take weeks took hours, with a consistent voice across the whole collection.",
-      "It's not magic, and it doesn't replace creativity. It's a collaborator that never gets tired, remembers every detail, and turns rough ideas into working code while you're still explaining them."] }
+      "The traditional loop is think, plan, open tools, execute, review, iterate. Here it became think, describe, review. It's not magic, and it doesn't replace creativity. It's a collaborator that never gets tired, remembers every detail, and turns rough ideas into working code while you're still explaining them."] }
   ]
 },
 {
@@ -139,6 +159,7 @@ window.PROJECTS = [
   line: "A clean, architectural website for a landscape design studio whose clients include architecture firms.",
   color: "#e9eee3", ink: "dark", accent: "#4f6b3a",
   cover: "img/nisha-cover.webp", youtube: "G-qEROhPAEY",
+  video: "video/nisha.mp4", poster: "video/nisha-poster.jpg",
   link: "https://www.nisha-gardens.com/",
   meta: { role: "UX/UI designer · Web developer", scope: "~10 pages", launched: "2024" },
   blocks: [
@@ -151,7 +172,7 @@ window.PROJECTS = [
     { h: "A more architectural brand language", p: [
       "I kept the design language they already had, removed the elements that felt too decorative, and chose two new typefaces: one that conveys quality and one that connects to the land. The result is more modern and architectural without losing the warm, personal character that represents them so well."] },
     { pull: "“OMG, this is so accurate!” — Adi, on first seeing the site" },
-    { imgs: ["img/nisha-site-1.webp", "img/nisha-site-2.webp", "img/nisha-site-3.webp"], cols: 3, caption: "Designed and built in Webflow" }
+    { imgs: ["img/nisha-site-1.webp", "img/nisha-site-2.webp", "img/nisha-site-3.webp"], cols: 3, caption: "Designed and built in Webflow" },
   ]
 },
 {
@@ -161,29 +182,48 @@ window.PROJECTS = [
   line: "A new visual language and site for a security-tech company with cutting-edge tech that was hard to explain.",
   color: "#0b1b3d", ink: "light", accent: "#14d9ec",
   cover: "img/faceai-cover.webp", youtube: "787lDKdQLf0",
+  video: "video/faceai.mp4", poster: "video/faceai-poster.jpg",
   link: "https://www.faceai.ai/",
   meta: { role: "UX/UI designer · Web developer", scope: "One-pager", launched: "2025" },
   blocks: [
     { h: "The challenge", p: [
-      "FaceAI builds face-recognition technology for retail. The product was advanced, but the company struggled to present it clearly."] },
-    { h: "What I did", p: [
-      "I developed a new visual language alongside the site build, with futuristic animations that reflect how sophisticated the product is, and a one-page structure that gets to the point fast."] },
-    { imgs: ["img/faceai-2.webp"], cols: 1 }
+      "FaceAI builds face-recognition security for retail. The product was advanced, but the company struggled to present it clearly, and buyers had to understand several systems at once."] },
+    { h: "A lot to explain on one page", list: [
+      "Facial recognition that flags known offenders the moment they walk in, turning passive security into active security",
+      "Face recognition combined with licence-plate recognition, buying the security team critical minutes",
+      "Cross-camera tracking, so a team doesn't have to scrub hours of footage from 100+ cameras",
+      "Time attendance by face, with no buddy punching",
+      "Forbidden-entry alerts sent to a phone in real time, outside working hours",
+      "Everything delivered as a cloud SaaS, for one branch or a whole chain"] },
+    { h: "From wireframe to brand", p: [
+      "I started with a one-page wireframe that orders the story: what it is, how it works, the services, then proof. Alongside the build I developed a new visual language, with deep blues, a teal accent and futuristic motion that reflects how sophisticated the product is."] },
+    { imgs: ["img/faceai-wireframe.webp", "img/faceai-attendance.webp"], cols: 2, caption: "One-page wireframe, and a visual for the time-attendance service" },
+    { imgs: ["img/faceai-brand.webp"], cols: 1 },
+    { h: "Detect → Respond → Act", p: ["The \"How it works\" section tells the whole system in three beats, each with its own image."] },
+    { imgs: ["img/faceai-detect.webp", "img/faceai-response.webp", "img/faceai-action.webp"], cols: 3 }
   ]
 },
 {
   slug: "bidud-360",
   name: "Bidud 360",
-  tag: "Rebrand · Website",
+  tag: "Rebrand · Website · Hebrew RTL",
   line: "A familiar-yet-futuristic rebrand and website for an ecological insulation materials company.",
   color: "#e7f5ec", ink: "dark", accent: "#1f9d55",
   cover: "img/bidud-cover.webp",
+  video: "video/bidud.mp4", poster: "video/bidud-poster.jpg",
   link: "https://www.bidud360.co.il/",
   meta: { role: "UX/UI designer · Web developer", scope: "~25 pages", launched: "2024" },
   blocks: [
     { h: "The project", p: [
-      "Bidud 360 supplies ecological construction and insulation materials. I redesigned the brand and the website, building a visual language that feels familiar to the construction world but looks ahead, and a modern site that quickly became a favourite with their customers."] },
-    { imgs: ["img/bidud-logo.webp"], cols: 1 }
+      "Bidud 360 supplies ecological construction and insulation materials. I redesigned the brand and the website, building a visual language that feels familiar to the construction world but looks ahead, and a modern Hebrew site that quickly became a favourite with their customers."] },
+    { h: "Starting on paper", p: ["Before any pixels, I sketched the key pages by hand to agree on structure and priorities with the client."] },
+    { imgs: ["img/bidud-sketch-1.webp", "img/bidud-sketch-2.webp", "img/bidud-sketch-3.webp"], cols: 3, caption: "Hand-drawn wireframes" },
+    { h: "Structure, then design", p: ["A site map for around 25 pages, then high-fidelity designs for the home page and the A+ building system."] },
+    { imgs: ["img/bidud-sitemap.webp", "img/bidud-hifi-1.webp", "img/bidud-hifi-2.webp"], cols: 3, caption: "Site map and hi-fi page designs" },
+    { h: "Explaining how it's built", p: ["The site needed to speak to contractors and architects too, so it presents the building systems in clear construction-detail drawings."] },
+    { imgs: ["img/bidud-detail-1.webp", "img/bidud-detail-2.webp"], cols: 2 },
+    { h: "The brand in use", p: ["The new language carried into social media and into the story of the circular economy behind the products."] },
+    { imgs: ["img/bidud-social.webp", "img/bidud-circular.webp"], cols: 2 }
   ]
 },
 {
@@ -200,7 +240,7 @@ window.PROJECTS = [
       "Charity is usually presented as heavy and serious. The founders wanted the opposite: giving that feels light, joyful and a little bit fun."] },
     { imgs: ["img/bonopro-landing.webp"], cols: 1, caption: "Landing page: a donation step that lives inside the checkout" },
     { h: "Building the brand language with the founders", p: [
-      "I worked closely with the founders to find a visual language for that lightness. We landed on hand-drawn hands as the brand's main character: a peace sign, an OK, a wave, each one a small gesture of doing good, drawn loose and expressive rather than corporate.",
+      "I worked closely with the founders to find a visual language for that lightness. We built the brand around hand gestures as its main character: a peace sign, an OK, a wave, each one a small gesture of doing good, in a loose, expressive illustration style rather than a corporate one.",
       "The copy follows the same spirit. Instead of reports, shops get little moments of celebration: \"OMG!\", \"YAY!\", \"Hmmmm…\""] },
     { imgs: ["img/bonopro-banner-ranked.webp", "img/bonopro-banner-kittens.webp", "img/bonopro-banner-recycling.webp", "img/bonopro-banner-womens-day.webp"], cols: 2, caption: "In-app banners that turn data into good news and gentle nudges" },
     { h: "Colour", p: ["A fresh teal for trust and calm, a warm pink for care, a sunny yellow for the hands and the joy, and a deep blue to keep the product grounded."] },
