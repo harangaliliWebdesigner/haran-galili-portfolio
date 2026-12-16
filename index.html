@@ -3,388 +3,457 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Haran Galili portfolio</title>
-<meta name="claude:search" content="A designer-developer's portfolio website with a giant lowercase wordmark, colourful sticky-note services, a grid of project case studies, a résumé timeline, a toolkit and a contact footer with floating cut-out heads. Black, white, neon green, mustard and cyan, set in one bold geometric sans. Similar to a freelance studio or creative developer portfolio.">
+<title>Haran Galili · Web designer &amp; developer</title>
 <meta name="description" content="Haran Galili designs and builds distinctive websites and brands, and puts practical AI to work for businesses.">
 <link rel="icon" href="img/head-4.webp">
 <link rel="preload" href="fonts/Satoshi-Variable.ttf" as="font" type="font/ttf" crossorigin>
-<link rel="stylesheet" href="assets/style.css">
+<style>
+@font-face{font-family:Satoshi;src:url(fonts/Satoshi-Variable.ttf) format("truetype");font-weight:300 900;font-display:swap}
+:root{--bg:#fbfbfb;--ink:#141414;--soft:#6e6e6e;--line:#e6e6e6;--card:#fff;--lime:#dcff3d;--dark:#0e0e0e;--gut:max(4vw,18px);--ease:cubic-bezier(.2,.8,.2,1);color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.55 Satoshi,system-ui,sans-serif;letter-spacing:-.01em;-webkit-font-smoothing:antialiased;overflow-x:clip}
+h1,h2,h3{margin:0;font-weight:700;letter-spacing:-.045em;line-height:.95}
+p{margin:0}a{color:inherit;text-decoration:none}img,video{display:block;max-width:100%}
+.wrap{padding-inline:var(--gut);max-width:1600px;margin:0 auto}
+.count{font-size:.28em;letter-spacing:0;vertical-align:top;font-weight:500;margin-left:.2em}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:44px;padding:0 18px;border:1px solid var(--line);background:#fff;font-weight:500;font-size:14px;transition:background .25s,border-color .25s}
+.btn .ar{transition:transform .3s var(--ease)}
+.btn:hover{background:var(--lime);border-color:var(--lime)}
+.btn:hover .ar{transform:translateX(4px)}
+:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+.rv{transition:transform .8s var(--ease)}
+.js .rv:not(.in){transform:translateY(24px)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}.js .rv:not(.in){transform:none}}
+</style>
 <script>document.documentElement.classList.add('js')</script>
 </head>
 <body>
 
-<header class="nav" id="nav">
+<style>
+.top{position:sticky;top:0;z-index:20;background:#fbfbfbe6;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.top .wrap{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;height:60px;font-size:13px;font-weight:500;text-transform:uppercase;letter-spacing:.01em}
+.brand{display:flex;align-items:center;gap:10px}
+.brand svg{width:22px;height:22px;transition:transform .8s var(--ease)}
+.brand:hover svg{transform:rotate(90deg)}
+.top nav{display:flex;gap:4px;justify-self:end;align-items:center}
+.top nav a{padding:8px 10px;position:relative}
+.top nav a::after{content:"";position:absolute;left:10px;right:10px;bottom:4px;height:1px;background:currentColor;transform:scaleX(0);transform-origin:left;transition:transform .35s var(--ease)}
+.top nav a:hover::after{transform:scaleX(1)}
+.dot{width:10px;height:10px;border-radius:50%;background:var(--ink);margin-left:10px}
+@media(max-width:700px){.top .wrap{grid-template-columns:1fr auto}.clock{display:none}.top nav a.h{display:none}}
+</style>
+<header class="top">
   <div class="wrap">
-    <a class="logo" href="#top" aria-label="Home">harangalili<b>.</b></a>
-    <nav class="pill" aria-label="Main">
-      <a href="#work">work</a><a href="#services" class="hide-s">services</a><a href="#about">about</a><a href="#contact">contact</a>
-    </nav>
+    <a class="brand" href="#top" aria-label="Haran Galili, home">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><g fill="currentColor"><rect x="10.5" y="1" width="3" height="22" rx="1.5"/><rect x="10.5" y="1" width="3" height="22" rx="1.5" transform="rotate(60 12 12)"/><rect x="10.5" y="1" width="3" height="22" rx="1.5" transform="rotate(120 12 12)"/></g></svg>
+      <span>Based in Israel</span>
+    </a>
+    <span class="clock" id="clock" aria-label="Local time in Israel">--:--</span>
+    <nav aria-label="Main"><a href="#about" class="h">About</a><a href="#works">Works</a><a href="#services" class="h">Services</a><a href="#contact">Contact</a><span class="dot" aria-hidden="true"></span></nav>
   </div>
 </header>
 
 <style>
-.hero{background:var(--ink);color:#fff;border-radius:0 0 var(--r) var(--r);padding-top:130px;padding-bottom:0;overflow:hidden}
-.mark{font-size:clamp(44px,13.4vw,210px);line-height:.86;letter-spacing:-.055em;font-weight:900}
-.mark .suf{display:block;color:var(--green);min-height:.9em}
-.mark .suf::after{content:"";display:inline-block;width:.06em;height:.72em;margin-left:.04em;background:currentColor;vertical-align:-.02em;animation:blink 1s steps(1) infinite}
+.hero{position:relative;overflow:hidden;border-bottom:1px solid var(--line)}
+.grid-lines{position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(90deg,transparent 0 calc(100%/6 - 1px),var(--line) calc(100%/6 - 1px) calc(100%/6))}
+.name{font-size:clamp(64px,15.5vw,250px);line-height:.82;padding-top:clamp(28px,4vw,56px);white-space:nowrap;position:relative;z-index:1;margin:0;font-weight:700;letter-spacing:-.06em}
+.name span{display:inline-block;color:var(--ink);transition:color 1s var(--ease),transform 1s var(--ease)}
+.js .name:not(.go) span{color:#e2e2e2;transform:translateY(8%)}
+.hero-mid{position:relative;z-index:2;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,400px);align-items:end;gap:24px;margin-top:clamp(-150px,-8vw,-40px)}
+.suf{font-size:clamp(36px,7.4vw,124px);font-weight:700;letter-spacing:-.055em;line-height:1;white-space:nowrap;padding-bottom:clamp(8px,1.5vw,24px)}
+.suf .d{color:#b9d400}
+.suf::after{content:"";display:inline-block;width:.07em;height:.8em;margin-left:.05em;background:var(--lime);vertical-align:-.06em;animation:blink 1s steps(1) infinite}
 @keyframes blink{50%{opacity:0}}
-.hero-row{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(32px,6vw,96px);align-items:end;margin-top:clamp(36px,5vw,64px)}
-.hero h1{font-size:clamp(30px,3.6vw,52px);max-width:15em}
-.hero .sub{color:#bdbcb6;font-size:clamp(17px,1.5vw,20px);max-width:33em;margin:22px 0 34px}
-.cta{display:flex;flex-wrap:wrap;gap:12px}
-.portrait{position:relative;justify-self:end;width:min(100%,400px);margin-bottom:-28px}
-.portrait .media{aspect-ratio:4/5;border-radius:22px;transform:rotate(2.5deg);transition:transform .6s var(--ease);background:#1d1d1d}
-.portrait:hover .media{transform:rotate(0) scale(1.02)}
-.badge{position:absolute;left:-46px;top:28px;width:120px;height:120px;border-radius:50%;background:var(--mustard);color:var(--ink);display:grid;place-items:center;box-shadow:0 10px 30px #0006}
-.badge svg{position:absolute;inset:0;animation:spin 14s linear infinite}
-.badge b{font-size:30px}
-@keyframes spin{to{transform:rotate(1turn)}}
-.ticker{margin-top:clamp(60px,7vw,96px);border-top:1px solid #ffffff1f;overflow:hidden;white-space:nowrap;padding:22px 0;color:#8d8c87;font-weight:700;font-size:clamp(18px,2vw,26px)}
-.ticker div{display:inline-flex;gap:48px;padding-right:48px;animation:tick 38s linear infinite}
-.ticker span::before{content:"✳";color:var(--green);margin-right:48px;font-size:.8em}
-.ticker:hover div{animation-play-state:paused}
-@keyframes tick{to{transform:translateX(-100%)}}
-@media(max-width:820px){.hero-row{grid-template-columns:minmax(0,1fr)}.portrait{justify-self:start;width:min(78%,340px);margin:24px 0 0 40px}.badge{left:-40px;width:100px;height:100px}}
+.folio{font-weight:500;margin-top:10px}
+.portrait{aspect-ratio:1/1;justify-self:end;width:100%;position:relative;cursor:pointer}
+.portrait img{width:100%;height:100%;object-fit:contain;transition:opacity .25s}
+.portrait canvas{position:absolute;left:-30%;top:-30%;width:160%;height:160%;pointer-events:none;z-index:2}
+.portrait.morph img{opacity:0}
+.hero-meta{position:relative;z-index:2;text-align:center;max-width:42em;margin:28px auto 0;padding-bottom:clamp(36px,5vw,64px);font-size:clamp(17px,1.4vw,20px);font-weight:500;line-height:1.4}
+.avail{display:inline-flex;align-items:center;gap:8px;margin-top:16px;font-size:16px}
+.avail i{width:12px;height:12px;border-radius:50%;background:var(--lime);box-shadow:0 0 0 0 #dcff3d;animation:ping 2.4s infinite}
+@keyframes ping{0%{box-shadow:0 0 0 0 #c8ef1a99}70%{box-shadow:0 0 0 10px #c8ef1a00}100%{box-shadow:0 0 0 0 #c8ef1a00}}
+@media(max-width:700px){.hero-mid{grid-template-columns:minmax(0,1fr);margin-top:8px}.portrait{justify-self:end;width:min(70%,280px);order:-1;margin-top:-10px}.suf{font-size:clamp(34px,11vw,60px)}}
 </style>
 <section class="hero" id="top">
+  <div class="grid-lines" aria-hidden="true"></div>
   <div class="wrap">
-    <p class="mark" aria-label="harangalili.webdesigner">harangalili<span class="suf" id="suf">.webdesigner</span></p>
-    <div class="hero-row">
+    <h1 class="name" id="name" aria-label="Haran Galili">harangalili</h1>
+    <div class="hero-mid">
       <div>
-        <h1>I help businesses look sharp and work smarter.</h1>
-        <p class="sub">Distinctive websites, brands and interactive experiences, designed and built by one senior designer-developer. Now with practical AI workflows on the inside.</p>
-        <div class="cta">
-          <a class="btn solid magnet" href="https://wa.me/972524572048">Work with me <span class="arr">→</span></a>
-          <a class="btn line on-dark magnet" href="#work">See projects</a>
-        </div>
+        <p class="suf" aria-label="web designer, developer, UX/UI designer, motion designer, brand designer, AI builder"><span class="d">.</span><span id="suf">webdesigner</span></p>
+        <p class="folio">Folio 2026</p>
       </div>
-      <div class="portrait">
-        <div class="media"><img src="img/portrait.webp" alt="Haran Galili" width="1186" height="1162" fetchpriority="high"></div>
-        <div class="badge" aria-label="Available for new projects">
-          <svg viewBox="0 0 120 120" aria-hidden="true"><defs><path id="c" d="M60,60 m-44,0 a44,44 0 1,1 88,0 a44,44 0 1,1 -88,0"/></defs><text font-size="12.5" font-weight="700" letter-spacing="2.2"><textPath href="#c">AVAILABLE FOR PROJECTS · AVAILABLE FOR PROJECTS ·</textPath></text></svg>
-          <b>✳</b>
-        </div>
-      </div>
+      <div class="portrait" id="pt"><img src="img/portrait-v2.webp" alt="Haran Galili" fetchpriority="high"><canvas aria-hidden="true"></canvas></div>
     </div>
-    <div class="ticker" aria-hidden="true"><div id="tick"></div><div id="tick2"></div></div>
+    <div class="hero-meta">
+      <p>Web designer &amp; developer. I design and build distinctive websites, brands and interactive experiences, and put practical AI to work behind them.</p>
+      <p class="avail"><i aria-hidden="true"></i>Available for projects</p>
+    </div>
   </div>
 </section>
 
 <style>
-.svc .head{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap;margin-bottom:clamp(40px,5vw,72px)}
-.svc h2,.work h2,.tools h2,.music h2{font-size:clamp(40px,5.6vw,84px)}
-.svc .head p{max-width:26em;color:var(--soft)}
-.notes{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(14px,1.8vw,24px);align-items:start}
-.note{padding:28px 26px 30px;min-height:330px;display:flex;flex-direction:column;transition:transform .5s var(--ease),box-shadow .5s var(--ease)}
-.note:nth-child(1){background:var(--green);transform:rotate(-2deg)}
-.note:nth-child(2){background:var(--mustard);transform:rotate(1.5deg) translateY(36px)}
-.note:nth-child(3){background:var(--cyan);transform:rotate(-1deg) translateY(8px)}
-.note:nth-child(4){background:var(--ink);color:#fff;transform:rotate(2deg) translateY(44px)}
-.note:hover{transform:rotate(0) translateY(-6px);box-shadow:0 24px 48px #0002}
-.note h3{font-size:26px;margin-bottom:14px}
-.note p{font-size:16px}
-.note p::first-letter{float:left;font-size:4.2em;line-height:.8;font-weight:900;margin:4px 8px 0 0}
-.note:nth-child(4) p::first-letter{color:var(--green)}
-.note .tag{margin-top:auto;padding-top:22px;font-weight:700;font-size:14px}
-.svc .after{margin-top:clamp(70px,8vw,110px);font-size:18px;color:var(--soft)}
-.svc .after a{color:var(--ink)}
-@media(max-width:1000px){.notes{grid-template-columns:repeat(2,minmax(0,1fr))}.note{min-height:280px}}
-@media(max-width:560px){.notes{grid-template-columns:minmax(0,1fr)}.note:nth-child(n){transform:rotate(0)}}
-</style>
-<section class="band svc" id="services">
-  <div class="wrap">
-    <div class="head rv">
-      <h2>What I do</h2>
-      <p>One person from first sketch to live site: design taste, the skills to build it, and no hand-offs in between.</p>
-    </div>
-    <div class="notes">
-      <article class="note"><h3>Signature websites</h3><p>Websites that look like you and sell like your best salesperson. Strategy, UX/UI, code, animation and launch.</p><span class="tag">2–6 weeks</span></article>
-      <article class="note"><h3>Launch sprint</h3><p>A sharp landing page for a launch, campaign or new offer, designed, built and live in about a week.</p><span class="tag">About 1 week</span></article>
-      <article class="note"><h3>Website rescue</h3><p>Stuck at 80%? I finish the last 20%: bugs, responsiveness, performance and the polish that makes it feel premium.</p><span class="tag">Like I did for Chargeflow</span></article>
-      <article class="note"><h3>AI &amp; automation</h3><p>Practical AI where it saves real hours: smart forms, lead routing, content workflows, and AI-assisted builds.</p><span class="tag">New · see TOTEM</span></article>
-    </div>
-    <p class="after rv">Running a studio or agency? I also work white-label as your design-and-build partner. <a class="link" href="#contact">Let's talk</a></p>
-  </div>
-</section>
-
-<style>
-.work{background:var(--mist);border-radius:var(--r)}
-.work .head{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap;margin-bottom:clamp(36px,5vw,64px)}
-.work .head p{color:var(--soft);max-width:24em}
-.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(40px,5vw,72px) clamp(20px,2.6vw,36px)}
-.card{display:flex;flex-direction:column;gap:18px;cursor:none}
-.card.big{grid-column:1/-1}
-.card .media{aspect-ratio:16/11;border-radius:22px;background:var(--c)}
-.card.big .media{aspect-ratio:16/8}
-.card:hover .media img,.card:hover .media video{transform:scale(1.045)}
-.card .row{display:flex;justify-content:space-between;align-items:baseline;gap:16px;flex-wrap:wrap}
-.card h3{font-size:clamp(28px,3vw,40px)}
-.card .yr{color:var(--soft);font-weight:600;font-size:15px}
-.card p{color:var(--soft);max-width:36em}
-.card .tags{display:flex;flex-wrap:wrap;gap:8px}
-.card .chip{background:#fff}
-.cursor{position:fixed;left:0;top:0;z-index:60;width:96px;height:96px;margin:-48px 0 0 -48px;border-radius:50%;background:var(--green);color:var(--ink);display:grid;place-items:center;font-weight:800;font-size:15px;pointer-events:none;transform:scale(0);transition:transform .35s var(--ease)}
-.cursor.on{transform:scale(1)}
-@media(max-width:760px){.grid{grid-template-columns:minmax(0,1fr)}.card.big .media{aspect-ratio:16/11}.card{cursor:pointer}}
-@media(hover:none){.card{cursor:pointer}.cursor{display:none}}
-</style>
-<section class="band work" id="work">
-  <div class="wrap">
-    <div class="head rv">
-      <h2>Selected work</h2>
-      <p>Marketing sites, products and brands, from early ideas to sites that are live and selling.</p>
-    </div>
-    <div class="grid" id="grid"></div>
-  </div>
-  <div class="cursor" id="cursor" aria-hidden="true">View</div>
-</section>
-
-<style>
-.colors{text-align:center;overflow:hidden}
-.colors .big{color:var(--ink);margin:0;font-size:clamp(56px,12vw,200px);font-weight:900;letter-spacing:-.06em;line-height:.95;display:flex;flex-wrap:wrap;justify-content:center;gap:0 .18em}
-.colors .big span{padding:0 .08em;border-radius:.12em;transition:background .35s,color .35s,transform .45s var(--ease)}
-.colors .big span.on{background:var(--hl);transform:rotate(var(--rot))}
-.colors p.rv{max-width:34em;margin:clamp(28px,4vw,48px) auto 0;font-size:clamp(18px,1.6vw,21px);color:var(--soft)}
-</style>
-<section class="band colors" aria-label="Show your true colors">
-  <div class="wrap">
-    <p class="big" id="tc"><span style="--hl:var(--green);--rot:-2deg">show</span><span style="--hl:var(--mustard);--rot:1.5deg">your</span><span style="--hl:var(--cyan);--rot:-1deg">true</span><span style="--hl:#ff4f9a;--rot:2deg">colors</span></p>
-    <p class="rv">That's been the idea behind my work from day one: interfaces that help people and businesses show what makes them different, not another template.</p>
-  </div>
-</section>
-
-<style>
-.about{background:var(--ink);color:#fff;border-radius:var(--r)}
-.about .cols{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(40px,6vw,100px)}
-.about h2{font-size:clamp(40px,5.2vw,76px)}
-.about .intro p{color:#c9c8c2;font-size:18px;margin-top:22px;max-width:30em}
-.about .intro .cta{margin-top:34px}
-.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:40px}
-.facts div{border:1px solid #ffffff24;border-radius:18px;padding:18px}
-.facts b{display:block;font-size:clamp(30px,3vw,42px);font-weight:900;letter-spacing:-.04em;color:var(--green)}
-.facts span{color:#a6a5a0;font-size:14px}
-.tl{list-style:none;margin:0;padding:0;border-top:1px solid #ffffff30}
-.tl li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 18px;padding:20px 0 20px 0;border-bottom:1px solid #ffffff1f;transition:padding .4s var(--ease),background .4s}
-.tl li:hover{padding-left:16px;background:linear-gradient(90deg,#ffffff0d,transparent)}
-.tl b{font-size:20px;font-weight:700}
-.tl em{font-style:normal;color:var(--green);font-size:15px;display:block}
-.tl small{grid-column:1/-1;color:#a6a5a0;font-size:15px;max-width:44em}
-.tl .yr{color:#a6a5a0;font-size:15px;white-space:nowrap}
-@media(max-width:900px){.about .cols{grid-template-columns:minmax(0,1fr)}}
-</style>
-<section class="band about" id="about">
-  <div class="wrap cols">
-    <div class="intro rv">
-      <h2>Designer who builds.</h2>
-      <p>I'm Haran Galili, a senior web designer and developer based in Israel. For over ten years I've designed and made things, from furniture and museum exhibitions to brands, apps and marketing websites for tech companies.</p>
-      <p>Clients get one person who cares about how it looks <em>and</em> how it works: UX/UI, front-end development, GSAP motion, and now AI-assisted building and automation. I work in a personal, step-by-step way, so the result fits your taste and where the web is going.</p>
-      <div class="facts">
-        <div><b>10+</b><span>years designing &amp; making</span></div>
-        <div><b>10</b><span>featured projects</span></div>
-        <div><b>48</b><span>3D models built with AI</span></div>
-      </div>
-      <div class="cta"><a class="btn line on-dark magnet" href="documents/Haran-Galili-CV.pdf">Download CV <span class="arr">↓</span></a></div>
-    </div>
-    <ol class="tl rv" id="tl"></ol>
-  </div>
-</section>
-
-<style>
-.tools .head{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap;margin-bottom:40px}
-.tools .head p{color:var(--soft);max-width:24em}
-.marq{display:flex;overflow:hidden;padding-block:8px;mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
-.marq div{flex:none;display:flex;gap:12px;padding-right:12px;white-space:nowrap;animation:tick 46s linear infinite}
-.marq.rev div{animation-direction:reverse}
+.marq{border-bottom:1px solid var(--line);overflow:hidden;display:flex;mask-image:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent)}
+.marq div{flex:none;display:flex;gap:clamp(40px,6vw,96px);padding:30px clamp(20px,3vw,48px);animation:mq 40s linear infinite;font-weight:700;font-size:clamp(20px,2vw,28px);letter-spacing:-.03em;color:#9a9a9a;white-space:nowrap}
+.marq span{transition:color .3s}
+.marq span:hover{color:var(--ink)}
 .marq:hover div{animation-play-state:paused}
-.tool{display:inline-flex;align-items:center;gap:12px;padding:12px 22px 12px 12px;border-radius:999px;background:var(--mist);font-weight:700;font-size:18px;transition:background .3s,transform .3s var(--ease)}
-.tool:hover{background:var(--green);transform:translateY(-3px)}
-.tool img,.tool i{width:36px;height:36px;border-radius:50%;object-fit:contain;background:#fff;padding:5px;display:grid;place-items:center;font-style:normal;font-size:16px}
-.learn{padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:0 40px;margin-top:clamp(48px,6vw,80px);border-top:2px solid var(--ink)}
-.learn li{list-style:none;display:flex;flex-direction:column;gap:2px;padding:16px 0;font-weight:600;border-bottom:1px solid var(--line)}
-.learn small{color:var(--soft);font-weight:400;font-size:15px}
-.learn-h{font-size:22px;margin-top:clamp(48px,6vw,80px);margin-bottom:-28px}
+@keyframes mq{to{transform:translateX(-100%)}}
 </style>
-<section class="band tools" id="toolkit">
+<div class="marq" aria-label="Clients and projects"><div id="mq1"></div><div id="mq2" aria-hidden="true"></div></div>
+
+<style>
+.sec-h{font-size:clamp(52px,10vw,150px);padding-top:clamp(64px,8vw,120px);padding-bottom:clamp(28px,4vw,48px)}
+.works .lead{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;font-weight:500;padding-bottom:20px;border-bottom:1px solid var(--line)}
+.pgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(40px,5vw,72px) clamp(16px,2vw,28px);padding-top:clamp(32px,4vw,56px)}
+.pc{display:flex;flex-direction:column;gap:14px}
+.pc .m{display:block;position:relative;overflow:hidden;aspect-ratio:16/9;background:var(--c,#eee)}
+.pc .m img,.pc .m video{width:100%;height:100%;object-fit:cover;transition:transform 1s var(--ease)}
+.pc .m video{object-fit:contain}
+.pc:hover .m img,.pc:hover .m video{transform:scale(1.04)}
+.pc .m .gen{position:absolute;inset:0;display:grid;place-items:center;color:#fff;font-weight:800;font-size:clamp(28px,4vw,56px);letter-spacing:-.05em}
+.pc .m .vw{position:absolute;right:14px;bottom:14px;background:#fff;padding:8px 14px;font-size:13px;font-weight:600;transform:translateY(8px);opacity:0;transition:transform .4s var(--ease),opacity .4s}
+.pc:hover .vw,.pc .m:focus-visible .vw{transform:none;opacity:1}
+.pc .row{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap}
+.pc h3{font-size:clamp(26px,2.4vw,36px);letter-spacing:-.035em}
+.pc .yr{color:var(--soft);font-size:14px;font-weight:500}
+.pc p{color:#3c3c3c;max-width:34em}
+.pc .tags{display:flex;flex-wrap:wrap;gap:6px}
+.pc .tags span{font-size:12px;font-weight:500;padding:4px 10px;border:1px solid var(--line);border-radius:999px;background:#fff}
+@media(max-width:760px){.pgrid{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="works" id="works">
   <div class="wrap">
-    <div class="head rv">
-      <h2>Toolkit</h2>
-      <p>The tools change. The craft stays: good taste, clean builds, and motion that means something.</p>
-    </div>
-  </div>
-  <div class="marq"><div id="m1"></div><div id="m1b"></div></div>
-  <div class="marq rev"><div id="m2"></div><div id="m2b"></div></div>
-  <div class="wrap">
-    <h3 class="learn-h">Learning</h3>
-    <ul class="learn" id="learn"></ul>
+    <h2 class="sec-h rv">Selected works<span class="count" id="wc"></span></h2>
+    <div class="lead"><span>2014 – 2026</span><span>Websites · Products · Brands · AI builds</span></div>
+    <div class="pgrid" id="list"></div>
   </div>
 </section>
 
 <style>
-.music{padding-top:0}
-.music .head{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap;margin-bottom:28px}
-.music h2{font-size:clamp(32px,3.6vw,52px)}
-.music .head p{color:var(--soft);margin-top:12px}
-.reel{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:var(--gut);padding:4px var(--gut) 16px;scrollbar-width:thin}
-.reel a{flex:0 0 clamp(250px,28vw,380px);scroll-snap-align:start}
-.reel .media{aspect-ratio:16/9;border-radius:16px;background:#151515}
-.reel a:hover img{transform:scale(1.05)}
-.play{position:absolute;inset:0;display:grid;place-items:center}
-.play::before{content:"";width:58px;height:58px;border-radius:50%;background:#fffffff0;transition:transform .35s var(--ease)}
-.play::after{content:"";position:absolute;border-left:16px solid var(--ink);border-block:10px solid transparent;margin-left:5px}
-.reel a:hover .play::before{transform:scale(1.15);background:var(--green)}
-.reel span.t{display:block;margin-top:10px;font-weight:600}
-.reel-nav{display:flex;gap:8px}
-.reel-nav button{width:48px;height:48px;border-radius:50%;background:var(--mist);font-size:20px;transition:background .25s}
-.reel-nav button:hover{background:var(--green)}
+.svc-row{display:grid;grid-template-columns:90px minmax(0,1.2fr) minmax(0,1fr) 140px;align-items:center;gap:20px;padding:clamp(26px,3vw,40px) 0;border-bottom:1px solid var(--line);position:relative;overflow:hidden}
+.svc-row::before{content:"";position:absolute;inset:0;background:var(--lime);transform:scaleY(0);transform-origin:bottom;transition:transform .5s var(--ease);z-index:-1}
+.svc-row:hover::before{transform:scaleY(1)}
+.svc-row{isolation:isolate}
+.svc-row .n{font-weight:500;color:var(--soft)}
+.svc-row h3{font-size:clamp(26px,3vw,46px);font-weight:500;letter-spacing:-.04em;transition:transform .5s var(--ease)}
+.svc-row:hover h3{transform:translateX(12px)}
+.svc-row p{color:#3c3c3c;max-width:30em}
+.svc-row .tag{justify-self:end;font-size:13px;font-weight:500;padding:6px 12px;border:1px solid currentColor;border-radius:999px;white-space:nowrap}
+.svc-note{padding:28px 0 0;color:var(--soft)}
+.svc-note a{color:var(--ink);text-decoration:underline;text-underline-offset:4px}
+@media(max-width:800px){.svc-row{grid-template-columns:50px minmax(0,1fr)}.svc-row p,.svc-row .tag{grid-column:2;justify-self:start}}
 </style>
-<section class="band music" id="music">
+<section id="services">
   <div class="wrap">
-    <div class="head rv">
-      <div><h2>Side work: music &amp; soundtracks</h2><p>I also compose and mix music for video.</p></div>
-      <div class="reel-nav"><button id="rp" aria-label="Previous">←</button><button id="rn" aria-label="Next">→</button></div>
-    </div>
+    <h2 class="sec-h rv">Services<span class="count">(04)</span></h2>
+    <div id="svc" style="border-top:1px solid var(--line)"></div>
+    <p class="svc-note">Running a studio or agency? I also work white-label as your design-and-build partner. <a href="#contact">Let's talk</a></p>
   </div>
-  <div class="reel" id="reel"></div>
 </section>
 
 <style>
-.foot{background:var(--cyan);border-radius:var(--r) var(--r) 0 0;position:relative;overflow:hidden;padding-bottom:0}
-.foot h2{font-size:clamp(44px,7vw,112px);max-width:9.5em;position:relative;z-index:2}
-.foot .lead{font-size:clamp(18px,1.6vw,21px);max-width:30em;margin:24px 0 40px;position:relative;z-index:2}
-.reach{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:14px;max-width:820px;position:relative;z-index:2}
-.reach a,.reach button{display:flex;flex-direction:column;align-items:flex-start;text-align:left;padding:22px 24px;border-radius:20px;background:#ffffff73;backdrop-filter:blur(6px);transition:background .3s,transform .4s var(--ease)}
-.reach a:hover,.reach button:hover{background:#fff;transform:translateY(-4px)}
-.reach .main{background:var(--ink);color:#fff}
-.reach .main:hover{background:var(--ink)}
-.reach small{font-size:14px;opacity:.7}
-.reach b{font-size:clamp(18px,1.8vw,22px);overflow-wrap:anywhere}
-.social{display:flex;gap:8px;margin-top:22px;flex-wrap:wrap;position:relative;z-index:2}
-.social a{padding:10px 16px;border-radius:999px;box-shadow:inset 0 0 0 1.5px var(--ink);font-weight:700;font-size:15px;transition:background .3s,color .3s}
-.social a:hover{background:var(--ink);color:var(--cyan)}
-.heads img{position:absolute;width:clamp(90px,12vw,190px);z-index:1;filter:grayscale(1) contrast(1.1);transition:transform .8s var(--ease)}
-.heads img:nth-child(1){right:6%;top:12%;animation:bob 7s ease-in-out infinite}
-.heads img:nth-child(2){right:26%;top:30%;width:clamp(70px,9vw,140px);animation:bob 8s ease-in-out -2s infinite}
-.heads img:nth-child(3){right:4%;top:52%;width:clamp(80px,10vw,160px);animation:bob 9s ease-in-out -4s infinite}
-@keyframes bob{50%{translate:0 -16px;rotate:4deg}}
-.giant{font-size:clamp(70px,17.5vw,290px);font-weight:900;letter-spacing:-.06em;line-height:.8;color:#ffffff59;margin-top:clamp(60px,8vw,110px);white-space:nowrap;transform:translateY(12%)}
-.legal{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:14px;padding:18px 0;border-top:1px solid #0b0b0b26;position:relative;z-index:2}
-@media(max-width:700px){.heads img:nth-child(2){display:none}.heads img{opacity:.55}}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin-top:clamp(64px,8vw,120px)}
+.stats div{padding:clamp(24px,3vw,40px) clamp(16px,2vw,28px);border-right:1px solid var(--line)}
+.stats div:last-child{border-right:0}
+.stats b{display:block;font-size:clamp(44px,6vw,96px);font-weight:700;letter-spacing:-.06em;line-height:1}
+.stats span{display:block;margin-top:12px;color:var(--soft);font-weight:500;max-width:16em}
+@media(max-width:800px){.stats{grid-template-columns:1fr 1fr}.stats div:nth-child(2){border-right:0}.stats div:nth-child(-n+2){border-bottom:1px solid var(--line)}}
 </style>
-<footer class="band foot" id="contact">
-  <div class="heads" id="heads" aria-hidden="true"><img src="img/head-1.webp" alt=""><img src="img/head-2.webp" alt=""><img src="img/head-3.webp" alt=""></div>
+<section aria-label="In numbers">
   <div class="wrap">
-    <h2>Got a project? Let's make it stand out.</h2>
-    <p class="lead">Tell me what you're building and where you're stuck. I'll reply within a day with honest next steps.</p>
-    <div class="reach">
-      <a class="main" href="https://wa.me/972524572048"><small>WhatsApp, fastest</small><b>+972 52-457-2048</b></a>
-      <button id="copy" type="button" data-email="harangalilidesign@gmail.com"><small id="copyl">Email, click to copy</small><b>harangalilidesign@gmail.com</b></button>
+    <div class="stats rv">
+      <div><b>10+</b><span>years designing and making, from furniture to the web</span></div>
+      <div><b>~30</b><span>pages built and maintained on Chargeflow's live site</span></div>
+      <div><b>48</b><span>3D constellation models built with AI for TOTEM</span></div>
+      <div><b>3</b><span>products of my own, live: TOTEM, Jukboxx and Drop-a-Dance</span></div>
     </div>
-    <div class="social">
-      <a href="https://www.linkedin.com/in/harangalilixyz/">LinkedIn</a>
-      <a href="https://www.instagram.com/harangalili/">Instagram</a>
-      <a href="https://www.facebook.com/haran.galili/">Facebook</a>
+  </div>
+</section>
+
+<style>
+.process{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:clamp(32px,5vw,96px)}
+.process .intro{position:sticky;top:90px;align-self:start}
+.process .intro p{font-size:clamp(18px,1.5vw,22px);font-weight:500;line-height:1.4;max-width:24em}
+.process .intro p b{font-weight:700}
+.pdiag{margin-top:28px;background:var(--dark,#141414);color:#f2f2f2;position:relative;user-select:none}
+.pdiag svg{display:block;width:100%;height:auto}
+.pdiag .trk{fill:none;stroke:#3a3a3a;stroke-width:1.5}
+.pdiag .trk-on{fill:none;stroke:var(--lime);stroke-width:2;stroke-linecap:round}
+.pdiag .nd{cursor:pointer}
+.pdiag .nd circle{fill:#141414;stroke:#5a5a5a;stroke-width:1.5;transition:fill .35s,stroke .35s}
+.pdiag .nd text{fill:#8c8c8c;font:700 15px Satoshi,sans-serif;letter-spacing:-.02em;transition:fill .35s}
+.pdiag .nd .lb{font:600 16px Satoshi,sans-serif;letter-spacing:-.01em}
+.pdiag .nd.on circle{fill:var(--lime);stroke:var(--lime)}
+.pdiag .nd.on .num{fill:#141414}.pdiag .nd.on .lb{fill:#fff}
+.pdiag .nd:hover circle{stroke:var(--lime)}
+.pdiag .ctr .t{fill:#fff;font:700 26px Satoshi,sans-serif;letter-spacing:-.04em}
+.pdiag .ctr .d{fill:#a9a9a9;font:500 14px Satoshi,sans-serif}
+.pdiag .ctr .k{fill:var(--lime);font:600 12px Satoshi,sans-serif;letter-spacing:.08em;text-transform:uppercase}
+.pdiag .loop{fill:#6b6b6b;font:600 12px Satoshi,sans-serif;letter-spacing:.08em;text-transform:uppercase}
+.pdiag .hint{display:block;text-align:center;padding:0 16px 16px;font-size:12px;color:#6b6b6b}
+.step{cursor:pointer}.step.on b{color:var(--ink)}.step.on h3{text-decoration:underline;text-decoration-color:var(--lime);text-decoration-thickness:4px;text-underline-offset:4px}
+.steps{border-top:1px solid var(--line)}
+.step{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:24px;align-items:center;padding:clamp(20px,2.5vw,36px) 0;border-bottom:1px solid var(--line)}
+.step b{font-size:clamp(72px,9vw,150px);font-weight:700;letter-spacing:-.07em;line-height:.85;color:#d9d9d9;transition:color .5s}
+.step:hover b,.step.in b{color:var(--ink)}
+.step h3{font-size:22px;letter-spacing:-.03em;margin-bottom:6px}
+.step p{color:#3c3c3c}
+@media(max-width:900px){.process{grid-template-columns:minmax(0,1fr)}.process .intro{position:static}}
+</style>
+<section id="about">
+  <div class="wrap">
+    <h2 class="sec-h rv">Process<span class="count">(04)</span></h2>
+    <div class="process">
+      <div class="intro rv">
+        <p><b>Designer who builds.</b> I'm Haran Galili, a web designer and developer in Israel. My work starts by getting close to the problem: the product, the people behind it, and the people it's for. Then I design it, build it, and make it move.</p>
+        <div class="pdiag" id="pdiag" role="group" aria-label="Interactive process diagram: hover or tap a step"></div>
+      </div>
+      <div class="steps" id="steps"></div>
+    </div>
+  </div>
+</section>
+
+<style>
+.quote{padding:clamp(72px,9vw,140px) 0;text-align:center}
+.quote blockquote{margin:0 auto;max-width:18em;font-size:clamp(34px,4.6vw,72px);font-weight:700;letter-spacing:-.05em;line-height:1}
+.quote blockquote mark{background:var(--lime);padding:0 .12em}
+.quote cite{display:block;margin-top:22px;font-style:normal;color:var(--soft);font-weight:500}
+</style>
+<section class="quote" aria-label="Client quote">
+  <div class="wrap rv">
+    <blockquote>“OMG, this is <mark>so accurate!</mark>”</blockquote>
+    <cite>Adi, Nisha Gardens, on first seeing her new site</cite>
+  </div>
+</section>
+
+<style>
+.foot{background:var(--dark);color:#f2f2f2}
+.foot .top-row{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(32px,5vw,80px);padding-top:clamp(64px,8vw,120px)}
+.foot h2{font-size:clamp(52px,7vw,110px)}
+.foot .cta{display:flex;margin-top:32px;max-width:420px}
+.foot .cta a{flex:1;display:flex;justify-content:center;align-items:center;min-height:56px;background:#fff;color:var(--ink);font-weight:600;transition:background .3s}
+.foot .cta a:hover{background:var(--lime)}
+.foot .bio{margin-top:40px;color:#a9a9a9;max-width:30em}
+.foot nav{display:flex;flex-wrap:wrap;gap:6px 24px;text-transform:uppercase;font-weight:600;font-size:15px;margin-bottom:36px}
+.foot nav a:hover,.foot dl a:hover{color:var(--lime)}
+.foot dl{margin:0;display:grid;gap:22px}
+.foot dt{color:#8c8c8c;font-size:14px}
+.foot dd{margin:2px 0 0;font-size:18px;font-weight:500}
+.foot dd button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+.foot .giant{font-size:clamp(70px,17.8vw,300px);font-weight:700;letter-spacing:-.07em;line-height:.78;color:#1f1f1f;margin-top:clamp(56px,7vw,100px);white-space:nowrap;user-select:none}
+.foot .legal{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;padding:20px 0 26px;border-top:1px solid #262626;color:#8c8c8c;font-size:14px}
+.foot .legal nav{margin:0;text-transform:none;font-weight:500;font-size:14px}
+@media(max-width:800px){.foot .top-row{grid-template-columns:minmax(0,1fr)}}
+</style>
+<footer class="foot" id="contact">
+  <div class="wrap">
+    <div class="top-row">
+      <div>
+        <h2>Got a project ?</h2>
+        <div class="cta"><a href="https://wa.me/972524572048">Contact me</a></div>
+        <p class="bio">Web designer &amp; developer. Websites, brands and interactive experiences for startups and businesses, with practical AI built in.</p>
+      </div>
+      <div>
+        <nav aria-label="Footer"><a href="#about">About</a><a href="#services">Services</a><a href="#works">Work</a><a href="documents/Haran-Galili-CV.pdf">CV</a></nav>
+        <dl>
+          <div><dt>WhatsApp</dt><dd><a href="https://wa.me/972524572048">+972 52-457-2048</a></dd></div>
+          <div><dt>Email</dt><dd><button type="button" id="copy" data-email="harangalilidesign@gmail.com">harangalilidesign@gmail.com</button> <small id="copyl" style="color:#8c8c8c;font-size:13px">click to copy</small></dd></div>
+        </dl>
+      </div>
     </div>
     <p class="giant" aria-hidden="true">harangalili</p>
-    <div class="legal"><span>© <span id="yr"></span> Haran Galili · Web design &amp; development, Israel</span><a class="link" href="#top">Back to top ↑</a></div>
+    <div class="legal"><span>Folio 2026 © Haran Galili</span><nav aria-label="Social"><a href="https://www.linkedin.com/in/harangalilixyz/">LinkedIn</a><a href="https://www.instagram.com/harangalili/">Instagram</a><a href="https://www.facebook.com/haran.galili/">Facebook</a></nav></div>
   </div>
 </footer>
 
 <script src="assets/data.js"></script>
-<script src="assets/main.js"></script>
 <script>
 {
-  const P = window.PROJECTS, esc = window.esc, $ = id => document.getElementById(id);
+  const P = window.PROJECTS || [], $ = id => document.getElementById(id);
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 
-  // hero ticker
-  const t = P.map(p => `<span>${esc(p.name)}</span>`).join('');
-  $('tick').innerHTML = t; $('tick2').innerHTML = t;
+  // live clock (Israel)
+  const clk = $('clock'), tick = () => clk.textContent = new Intl.DateTimeFormat('en-GB', { hour: '2-digit', minute: '2-digit', timeZone: 'Asia/Jerusalem' }).format(new Date()) + ' IL';
+  tick(); setInterval(tick, 15000);
 
-  // typed suffix
-  const words = ['.webdesigner', '.developer', '.ai builder', '.motion maker'], suf = $('suf');
-  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
-    let w = 0, i = words[0].length, del = true;
+  // name: letters ink in one by one
+  const nm = $('name');
+  nm.innerHTML = [...'harangalili'].map((c, i) => `<span aria-hidden="true" style="transition-delay:${i * 70}ms">${c}</span>`).join('');
+  requestAnimationFrame(() => setTimeout(() => nm.classList.add('go'), 120));
+
+  // typed titles under the name
+  const TITLES = ['webdesigner', 'developer', 'ux/ui designer', 'motion designer', 'brand designer', 'ai builder'], suf = $('suf');
+  if (!reduce) {
+    let w = 0, i = TITLES[0].length, del = true;
     const step = () => {
-      const word = words[w];
-      i += del ? -1 : 1; suf.textContent = word.slice(0, i);
-      let d = del ? 45 : 85;
-      if (!del && i === word.length) { del = true; d = 2200; }
-      else if (del && i <= 1) { del = false; w = (w + 1) % words.length; }
+      const t = TITLES[w]; i += del ? -1 : 1; suf.textContent = t.slice(0, i);
+      let d = del ? 40 : 80;
+      if (!del && i === t.length) { del = true; d = 2000; }
+      else if (del && i <= 0) { del = false; w = (w + 1) % TITLES.length; d = 250; }
       setTimeout(step, d);
     };
-    setTimeout(step, 2600);
+    setTimeout(step, 2400);
   }
 
-  // project grid
-  $('grid').innerHTML = P.map((p, n) => `
-    <a class="card rv ${n < 3 ? 'big' : ''}" href="project.html#${esc(p.slug)}" style="--c:${esc(p.color)}">
-      <div class="media">${window.cover(p)}</div>
-      <div class="row"><h3>${esc(p.name)}</h3><span class="yr">${esc(p.meta.launched)}</span></div>
+  // marquee
+  const names = P.map(p => `<span>${esc(p.name)}</span>`).join('');
+  $('mq1').innerHTML = names; $('mq2').innerHTML = names;
+
+  // works
+  $('wc').textContent = `(${String(P.length).padStart(2, '0')})`;
+  const media = p => {
+    if (p.video) return `<video src="${esc(p.video)}" poster="${esc(p.poster || '')}" muted loop playsinline preload="metadata" data-loop data-still="${Number(p.still) || 0}" aria-label="${esc(p.name)} preview"></video>`;
+    if (p.cover) return `<img src="${esc(p.cover)}" alt="${esc(p.name)}" loading="lazy">`;
+    return `<span class="gen" style="background:${esc(p.color)}">${esc(p.name.toLowerCase())}</span>`;
+  };
+  $('list').innerHTML = P.map(p => `
+    <article class="pc rv">
+      <a class="m" href="project.html#${esc(p.slug)}" style="--c:${esc(p.color)}" aria-label="View ${esc(p.name)}">${media(p)}<span class="vw">View work →</span></a>
+      <div class="row"><h3><a href="project.html#${esc(p.slug)}">${esc(p.name)}</a></h3><span class="yr">${esc(p.meta.launched)}</span></div>
       <p>${esc(p.line)}</p>
-      <div class="tags">${p.tag.split(' · ').map(x => `<span class="chip">${esc(x)}</span>`).join('')}</div>
-    </a>`).join('');
-  window.paintCovers();
+      <div class="tags">${p.tag.split(' · ').map(t => `<span>${esc(t)}</span>`).join('')}</div>
+    </article>`).join('');
 
-  // timeline
-  const TL = [
-    ['Chargeflow', 'Marketing website designer & developer', 'May 2025 – Feb 2026', 'Stabilised and then owned a complex marketing site; built Careers, Brand, Product and the Prevent experience with GSAP. Site speed, SEO structure and scalable CMS.'],
-    ['root.io', 'Web designer & front-end developer', 'Aug 2024 – Jan 2025', 'Led design and front-end development for root.io and open.root.io: design systems, complex interactive animation and an interactive product demo.'],
-    ['Freelance', 'Web designer & front-end developer', 'Jan – Aug 2024', 'Branding, UX/UI and web builds from concept to launch, including Nisha Gardens, FaceAI and Bidud 360.'],
-    ['Artlist / Motion Array', 'Graphics curator', 'Sep 2022 – Jan 2024', 'Curated and refined a premium graphics library with the design team.'],
-    ['OBA Industrial Design', 'Industrial & exhibition designer, maker', 'Jan 2020 – Aug 2022', 'Designed and fabricated complex industrial and exhibition displays for museums and private clients.'],
-    ['Swipe', 'Team lead · Branding & marketing', '2017 – 2019', 'Led a build team at a solar-tech startup, then created its brand, pitch decks and marketing to help it raise funds.'],
-    ['Nissim Porat', 'Furniture design intern', '2014 – 2015', 'Designed high-end custom furniture, public spaces and exhibitions with the artist Nissim Porat.']
+  // services
+  const SVC = [
+    ['Signature websites', 'Websites that look like you and sell like your best salesperson. Strategy, UX/UI, code, motion and launch.', '2–6 weeks'],
+    ['Launch sprint', 'A sharp landing page for a launch, campaign or new offer, designed, built and live in about a week.', '~1 week'],
+    ['Website rescue', 'Stuck at 80%? I finish the last 20%: bugs, responsiveness, performance and the polish that makes it feel premium.', 'Fixed scope'],
+    ['AI & automation', 'Practical AI where it saves real hours: smart forms, lead routing, content workflows and AI-assisted builds.', 'New']
   ];
-  $('tl').innerHTML = TL.map(([a, r, y, d]) => `<li><span><b>${esc(a)}</b><em>${esc(r)}</em></span><span class="yr">${esc(y)}</span><small>${esc(d)}</small></li>`).join('');
+  $('svc').innerHTML = SVC.map(([h, p, t], i) => `<div class="svc-row rv"><span class="n">(0${i + 1})</span><h3>${esc(h)}</h3><p>${esc(p)}</p><span class="tag">${esc(t)}</span></div>`).join('');
 
-  // toolkit
-  const TOOLS = [['Figma','img/tool-figma.webp'],['GSAP','✦'],['HTML','img/tool-html.webp'],['CSS','img/tool-css.webp'],['JavaScript','img/tool-js.webp'],['Three.js','△'],['Claude + MCP','✳']];
-  const TOOLS2 = [['Make','◎'],['Zapier','⚡'],['Memberstack','◐'],['Photoshop','img/tool-photoshop.webp'],['Illustrator','img/tool-illustrator.webp'],['Midjourney','img/tool-midjourney.webp'],['3D modelling','◇'],['Video editing','▶']];
-  const tl = a => a.map(([n, i]) => `<span class="tool">${i.startsWith('img/') ? `<img src="${i}" alt="">` : `<i>${i}</i>`}${esc(n)}</span>`).join('');
-  $('m1').innerHTML = $('m1b').innerHTML = tl(TOOLS);
-  $('m2').innerHTML = $('m2b').innerHTML = tl(TOOLS2);
-  const LEARN = [['Innovative Web Design Certificate','Awwwards · 2025'],['Google UX Design Professional Certificate','Google · 2021 – 2023'],['Architecture & Interior Design Diploma','School of Management · 2017 – 2020'],['Music production studies','Muzik · 2015'],['Advanced CSS and Sass','Jonas Schmedtmann'],['Responsive Real-World Websites with HTML & CSS','Jonas Schmedtmann']];
-  $('learn').innerHTML = LEARN.map(([a, b]) => `<li><span>${esc(a)}</span><small>${esc(b)}</small></li>`).join('');
+  // process
+  const STEPS = [
+    ['Discover', 'Goals, users and constraints first. What has to change for the business, and how we will know it worked.'],
+    ['Design', 'Structure, then look and feel: wireframes, a clear visual language and prototypes you can react to.'],
+    ['Build', 'Hand-crafted code, built fast with AI, with motion that means something, a clean CMS and the integrations behind the forms.'],
+    ['Launch & automate', 'QA, speed and SEO basics, then the small automations that save your team time after launch.']
+  ];
+  $('steps').innerHTML = STEPS.map(([h, p], i) => `<div class="step rv" data-i="${i}"><b>0${i + 1}</b><div><h3>${esc(h)}</h3><p>${esc(p)}</p></div></div>`).join('');
 
-  // music reel
-  $('reel').innerHTML = window.MUSIC.map((id, n) => {
-    const vimeo = id.startsWith('vimeo:'), v = id.replace('vimeo:', '');
-    const url = vimeo ? `https://vimeo.com/${v}` : `https://www.youtube.com/watch?v=${v}`;
-    const th = vimeo ? '' : `<img src="https://i.ytimg.com/vi/${v}/hqdefault.jpg" alt="" loading="lazy">`;
-    return `<a href="${url}" target="_blank" rel="noopener"><div class="media">${th}<span class="play"></span></div><span class="t">Soundtrack ${n + 1}</span></a>`;
-  }).join('');
-  const reel = $('reel'), by = d => reel.scrollBy({ left: d * reel.clientWidth * .8, behavior: 'smooth' });
-  $('rp').onclick = () => by(-1); $('rn').onclick = () => by(1);
+  // process diagram: a loop of the four steps; a lime pulse travels it, hover/tap a node or a step to focus it
+  (() => {
+    const box = $('pdiag'); if (!box) return;
+    const OUT = [['Kickoff', 'Audit', 'Goals & KPIs'], ['Wireframes', 'Visual language', 'Prototype'], ['Code + AI', 'CMS', 'Integrations'], ['QA & SEO', 'Analytics', 'Automations']];
+    const P = [[150, 110], [490, 110], [490, 330], [150, 330]], R = 60;
+    // rounded-rectangle loop through the four nodes, clockwise from Discover
+    const d = `M${P[0][0] + R},${P[0][1]} H${P[1][0] - R} A${R},${R} 0 0 1 ${P[1][0]},${P[1][1] + R} V${P[2][1] - R} A${R},${R} 0 0 1 ${P[2][0] - R},${P[2][1]} H${P[3][0] + R} A${R},${R} 0 0 1 ${P[3][0]},${P[3][1] - R} V${P[0][1] + R} A${R},${R} 0 0 1 ${P[0][0] + R},${P[0][1]}`;
+    const lab = [[0, -44, 'middle'], [0, -44, 'middle'], [0, 56, 'middle'], [0, 56, 'middle']];
+    box.innerHTML = `<svg viewBox="0 0 640 440" aria-hidden="false">
+      <path class="trk" d="${d}"/><path class="trk-on" id="pdOn" d="${d}"/>
+      <circle id="pdDot" r="6" fill="var(--lime)"/>
+      <text class="loop" x="320" y="${P[2][1] + 4}" text-anchor="middle" dy="26">↺ measure &amp; improve</text>
+      ${STEPS.map(([h], i) => `<g class="nd" data-i="${i}" tabindex="0" role="button" aria-label="${esc(h)}"><circle cx="${P[i][0]}" cy="${P[i][1]}" r="26"/><text class="num" x="${P[i][0]}" y="${P[i][1] + 5}" text-anchor="middle">0${i + 1}</text><text class="lb" x="${P[i][0] + lab[i][0]}" y="${P[i][1] + lab[i][1]}" text-anchor="${lab[i][2]}">${esc(h)}</text></g>`).join('')}
+      <g class="ctr"><text class="k" x="320" y="176" text-anchor="middle" id="pdK"></text><text class="t" x="320" y="214" text-anchor="middle" id="pdT"></text>
+      ${[0, 1, 2].map(j => `<text class="d" x="320" y="${248 + j * 24}" text-anchor="middle" id="pdD${j}"></text>`).join('')}</g>
+    </svg><span class="hint">Hover or tap a step</span>`;
+    const path = box.querySelector('#pdOn'), dot = box.querySelector('#pdDot'), L = path.getTotalLength(), nodes = [...box.querySelectorAll('.nd')], rows = [...document.querySelectorAll('.step[data-i]')];
+    path.style.strokeDasharray = `0 ${L}`;
+    // length along the path where each node sits
+    const seg = []; { let best = []; for (let i = 0; i < 4; i++) best[i] = { d: 1e9, l: 0 }; for (let l = 0; l <= L; l += 2) { const p = path.getPointAtLength(l); P.forEach(([x, y], i) => { const dd = Math.hypot(p.x - x, p.y - y); if (dd < best[i].d) best[i] = { d: dd, l }; }); } best.forEach((b, i) => seg[i] = b.l); }
+    let cur = -1, pos = 0, paused = false, last = performance.now();
+    const show = i => {
+      if (i === cur) return; cur = i;
+      nodes.forEach((n, j) => n.classList.toggle('on', j === i)); rows.forEach((r, j) => r.classList.toggle('on', j === i));
+      box.querySelector('#pdK').textContent = `Step 0${i + 1}`; box.querySelector('#pdT').textContent = STEPS[i][0];
+      OUT[i].forEach((t, j) => box.querySelector('#pdD' + j).textContent = t);
+    };
+    const place = l => { const p = path.getPointAtLength(l); dot.setAttribute('cx', p.x); dot.setAttribute('cy', p.y); path.style.strokeDasharray = `${l} ${L}`; let i = 0; for (let k = 0; k < 4; k++) if (l + 1 >= seg[k]) i = k; show(i); };
+    const go = i => { paused = true; pos = seg[i]; place(pos); };
+    nodes.forEach((n, i) => { n.addEventListener('mouseenter', () => go(i)); n.addEventListener('click', () => go(i)); n.addEventListener('focus', () => go(i)); n.addEventListener('mouseleave', () => paused = false); n.addEventListener('blur', () => paused = false); });
+    rows.forEach((r, i) => { r.addEventListener('mouseenter', () => go(i)); r.addEventListener('click', () => go(i)); r.addEventListener('mouseleave', () => paused = false); });
+    place(0);
+    if (reduce) return;
+    let vis = false; new IntersectionObserver(es => vis = es[0].isIntersecting).observe(box);
+    const tick = now => { const dt = Math.min(50, now - last); last = now; if (vis && !paused) { pos = (pos + dt * .09) % L; place(pos); } requestAnimationFrame(tick); };
+    requestAnimationFrame(tick);
+  })();
 
-  // "show your true colors" cycle
-  const tc = [...$('tc').children]; let k = 0;
-  const cyc = () => { tc.forEach((s, i) => s.classList.toggle('on', i === k)); k = (k + 1) % tc.length; };
-  cyc(); setInterval(cyc, 1400);
-  tc.forEach((s, i) => s.addEventListener('mouseenter', () => { k = i; cyc(); }));
+  // reveal (motion only; content is never hidden)
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -10% 0px' });
+  document.querySelectorAll('.rv').forEach(el => io.observe(el));
 
-  // view cursor over cards
-  const cur = $('cursor');
-  if (matchMedia('(hover:hover)').matches) {
-    document.addEventListener('pointermove', e => { cur.style.translate = `${e.clientX}px ${e.clientY}px`; });
-    $('grid').addEventListener('pointerover', e => cur.classList.toggle('on', !!e.target.closest('.card')));
-    $('grid').addEventListener('pointerleave', () => cur.classList.remove('on'));
-  }
-
-  // heads follow the pointer a little
-  const heads = [...$('heads').children], foot = $('contact');
-  foot.addEventListener('pointermove', e => {
-    const r = foot.getBoundingClientRect(), x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5;
-    heads.forEach((h, i) => h.style.transform = `translate(${x * (18 + i * 14)}px,${y * (14 + i * 10)}px)`);
+  // videos play only when fully on screen; otherwise they rest on their best scene
+  const rest = v => { v.pause(); const t = +v.dataset.still || 0; if (Math.abs(v.currentTime - t) > .05) v.currentTime = t; };
+  const vio = new IntersectionObserver(es => es.forEach(e => {
+    const v = e.target;
+    if (e.intersectionRatio >= .98 && !reduce) { v.muted = true; const pr = v.play(); if (pr) pr.catch(() => {}); }
+    else rest(v);
+  }), { threshold: [0, .5, .98, 1] });
+  document.querySelectorAll('video[data-loop]').forEach(v => {
+    v.addEventListener('loadedmetadata', () => { if (v.paused) rest(v); }, { once: true });
+    vio.observe(v);
   });
+
+
+  // portrait hover: photo → white mosaic → site-palette mosaic → gentle explode → reassemble → white mosaic → photo
+  (() => {
+    const box = document.getElementById('pt'); if (!box || reduce) return;
+    const cv = box.querySelector('canvas'), ctx = cv.getContext('2d'), photo = box.querySelector('img');
+    const PAL = '----------------------------------------------------------------------------------------------------------------------------------------------------5c46--55----------------------------------------------46414c44312b45------------------------------------------48432e2f2b2626251e2d4a--------------------------------------2f2f22211a2a1d301e1f2f43----------------------------------5025191d1f3324131a1d2524282e------------------------------573f291f1a292f2419140c1919141533----------------------------4a2e28354a544a495a4721170f0f191d37--------------------------4825357486929090927f602f150f1f1c35--------------------------3f196e8e94a0a0a19f977e50221a25233841------------------------352e8e969ba0a8aba194816b35211f242231------------------------444b8e98a1a19b8e938a7f7b461e1c23262b--------------------------5946428792613255677579601a211c212e--------------------------70375a8498674157567d7e712921263f32----------------------------716ea898887e7b889b87783f31616a42--------------------------96979eac9996a8a8aba48d7b53547d8642--------------------------9f9ea6a79b90acb5aea18e755079948b----------------------------999271615a87a6a7a3947d675e879b70----------------------------89674d605e6a6b8b938375695a715a37------------------------------5c647e7d6b60627d79796e5e1922--------------------------------5e726d7c8e8d5a60616b5e5428----------------------------------4c6e657b896b483f4d454a5a------------------------------------46617d7d594f3533302b49----------------------------------------414d453a2f261f1f2a60----------------------------------------4529251e1a1e22293c72----------------------------------------5c38303033373842647d----------------------------------------795643535a5c5a647f7e--------------------------------------8e897d636a716b7588847e6f----------------------------------------90828d928b8e8e7f----------------------'; // brightness of each tile, sampled from the portrait (30×30)
+    const N = 30, T = { tile: 650, color: 600, out: 1000, hold: 180, back: 1100, uncolor: 500, fadeOut: 650 };
+    const INK = ['#141414', '#2b2b2b', '#4a4a48'], MID = ['#8c8c88', '#b3b3ae', '#cfcfca'], LIGHT = ['#e6e6e2', '#f2f2ef'], LIME = ['#dcff3d', '#c8ee2a', '#eaff8a'];
+    let tiles = null, S = 0, busy = false;
+    const ease = x => x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2, eo = x => 1 - Math.pow(1 - x, 3), cl = x => Math.max(0, Math.min(1, x));
+    function build() {
+      const r = box.getBoundingClientRect(), dpr = Math.min(2, devicePixelRatio || 1); S = r.width * dpr;
+      cv.width = cv.height = Math.round(S * 1.6);
+      const ts = S / N; tiles = []; let seed = (Math.random() * 1e6 | 0) + 1; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+      for (let y = 0; y < N; y++) for (let x = 0; x < N; x++) {
+        const hx = PAL.substr((y * N + x) * 2, 2); if (hx[0] === '-') continue; const lum = parseInt(hx, 16) / 255;
+        const cx = (x + .5) / N - .5, cy = (y + .5) / N - .5, ang = Math.atan2(cy, cx) + (rnd() - .5) * .9, dist = (.05 + Math.hypot(cx, cy) * .32) * (.6 + rnd() * .6);
+        const pick = a => a[rnd() * a.length | 0], c = rnd() < .22 ? pick(LIME) : lum < .3 ? pick(INK) : lum < .62 ? pick(MID) : pick(LIGHT); // site palette: ink, greys and lime, by brightness
+        const wl = 86 + lum * 12 + (rnd() - .5) * 4; // white mosaic: near-white stone, a touch darker where the face is darker
+        tiles.push({ x: x * ts, y: y * ts, s: ts, c, w: `hsl(40 8% ${wl | 0}%)`, cd: rnd() * .5,
+          dx: Math.cos(ang) * dist * S, dy: Math.sin(ang) * dist * S - .02 * S, rot: (rnd() - .5) * 1.6, delay: rnd() * .45 + Math.hypot(cx, cy) * .4 });
+      }
+    }
+    function drawTiles(k, appear, col) { // col: 0 = white mosaic, 1 = palette
+      const o = S * .3, g = S / N * .1;
+      for (const t of tiles) {
+        const a = cl((appear - t.delay * .6) / .4); if (a <= 0) continue;
+        const kk = cl(k * 1.25 - t.delay * .25);
+        ctx.save(); ctx.globalAlpha = a * (1 - kk * .15);
+        ctx.translate(o + t.x + t.s / 2 + t.dx * kk, o + t.y + t.s / 2 + t.dy * kk); ctx.rotate(t.rot * kk); const sc = (.6 + .4 * a) * (1 - kk * .12); ctx.scale(sc, sc);
+        const q = t.s - 2 * g, cc = cl((col - t.cd) / .5);
+        ctx.fillStyle = 'rgba(20,20,20,.07)'; ctx.fillRect(-t.s / 2 + g + 1, -t.s / 2 + g + 1.5, q, q);
+        ctx.fillStyle = t.w; ctx.fillRect(-t.s / 2 + g, -t.s / 2 + g, q, q);
+        if (cc > 0) { ctx.globalAlpha *= cc; ctx.fillStyle = t.c; ctx.fillRect(-t.s / 2 + g, -t.s / 2 + g, q, q); ctx.globalAlpha /= cc; }
+        ctx.fillStyle = 'rgba(255,255,255,.22)'; ctx.fillRect(-t.s / 2 + g, -t.s / 2 + g, t.s - 2 * g, (t.s - 2 * g) * .22);
+        ctx.restore();
+      }
+    }
+    function play() {
+      if (busy || !photo.complete) return; busy = true; build(); box.classList.add('morph');
+      const t0 = performance.now(), o = S * .3, e1 = T.tile, e1b = e1 + T.color, e2 = e1b + T.out, e3 = e2 + T.hold, e4 = e3 + T.back, e4b = e4 + T.uncolor, e5 = e4b + T.fadeOut;
+      const frame = now => {
+        const t = now - t0; ctx.clearRect(0, 0, cv.width, cv.height);
+        if (t < e1) { const k = t / e1; ctx.globalAlpha = 1 - cl(k * 1.4 - .3); ctx.drawImage(photo, o, o, S, S); ctx.globalAlpha = 1; drawTiles(0, k * 1.7, 0); }
+        else if (t < e1b) drawTiles(0, 2, (t - e1) / T.color);
+        else if (t < e2) drawTiles(eo((t - e1b) / T.out), 2, 1);
+        else if (t < e3) drawTiles(1, 2, 1);
+        else if (t < e4) drawTiles(1 - ease((t - e3) / T.back), 2, 1);
+        else if (t < e4b) drawTiles(0, 2, 1 - (t - e4) / T.uncolor);
+        else if (t < e5) { const k = ease((t - e4b) / T.fadeOut); drawTiles(0, 2, 0); ctx.globalAlpha = k; ctx.drawImage(photo, o, o, S, S); ctx.globalAlpha = 1; }
+        else { box.classList.remove('morph'); ctx.clearRect(0, 0, cv.width, cv.height); busy = false; return; }
+        requestAnimationFrame(frame);
+      };
+      requestAnimationFrame(frame);
+    }
+    box.addEventListener('mouseenter', play); box.addEventListener('click', play);
+  })();
 
   // copy email
   $('copy').addEventListener('click', async () => {
     const em = $('copy').dataset.email, l = $('copyl');
-    try { await navigator.clipboard.writeText(em); l.textContent = 'Copied ✓'; }
-    catch { location.href = 'mailto:' + em; }
-    setTimeout(() => l.textContent = 'Email, click to copy', 2200);
+    try { await navigator.clipboard.writeText(em); l.textContent = 'copied ✓'; } catch { location.href = 'mailto:' + em; }
+    setTimeout(() => l.textContent = 'click to copy', 2000);
   });
-
-  $('yr').textContent = new Date().getFullYear();
 }
 </script>
 </body>
