@@ -99,8 +99,8 @@ window.PROJECTS = [
   line: "48 spirit animals, each a rotating 3D star constellation. Designed and built in conversation with AI.",
   color: "#000000", ink: "light", accent: "#f2c014",
   cover: "", cover_style: "stars",
-  video: "video/totem.mp4", poster: "video/totem-poster.jpg", fit: "contain",
-  link: "https://totem-6a3a4d.webflow.io",
+  video: "video/totem.mp4", poster: "video/totem-poster.jpg",
+  link: "https://totem-beige.vercel.app/",
   meta: { role: "Concept, design & AI-assisted development", scope: "48 animals", launched: "2026" },
   blocks: [
     { h: "The spark", p: [
@@ -126,8 +126,9 @@ window.PROJECTS = [
   line: "A music social network that pops the algorithm bubble, with recommendations from real people instead of a feed.",
   color: "#111111", ink: "light", accent: "#ff4f9a",
   cover: "img/jukboxx-cover.webp",
-  link: "https://www.jukboxx.co/",
-  meta: { role: "UX/UI designer · Web developer", scope: "Web app", launched: "Beta" },
+  video: "video/jukboxx.mp4", poster: "video/jukboxx-poster.jpg",
+  link: "https://jukboxx.vercel.app/",
+  meta: { role: "UX/UI designer · Web developer", scope: "Web app: channel, chart, wall", launched: "Live" },
   blocks: [
     { p: ["Jukboxx is a social network where music lovers play music, share their opinions about it, and discover new music through people and influencers instead of algorithms."] },
     { imgs: ["img/jukboxx-app.webp"], cols: 1 },
