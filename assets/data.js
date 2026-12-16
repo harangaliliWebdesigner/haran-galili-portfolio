@@ -279,32 +279,6 @@ window.PROJECTS = [
     { p: ["I also designed printed business cards, stickers and signage for the offices and meetings."] },
     { imgs: ["img/swipe-print.webp"], cols: 1 }
   ]
-},
-{
-  slug: "giventake",
-  name: "Giventake",
-  tag: "Product concept · Mobile app",
-  line: "A local market app for small communities, with an optional community coin.",
-  color: "#1a1033", ink: "light", accent: "#a78bfa",
-  cover: "img/giventake-cover.webp",
-  meta: { role: "Product designer", scope: "Mobile app concept", launched: "Ongoing" },
-  blocks: [
-    { p: ["Giventake is my ongoing effort to design a local market app that's easy to use and supports a wider range of transactions within a small community, encouraging local commerce, personal freedom and sustainability from the bottom up."] },
-    { imgs: ["img/giventake-1.webp"], cols: 1 },
-    { h: "The vision", p: [
-      "Books about economics and sustainability got me thinking differently. Money only has value because we trust it, and the game rarely favours ordinary people.",
-      "What if we embraced \"producerism\" instead: trusting a local, closed community coin that isn't tied to the global system, and producing, selling and buying with it, so wealth and power stay close to home?"] },
-    { imgs: ["img/giventake-2.webp", "img/giventake-3.webp"], cols: 2 },
-    { h: "Many iterations", p: ["Over a couple of years I built many versions and tested them with users, looking for something that works for very different kinds of people."] },
-    { imgs: ["img/giventake-it-1.webp", "img/giventake-it-2.webp", "img/giventake-it-3.webp"], cols: 3 },
-    { h: "User testing", quotes: [
-      ["“I like the idea of an exchange app in a local coin, but you have to support regular money too, or no one will use it.”", "Ron Galili", "Senior Product Manager, Gilead Sciences"],
-      ["“Why would people make something and sell it for a coin you just invented? You need to create a motivation to use it.”", "Yaron Sagi", "CEO, Plonter"],
-      ["“Make it as easy as possible. When people are hungry, they want their food fast, with no fuss.”", "Ron Madar-Halevi", "Project Manager, Fuel Choices"]] },
-    { h: "The app", p: [
-      "For beginners it works like a regular delivery app, with all the community's food and service providers in one place. Experienced users unlock a second layer: the local coin, goods exchange, and community contests with prizes."] },
-    { imgs: ["img/giventake-app-1.webp", "img/giventake-app-2.webp"], cols: 2 }
-  ]
 }
 ];
 
