@@ -70,6 +70,9 @@ p{margin:0}a{color:inherit;text-decoration:none}img,video{display:block;max-widt
 .portrait img{width:100%;height:100%;object-fit:contain;transition:opacity .25s}
 .portrait canvas{position:absolute;left:-30%;top:-30%;width:160%;height:160%;pointer-events:none;z-index:2}
 .portrait.morph img{opacity:0}
+.portrait::before,.portrait::after{content:"";position:absolute;background:#d9d9d6;pointer-events:none;z-index:1}
+.portrait::before{left:87.1%;top:70%;width:1px;height:44%}
+.portrait::after{top:100%;left:calc(-1 * var(--toLeft, 0px));height:1px;width:calc(var(--toLeft, 0px) + 101%)}
 .hero-meta{position:relative;z-index:2;text-align:center;max-width:42em;margin:28px auto 0;padding-bottom:clamp(36px,5vw,64px);font-size:clamp(17px,1.4vw,20px);font-weight:500;line-height:1.4}
 .avail{display:inline-flex;align-items:center;gap:8px;margin-top:16px;font-size:16px}
 .avail i{width:12px;height:12px;border-radius:50%;background:var(--lime);box-shadow:0 0 0 0 #dcff3d;animation:ping 2.4s infinite}
@@ -85,7 +88,7 @@ p{margin:0}a{color:inherit;text-decoration:none}img,video{display:block;max-widt
         <p class="suf" aria-label="web designer, developer, UX/UI designer, motion designer, brand designer, AI builder"><span class="d">.</span><span id="suf">webdesigner</span></p>
         <p class="folio">Folio 2026</p>
       </div>
-      <div class="portrait" id="pt"><img src="img/portrait-v2.webp" alt="Haran Galili" fetchpriority="high"><canvas aria-hidden="true"></canvas></div>
+      <div class="portrait" id="pt"><img src="img/portrait-v3.webp" alt="Haran Galili" fetchpriority="high"><canvas aria-hidden="true"></canvas></div>
     </div>
     <div class="hero-meta">
       <p>Web designer &amp; developer. I design and build distinctive websites, brands and interactive experiences, and put practical AI to work behind them.</p>
@@ -391,11 +394,16 @@ p{margin:0}a{color:inherit;text-decoration:none}img,video{display:block;max-widt
   });
 
 
+  // bottom guide line under the portrait runs left to where the hero text starts
+  (() => { const pt = document.getElementById('pt'), mid = pt && pt.closest('.hero-mid'); if (!mid) return;
+    const fit = () => pt.style.setProperty('--toLeft', Math.max(0, pt.getBoundingClientRect().left - mid.getBoundingClientRect().left) + 'px');
+    fit(); addEventListener('resize', fit); })();
+
   // portrait hover: photo → white mosaic → site-palette mosaic → gentle explode → reassemble → white mosaic → photo
   (() => {
     const box = document.getElementById('pt'); if (!box || reduce) return;
     const cv = box.querySelector('canvas'), ctx = cv.getContext('2d'), photo = box.querySelector('img');
-    const PAL = '----------------------------------------------------------------------------------------------------------------------------------------------------5c46--55----------------------------------------------46414c44312b45------------------------------------------48432e2f2b2626251e2d4a--------------------------------------2f2f22211a2a1d301e1f2f43----------------------------------5025191d1f3324131a1d2524282e------------------------------573f291f1a292f2419140c1919141533----------------------------4a2e28354a544a495a4721170f0f191d37--------------------------4825357486929090927f602f150f1f1c35--------------------------3f196e8e94a0a0a19f977e50221a25233841------------------------352e8e969ba0a8aba194816b35211f242231------------------------444b8e98a1a19b8e938a7f7b461e1c23262b--------------------------5946428792613255677579601a211c212e--------------------------70375a8498674157567d7e712921263f32----------------------------716ea898887e7b889b87783f31616a42--------------------------96979eac9996a8a8aba48d7b53547d8642--------------------------9f9ea6a79b90acb5aea18e755079948b----------------------------999271615a87a6a7a3947d675e879b70----------------------------89674d605e6a6b8b938375695a715a37------------------------------5c647e7d6b60627d79796e5e1922--------------------------------5e726d7c8e8d5a60616b5e5428----------------------------------4c6e657b896b483f4d454a5a------------------------------------46617d7d594f3533302b49----------------------------------------414d453a2f261f1f2a60----------------------------------------4529251e1a1e22293c72----------------------------------------5c38303033373842647d----------------------------------------795643535a5c5a647f7e--------------------------------------8e897d636a716b7588847e6f----------------------------------------90828d928b8e8e7f----------------------'; // brightness of each tile, sampled from the portrait (30×30)
+    const PAL = '--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------655767--------------------------------------------------6a5a5a4c504d716f----------------------------------------795a5c4347383c323c3c43--------------------------------------4f463838303e3a372f353a47----------------------------------6f3a3c48576574726735323a3e----------------------------------544257949b96908c8a6938424f----------------------------------4f5a92a7aaa39e97917f4b35485a--------------------------------4b6b9fadaeaba4978d8579424153--------------------------------4a88a7aea89360505a717f5e426765------------------------------4b96938d9c6d45555270897c5a7977--------------------------------713f41a8906f7d7d9c9b896b7989--------------------------------61626baea199a4adaca186658e9b--------------------------------8e8a94b1a49a9faaa391795c8287--------------------------------93a7aaa17c7798a0987f6e5d2b2e324975----------------------------94996e5a5a6b626d6b705c2b2d3232485981------------------------757c4d635e5c645753573f2530352b3c3a5a------------------------564f6493878481544233262333352537323a4d------------------------3f6b64647e7145301f222f35302f3131353c------------------------3245717f6b502b17242533372b352f2e3141--------------------------2b41423a220a1228303535323326292f72------------------------3515140a090509232a32372e372f25254477------------------------2815130e1511152b3232312932251c2b5c67------------------------1e1a1f1315131a2b32302b252a1a1f5d6569------------------------191919110c13262b2b2a2919222856646769------------------------170e12171f22292b2624240f265c6f6f6d6b--------------------------0e070c1f192826221f1d2e7d7975716d71--------'; // brightness of each tile, sampled from the portrait (30×30)
     const N = 30, T = { tile: 650, color: 600, out: 1000, hold: 180, back: 1100, uncolor: 500, fadeOut: 650 };
     const INK = ['#141414', '#2b2b2b', '#4a4a48'], MID = ['#8c8c88', '#b3b3ae', '#cfcfca'], LIGHT = ['#e6e6e2', '#f2f2ef'], LIME = ['#dcff3d', '#c8ee2a', '#eaff8a'];
     let tiles = null, S = 0, busy = false;
