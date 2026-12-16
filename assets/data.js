@@ -94,43 +94,13 @@ window.PROJECTS = [
   ]
 },
 {
-  slug: "drop-a-dance",
-  name: "Drop-a-Dance",
-  tag: "Product · Camera motion tracking · Web app",
-  line: "Dance in front of your phone, and an illustrated character copies your moves. Then send it as a greeting card.",
-  color: "#FD2B8E", ink: "light", accent: "#FFD23F",
-  video: "video/drop-a-dance.mp4", poster: "video/drop-a-dance-poster.jpg", still: 3.3,
-  link: "https://drop-a-dance.vercel.app/",
-  meta: { role: "Product, UX & development (with illustrator Nadir)", scope: "Web app: tracking, 16 characters, video cards", launched: "MVP 2026" },
-  blocks: [
-    { p: ["Drop-a-Dance turns a few seconds of your dancing into an animated greeting card. You pick a character, dance in front of your phone's camera, choose your best moment, add a line of text, and send it as a short video, usually on WhatsApp. It's a personal greeting that feels like you, without anyone having to see you on camera."] },
-    { h: "The idea", p: [
-      "Video greetings are lovely, but most people are shy on camera. What if your body did the talking and a character took the spotlight? The receiver gets a funny, colourful dancer moving exactly like you, and the line \"I sent you my moves\".",
-      "I lead product, UX and the build. Nadir, an illustrator and artist, leads character design and art direction."] },
-    { loop: "video/dad-track.mp4", poster: "video/dad-track-poster.jpg", caption: "The camera finds your body points, and the character follows them in real time." },
-    { h: "How it works", p: [
-      "Everything runs in the browser, with no app to install and no server. Pose tracking runs on the device, and the camera video is never uploaded.",
-      "A motion engine maps your joints onto the character: limbs follow your direction and reach, the spine bends, and hair, skirts and dreadlocks swing on springs. If your legs are out of frame, the character dances them for you. Face and hand tracking add blinks, smiles and gestures when the phone is fast enough."] },
-    { stats: [["16", "characters"], ["8", "card designs"], ["0", "servers or accounts"]] },
-    { h: "A cast drawn in code", p: [
-      "We explored puppets cut from illustration sheets and stretchable raster rigs before moving to vector characters drawn entirely in code. That made them light (about 100 KB for the whole cast), sharp at any size and free to bend without breaking. Today there are two series: a flat editorial look and a warmer, textured gouache look."] },
-    { loop: "video/dad-lineup.mp4", poster: "video/dad-lineup-poster.jpg", caption: "Two series of eight characters: editorial flat (top) and gouache (bottom)." },
-    { h: "The flow", p: ["Pick a character, allow the camera (or try demo moves), dance for one to ten minutes, then drag two handles to choose the part to send. Auto-pick finds your liveliest seconds for you."] },
-    { imgs: ["img/dad-flow1.webp"], cols: 1, caption: "Home, choose a character, dance, pick your best moment" },
-    { h: "From dance to card", p: ["The card editor offers ready-made headlines in English and Hebrew, eight card designs and optional music, and can add a small camera window so the receiver knows it's really you. The card is exported as an MP4 on the phone itself, ready to share."] },
-    { imgs: ["img/dad-flow2.webp"], cols: 1, caption: "Your best moves, make it yours, ready to send" },
-    { pull: "Your moves, their character, one tap to send." },
-    { h: "Where it stands", p: ["The MVP is live for testing. Next steps are user testing with real senders and receivers, licensed music and a shorter path from dance to send."] }
-  ]
-},
-{
   slug: "totem",
   name: "TOTEM",
   tag: "AI-built web experience · Three.js · Claude + MCP",
   line: "48 spirit animals, each a rotating 3D star constellation. Designed and built in conversation with AI.",
   color: "#000000", ink: "light", accent: "#f2c014",
   cover: "", cover_style: "stars",
-  video: "video/totem.mp4", poster: "video/totem-poster.jpg", still: 7.2,
+  video: "video/totem.mp4", poster: "video/totem-poster.jpg", still: 0.3,
   link: "https://totem-beige.vercel.app/",
   meta: { role: "Concept, design & AI-assisted development", scope: "48 animals", launched: "2026" },
   blocks: [
@@ -308,6 +278,36 @@ window.PROJECTS = [
     { imgs: ["img/swipe-pres-1.webp", "img/swipe-pres-2.webp", "img/swipe-pres-3.webp"], cols: 3 },
     { p: ["I also designed printed business cards, stickers and signage for the offices and meetings."] },
     { imgs: ["img/swipe-print.webp"], cols: 1 }
+  ]
+},
+{
+  slug: "drop-a-dance",
+  name: "Drop-a-Dance",
+  tag: "Product · Camera motion tracking · Web app",
+  line: "Dance in front of your phone, and an illustrated character copies your moves. Then send it as a greeting card.",
+  color: "#FD2B8E", ink: "light", accent: "#FFD23F",
+  video: "video/drop-a-dance.mp4", poster: "video/drop-a-dance-poster.jpg", still: 3.3,
+  link: "https://drop-a-dance.vercel.app/",
+  meta: { role: "Product, UX & development (with illustrator Nadir)", scope: "Web app: tracking, 16 characters, video cards", launched: "MVP 2026" },
+  blocks: [
+    { p: ["Drop-a-Dance turns a few seconds of your dancing into an animated greeting card. You pick a character, dance in front of your phone's camera, choose your best moment, add a line of text, and send it as a short video, usually on WhatsApp. It's a personal greeting that feels like you, without anyone having to see you on camera."] },
+    { h: "The idea", p: [
+      "Video greetings are lovely, but most people are shy on camera. What if your body did the talking and a character took the spotlight? The receiver gets a funny, colourful dancer moving exactly like you, and the line \"I sent you my moves\".",
+      "I lead product, UX and the build. Nadir, an illustrator and artist, leads character design and art direction."] },
+    { loop: "video/dad-track.mp4", poster: "video/dad-track-poster.jpg", caption: "The camera finds your body points, and the character follows them in real time." },
+    { h: "How it works", p: [
+      "Everything runs in the browser, with no app to install and no server. Pose tracking runs on the device, and the camera video is never uploaded.",
+      "A motion engine maps your joints onto the character: limbs follow your direction and reach, the spine bends, and hair, skirts and dreadlocks swing on springs. If your legs are out of frame, the character dances them for you. Face and hand tracking add blinks, smiles and gestures when the phone is fast enough."] },
+    { stats: [["16", "characters"], ["8", "card designs"], ["0", "servers or accounts"]] },
+    { h: "A cast drawn in code", p: [
+      "We explored puppets cut from illustration sheets and stretchable raster rigs before moving to vector characters drawn entirely in code. That made them light (about 100 KB for the whole cast), sharp at any size and free to bend without breaking. Today there are two series: a flat editorial look and a warmer, textured gouache look."] },
+    { loop: "video/dad-lineup.mp4", poster: "video/dad-lineup-poster.jpg", caption: "Two series of eight characters: editorial flat (top) and gouache (bottom)." },
+    { h: "The flow", p: ["Pick a character, allow the camera (or try demo moves), dance for one to ten minutes, then drag two handles to choose the part to send. Auto-pick finds your liveliest seconds for you."] },
+    { imgs: ["img/dad-flow1.webp"], cols: 1, caption: "Home, choose a character, dance, pick your best moment" },
+    { h: "From dance to card", p: ["The card editor offers ready-made headlines in English and Hebrew, eight card designs and optional music, and can add a small camera window so the receiver knows it's really you. The card is exported as an MP4 on the phone itself, ready to share."] },
+    { imgs: ["img/dad-flow2.webp"], cols: 1, caption: "Your best moves, make it yours, ready to send" },
+    { pull: "Your moves, their character, one tap to send." },
+    { h: "Where it stands", p: ["The MVP is live for testing. Next steps are user testing with real senders and receivers, licensed music and a shorter path from dance to send."] }
   ]
 }
 ];
