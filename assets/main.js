@@ -5,7 +5,7 @@
   window.esc = esc;
 
   /* ---------- covers: image, or a designed cover in the project colour ---------- */
-  const PILLS = { chargeflow: ['Prevent', 'Careers', 'Brand', 'GSAP', 'ScrollTrigger', 'Webflow'] };
+  const PILLS = { chargeflow: ['Prevent', 'Careers', 'Brand', 'GSAP', 'ScrollTrigger', 'JavaScript'] };
   window.cover = p => {
     if (p.video) return `<video src="${esc(p.video)}" poster="${esc(p.poster || '')}" muted loop playsinline preload="metadata" aria-label="${esc(p.name)} preview" data-loop${p.fit === 'contain' ? ' style="object-fit:contain"' : ''}></video>`;
     if (p.cover) return `<img src="${esc(p.cover)}" alt="${esc(p.name)}" loading="lazy">`;

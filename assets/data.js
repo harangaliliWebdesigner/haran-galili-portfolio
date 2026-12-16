@@ -29,8 +29,8 @@ window.PROJECTS = [
 {
   slug: "chargeflow",
   name: "Chargeflow",
-  tag: "SaaS marketing site · Webflow · GSAP",
-  line: "Took over a complex, bug-heavy Webflow site, stabilised it, then built and shipped its most ambitious, animation-heavy pages.",
+  tag: "SaaS marketing site · JavaScript · GSAP",
+  line: "Took over a complex, bug-heavy marketing site, stabilised it, then built and shipped its most ambitious, animation-heavy pages.",
   color: "#000000", ink: "light", accent: "#2cf51a",
   cover: "", youtube: "W3CwyWPkSKQ",
   video: "video/chargeflow.mp4", poster: "video/chargeflow-poster.jpg", still: 8.2, fit: "contain",
@@ -39,7 +39,7 @@ window.PROJECTS = [
   blocks: [
     { h: "Building a complex SaaS marketing experience", p: [
       "Chargeflow helps e-commerce businesses recover revenue lost to payment disputes and chargebacks.",
-      "I joined after its marketing site had gone through a long, highly iterative build with an established agency. The result was a sophisticated but increasingly fragile Webflow project: layers of custom code, interactions and functionality, and a long list of bugs and inconsistencies.",
+      "I joined after its marketing site had gone through a long, highly iterative build with an established agency. The result was a sophisticated but increasingly fragile site: layers of custom code, interactions and functionality, and a long list of bugs and inconsistencies.",
       "My first job was to get under the hood. I traced how the components and interactions fit together, found the sources of the issues, and systematically fixed and stabilised the site. From there my role grew into ongoing ownership of the website's development."] },
     { h: "Pages I built and shipped", p: [
       "I usually worked from designs by Chargeflow's design team and owned everything after the static frame: development, interaction, motion and the plumbing behind it."] },
@@ -49,14 +49,14 @@ window.PROJECTS = [
       "Interactive experiences with JavaScript, GSAP, Lottie and Three.js, including a 3D experience on the Prevent page with a fallback",
       "A multi-step quiz on the Automation page, UTM handling, and lead flows connected through Make and HubSpot",
       "GA4 events, form behaviour and duplicate-submission prevention",
-      "Reverse-engineering, debugging and maintaining a live, complex Webflow environment",
+      "Reverse-engineering, debugging and maintaining a live, complex production site",
       "Responsive QA and working across design, marketing, development and operations"] },
     { h: "Prevent", p: [
-      "One of the larger initiatives was Prevent, a product marketing experience combining detailed product storytelling with custom interactions, animation and marketing functionality. I owned the Webflow implementation, interactions and animation through many iterations."] },
+      "One of the larger initiatives was Prevent, a product marketing experience combining detailed product storytelling with custom interactions, animation and marketing functionality. I owned the front-end implementation, interactions and animation through many iterations."] },
     { video: "eW_7JDNOe84", poster: "video/cf-blackfriday-poster.jpg", caption: "Making of the Black Friday campaign page" },
     { h: "Swag page", p: ["A playful page for Chargeflow's merch: product shots that float, react and open in a lightbox."] },
     { imgs: ["img/cf-swag-glove.webp", "img/cf-swag-keychain.webp"], cols: 2 },
-    { h: "The stack", p: ["Webflow · JavaScript · GSAP · ScrollTrigger · Lottie · Three.js · Webflow CMS · Make · HubSpot · Google Tag Manager · GA4"] },
+    { h: "The stack", p: ["JavaScript · GSAP · ScrollTrigger · Lottie · Three.js · CMS · Make · HubSpot · Google Tag Manager · GA4"] },
     { pull: "Reverse engineering → Stabilisation → Development → Motion & interaction → Automation → Launch" },
     { h: "The outcome", p: [
       "A website that had become hard to maintain turned into a platform that could keep evolving with the business, with me taking increasing ownership of its technical execution and ongoing development."] }
@@ -71,7 +71,7 @@ window.PROJECTS = [
   cover: "img/root-cover.webp", youtube: "eTS3XXvo6qo",
   video: "video/root-io.mp4", poster: "video/root-io-poster.jpg", still: 11.5,
   link: "https://root.io",
-  meta: { role: "Web designer & Webflow developer · Motion", scope: "root.io + open.root.io", launched: "Aug 2024 – Jan 2025" },
+  meta: { role: "Web designer & front-end developer · Motion", scope: "root.io + open.root.io", launched: "Aug 2024 – Jan 2025" },
   blocks: [
     { h: "The brief", p: [
       "root.io builds automated vulnerability remediation for container images: it finds the security issues in the open-source layers your software runs on and patches them for you.",
@@ -126,7 +126,7 @@ window.PROJECTS = [
 {
   slug: "totem",
   name: "TOTEM",
-  tag: "AI-built web experience · Three.js · Webflow MCP",
+  tag: "AI-built web experience · Three.js · Claude + MCP",
   line: "48 spirit animals, each a rotating 3D star constellation. Designed and built in conversation with AI.",
   color: "#000000", ink: "light", accent: "#f2c014",
   cover: "", cover_style: "stars",
@@ -139,13 +139,13 @@ window.PROJECTS = [
       "TOTEM became a collection of 48 spirit animals, each with bilingual content, personality traits and, at its centre, a unique 3D constellation you can rotate and explore."] },
     { h: "48 constellations", p: ["Every animal is a hand-tuned set of stars, lines and translucent surfaces, rendered live with Three.js against a night sky."] },
     { imgs: ["img/totem-wolf.webp", "img/totem-eagle.webp", "img/totem-bear.webp", "img/totem-peacock.webp", "img/totem-butterfly.webp", "img/totem-cheetah.webp"], cols: 3, caption: "Wolf, eagle, bear, peacock, butterfly and cheetah" },
-    { h: "The stack: Webflow CMS meets Three.js", p: [
-      "Webflow's CMS holds the animal data: names, traits, meanings, compatibility. Custom Three.js code powers the 3D viewer on each animal's page. 48 animals meant 48 unique star models, each needing coordinates for stars, connecting lines and mesh surfaces."] },
+    { h: "The stack: a CMS meets Three.js", p: [
+      "A CMS holds the animal data: names, traits, meanings, compatibility. Custom Three.js code powers the 3D viewer on each animal's page. 48 animals meant 48 unique star models, each needing coordinates for stars, connecting lines and mesh surfaces."] },
     { pull: "AI didn't just help me code faster. It collapsed the distance between having an idea and seeing it live on the page." },
     { h: "AI as a creative partner", p: [
-      "I built TOTEM with Claude connected to Webflow through MCP, so it could read and change the project directly: create pages, edit styles, fill CMS items and write custom code, all through conversation. Structuring the CMS collection, which would normally take an hour of manual setup, happened in a single turn."] },
+      "I built TOTEM with Claude connected to the project through MCP, so it could read and change it directly: create pages, edit styles, fill CMS items and write custom code, all through conversation. Structuring the CMS collection, which would normally take an hour of manual setup, happened in a single turn."] },
     { h: "The bug that nearly broke everything", p: [
-      "Halfway through, every constellation stopped rendering. No console errors, just blank canvases. The cause turned out to be Webflow's rich-text editor silently encoding arrow functions. The fix meant rewriting the functions across every model, and that refactor ran across all the CMS items in one session."] },
+      "Halfway through, every constellation stopped rendering. No console errors, just blank canvases. The cause turned out to be the CMS's rich-text editor silently encoding arrow functions. The fix meant rewriting the functions across every model, and that refactor ran across all the CMS items in one session."] },
     { h: "A new workflow", p: [
       "The traditional loop is think, plan, open tools, execute, review, iterate. Here it became think, describe, review. It's not magic, and it doesn't replace creativity. It's a collaborator that never gets tired, remembers every detail, and turns rough ideas into working code while you're still explaining them."] }
   ]
@@ -187,7 +187,7 @@ window.PROJECTS = [
 {
   slug: "nisha-gardens",
   name: "Nisha Gardens",
-  tag: "Web design · Webflow",
+  tag: "Web design · Development",
   line: "A clean, architectural website for a landscape design studio whose clients include architecture firms.",
   color: "#e9eee3", ink: "dark", accent: "#4f6b3a",
   cover: "img/nisha-cover.webp", youtube: "G-qEROhPAEY",
@@ -204,7 +204,7 @@ window.PROJECTS = [
     { h: "A more architectural brand language", p: [
       "I kept the design language they already had, removed the elements that felt too decorative, and chose two new typefaces: one that conveys quality and one that connects to the land. The result is more modern and architectural without losing the warm, personal character that represents them so well."] },
     { pull: "“OMG, this is so accurate!” — Adi, on first seeing the site" },
-    { imgs: ["img/nisha-site-1.webp", "img/nisha-site-2.webp", "img/nisha-site-3.webp"], cols: 3, caption: "Designed and built in Webflow" },
+    { imgs: ["img/nisha-site-1.webp", "img/nisha-site-2.webp", "img/nisha-site-3.webp"], cols: 3, caption: "Designed and built by me" },
   ]
 },
 {

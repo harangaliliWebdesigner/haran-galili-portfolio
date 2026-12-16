@@ -98,7 +98,7 @@
       <p>One person from first sketch to live site: design taste, the skills to build it, and no hand-offs in between.</p>
     </div>
     <div class="notes">
-      <article class="note"><h3>Signature websites</h3><p>Websites that look like you and sell like your best salesperson. Strategy, UX/UI, Webflow or code, animation and launch.</p><span class="tag">2–6 weeks</span></article>
+      <article class="note"><h3>Signature websites</h3><p>Websites that look like you and sell like your best salesperson. Strategy, UX/UI, code, animation and launch.</p><span class="tag">2–6 weeks</span></article>
       <article class="note"><h3>Launch sprint</h3><p>A sharp landing page for a launch, campaign or new offer, designed, built and live in about a week.</p><span class="tag">About 1 week</span></article>
       <article class="note"><h3>Website rescue</h3><p>Stuck at 80%? I finish the last 20%: bugs, responsiveness, performance and the polish that makes it feel premium.</p><span class="tag">Like I did for Chargeflow</span></article>
       <article class="note"><h3>AI &amp; automation</h3><p>Practical AI where it saves real hours: smart forms, lead routing, content workflows, and AI-assisted builds.</p><span class="tag">New · see TOTEM</span></article>
@@ -177,7 +177,7 @@
     <div class="intro rv">
       <h2>Designer who builds.</h2>
       <p>I'm Haran Galili, a senior web designer and developer based in Israel. For over ten years I've designed and made things, from furniture and museum exhibitions to brands, apps and marketing websites for tech companies.</p>
-      <p>Clients get one person who cares about how it looks <em>and</em> how it works: UX/UI, Webflow and front-end development, GSAP motion, and now AI-assisted building and automation. I work in a personal, step-by-step way, so the result fits your taste and where the web is going.</p>
+      <p>Clients get one person who cares about how it looks <em>and</em> how it works: UX/UI, front-end development, GSAP motion, and now AI-assisted building and automation. I work in a personal, step-by-step way, so the result fits your taste and where the web is going.</p>
       <div class="facts">
         <div><b>10+</b><span>years designing &amp; making</span></div>
         <div><b>10</b><span>featured projects</span></div>
@@ -285,7 +285,7 @@
       <a href="https://www.facebook.com/haran.galili/">Facebook</a>
     </div>
     <p class="giant" aria-hidden="true">harangalili</p>
-    <div class="legal"><span>© <span id="yr"></span> Haran Galili · Webflow &amp; web design, Israel</span><a class="link" href="#top">Back to top ↑</a></div>
+    <div class="legal"><span>© <span id="yr"></span> Haran Galili · Web design &amp; development, Israel</span><a class="link" href="#top">Back to top ↑</a></div>
   </div>
 </footer>
 
@@ -326,9 +326,9 @@
 
   // timeline
   const TL = [
-    ['Chargeflow', 'Marketing website designer & developer', 'May 2025 – Feb 2026', 'Stabilised and then owned a complex Webflow marketing site; built Careers, Brand, Product and the Prevent experience with GSAP. Site speed, SEO structure and scalable CMS.'],
-    ['root.io', 'Web designer & Webflow developer', 'Aug 2024 – Jan 2025', 'Led design and front-end development for root.io and open.root.io: design systems, complex interactive animation and an interactive product demo.'],
-    ['Freelance', 'Web designer & Webflow developer', 'Jan – Aug 2024', 'Branding, UX/UI and Webflow builds from concept to launch, including Nisha Gardens, FaceAI and Bidud 360.'],
+    ['Chargeflow', 'Marketing website designer & developer', 'May 2025 – Feb 2026', 'Stabilised and then owned a complex marketing site; built Careers, Brand, Product and the Prevent experience with GSAP. Site speed, SEO structure and scalable CMS.'],
+    ['root.io', 'Web designer & front-end developer', 'Aug 2024 – Jan 2025', 'Led design and front-end development for root.io and open.root.io: design systems, complex interactive animation and an interactive product demo.'],
+    ['Freelance', 'Web designer & front-end developer', 'Jan – Aug 2024', 'Branding, UX/UI and web builds from concept to launch, including Nisha Gardens, FaceAI and Bidud 360.'],
     ['Artlist / Motion Array', 'Graphics curator', 'Sep 2022 – Jan 2024', 'Curated and refined a premium graphics library with the design team.'],
     ['OBA Industrial Design', 'Industrial & exhibition designer, maker', 'Jan 2020 – Aug 2022', 'Designed and fabricated complex industrial and exhibition displays for museums and private clients.'],
     ['Swipe', 'Team lead · Branding & marketing', '2017 – 2019', 'Led a build team at a solar-tech startup, then created its brand, pitch decks and marketing to help it raise funds.'],
@@ -337,12 +337,12 @@
   $('tl').innerHTML = TL.map(([a, r, y, d]) => `<li><span><b>${esc(a)}</b><em>${esc(r)}</em></span><span class="yr">${esc(y)}</span><small>${esc(d)}</small></li>`).join('');
 
   // toolkit
-  const TOOLS = [['Figma','img/tool-figma.webp'],['Webflow','img/tool-webflow.webp'],['GSAP','✦'],['HTML','img/tool-html.webp'],['CSS','img/tool-css.webp'],['JavaScript','img/tool-js.webp'],['Three.js','△'],['Claude + MCP','✳']];
+  const TOOLS = [['Figma','img/tool-figma.webp'],['GSAP','✦'],['HTML','img/tool-html.webp'],['CSS','img/tool-css.webp'],['JavaScript','img/tool-js.webp'],['Three.js','△'],['Claude + MCP','✳']];
   const TOOLS2 = [['Make','◎'],['Zapier','⚡'],['Memberstack','◐'],['Photoshop','img/tool-photoshop.webp'],['Illustrator','img/tool-illustrator.webp'],['Midjourney','img/tool-midjourney.webp'],['3D modelling','◇'],['Video editing','▶']];
   const tl = a => a.map(([n, i]) => `<span class="tool">${i.startsWith('img/') ? `<img src="${i}" alt="">` : `<i>${i}</i>`}${esc(n)}</span>`).join('');
   $('m1').innerHTML = $('m1b').innerHTML = tl(TOOLS);
   $('m2').innerHTML = $('m2b').innerHTML = tl(TOOLS2);
-  const LEARN = [['Innovative Web Design Certificate','Awwwards · 2025'],['Webflow Partner Certification','Webflow · 2024'],['Google UX Design Professional Certificate','Google · 2021 – 2023'],['Architecture & Interior Design Diploma','School of Management · 2017 – 2020'],['Music production studies','Muzik · 2015'],['Advanced CSS and Sass','Jonas Schmedtmann'],['Complete Web Design: Figma to Webflow','Vako Shvili'],['Responsive Real-World Websites with HTML & CSS','Jonas Schmedtmann']];
+  const LEARN = [['Innovative Web Design Certificate','Awwwards · 2025'],['Google UX Design Professional Certificate','Google · 2021 – 2023'],['Architecture & Interior Design Diploma','School of Management · 2017 – 2020'],['Music production studies','Muzik · 2015'],['Advanced CSS and Sass','Jonas Schmedtmann'],['Responsive Real-World Websites with HTML & CSS','Jonas Schmedtmann']];
   $('learn').innerHTML = LEARN.map(([a, b]) => `<li><span>${esc(a)}</span><small>${esc(b)}</small></li>`).join('');
 
   // music reel
