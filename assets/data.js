@@ -11,7 +11,8 @@
      youtube  : optional YouTube id, shown as a video on the page.
      video    : optional short muted MP4 (in /video) that loops on the
                 card instead of the cover; poster = its still frame;
-                fit: "contain" shows the whole frame (for videos on black).
+                fit: "contain" shows the whole frame (for videos on black);
+                still: the second shown while the video isn't playing.
      blocks   : the case study, in order. Types:
                 { h:"Heading", p:["paragraph", ...] }
                 { imgs:["img/a.webp", ...], cols:1|2|3, caption:"" }
@@ -32,7 +33,7 @@ window.PROJECTS = [
   line: "Took over a complex, bug-heavy Webflow site, stabilised it, then built and shipped its most ambitious, animation-heavy pages.",
   color: "#000000", ink: "light", accent: "#2cf51a",
   cover: "", youtube: "W3CwyWPkSKQ",
-  video: "video/chargeflow.mp4", poster: "video/chargeflow-poster.jpg", fit: "contain",
+  video: "video/chargeflow.mp4", poster: "video/chargeflow-poster.jpg", still: 8.2, fit: "contain",
   link: "https://www.chargeflow.io/",
   meta: { role: "Web developer · Creative developer · Motion", scope: "~30 pages", launched: "May 2025 – Feb 2026" },
   blocks: [
@@ -68,7 +69,7 @@ window.PROJECTS = [
   line: "Design and front-end for a cybersecurity startup: marketing site, interactive product demo and data-heavy dashboards.",
   color: "#13261f", ink: "light", accent: "#c8f169",
   cover: "img/root-cover.webp", youtube: "eTS3XXvo6qo",
-  video: "video/root-io.mp4", poster: "video/root-io-poster.jpg",
+  video: "video/root-io.mp4", poster: "video/root-io-poster.jpg", still: 18.5,
   link: "https://root.io",
   meta: { role: "Web designer & Webflow developer · Motion", scope: "root.io + open.root.io", launched: "Aug 2024 – Jan 2025" },
   blocks: [
@@ -99,7 +100,7 @@ window.PROJECTS = [
   line: "48 spirit animals, each a rotating 3D star constellation. Designed and built in conversation with AI.",
   color: "#000000", ink: "light", accent: "#f2c014",
   cover: "", cover_style: "stars",
-  video: "video/totem.mp4", poster: "video/totem-poster.jpg",
+  video: "video/totem.mp4", poster: "video/totem-poster.jpg", still: 7.2,
   link: "https://totem-beige.vercel.app/",
   meta: { role: "Concept, design & AI-assisted development", scope: "48 animals", launched: "2026" },
   blocks: [
@@ -126,7 +127,7 @@ window.PROJECTS = [
   line: "A music social network that pops the algorithm bubble, with recommendations from real people instead of a feed.",
   color: "#111111", ink: "light", accent: "#ff4f9a",
   cover: "img/jukboxx-cover.webp",
-  video: "video/jukboxx.mp4", poster: "video/jukboxx-poster.jpg",
+  video: "video/jukboxx.mp4", poster: "video/jukboxx-poster.jpg", still: 1.0,
   link: "https://jukboxx.vercel.app/",
   meta: { role: "UX/UI designer · Web developer", scope: "Web app: channel, chart, wall", launched: "Live" },
   blocks: [
@@ -160,7 +161,7 @@ window.PROJECTS = [
   line: "A clean, architectural website for a landscape design studio whose clients include architecture firms.",
   color: "#e9eee3", ink: "dark", accent: "#4f6b3a",
   cover: "img/nisha-cover.webp", youtube: "G-qEROhPAEY",
-  video: "video/nisha.mp4", poster: "video/nisha-poster.jpg",
+  video: "video/nisha.mp4", poster: "video/nisha-poster.jpg", still: 0.5,
   link: "https://www.nisha-gardens.com/",
   meta: { role: "UX/UI designer · Web developer", scope: "~10 pages", launched: "2024" },
   blocks: [
@@ -183,7 +184,7 @@ window.PROJECTS = [
   line: "A new visual language and site for a security-tech company with cutting-edge tech that was hard to explain.",
   color: "#0b1b3d", ink: "light", accent: "#14d9ec",
   cover: "img/faceai-cover.webp", youtube: "787lDKdQLf0",
-  video: "video/faceai.mp4", poster: "video/faceai-poster.jpg",
+  video: "video/faceai.mp4", poster: "video/faceai-poster.jpg", still: 0.6,
   link: "https://www.faceai.ai/",
   meta: { role: "UX/UI designer · Web developer", scope: "One-pager", launched: "2025" },
   blocks: [
@@ -211,7 +212,7 @@ window.PROJECTS = [
   line: "A familiar-yet-futuristic rebrand and website for an ecological insulation materials company.",
   color: "#e7f5ec", ink: "dark", accent: "#1f9d55",
   cover: "img/bidud-cover.webp",
-  video: "video/bidud.mp4", poster: "video/bidud-poster.jpg",
+  video: "video/bidud.mp4", poster: "video/bidud-poster.jpg", still: 1.2,
   link: "https://www.bidud360.co.il/",
   meta: { role: "UX/UI designer · Web developer", scope: "~25 pages", launched: "2024" },
   blocks: [
