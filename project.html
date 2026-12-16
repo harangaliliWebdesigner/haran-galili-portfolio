@@ -61,17 +61,17 @@
 .vid button:hover .play::before{transform:scale(1.12)}
 
 .next{background:var(--ink);color:#fff;border-radius:var(--r) var(--r) 0 0;display:block;overflow:hidden}
-.next .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.9fr);gap:32px;align-items:center}
+.next .wrap{display:grid;grid-template-columns:minmax(0,1fr);gap:clamp(28px,4vw,56px)}
 .next small{color:#a6a5a0;font-weight:600}
 .next h2{font-size:clamp(56px,9vw,150px);letter-spacing:-.06em;line-height:.9;margin-top:10px;transition:color .4s}
 .next:hover h2{color:var(--green)}
-.next .media{aspect-ratio:16/11;border-radius:22px;background:var(--nc);transform:rotate(2deg);transition:transform .6s var(--ease)}
+.next .media{aspect-ratio:16/9;border-radius:22px;background:var(--nc);transform:rotate(1deg);transition:transform .6s var(--ease)}
 .next:hover .media{transform:rotate(0) scale(1.02)}
 .next .media img{transition:transform .9s var(--ease)}
 .next:hover .media img,.next:hover .media video{transform:scale(1.05)}
 .endbar{background:var(--ink);color:#a6a5a0;font-size:14px}
 .endbar .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;padding-block:24px;border-top:1px solid #ffffff1f}
-@media(max-width:760px){.next .wrap{grid-template-columns:minmax(0,1fr)}}
+
 
 .lb{position:fixed;inset:0;z-index:80;background:#0b0b0bf0;display:none;place-items:center;padding:4vw;cursor:zoom-out}
 .lb.on{display:grid}
