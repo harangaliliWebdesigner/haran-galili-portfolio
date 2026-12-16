@@ -69,7 +69,7 @@ window.PROJECTS = [
   line: "Design and front-end for a cybersecurity startup: marketing site, interactive product demo and data-heavy dashboards.",
   color: "#13261f", ink: "light", accent: "#c8f169",
   cover: "img/root-cover.webp", youtube: "eTS3XXvo6qo",
-  video: "video/root-io.mp4", poster: "video/root-io-poster.jpg", still: 18.5,
+  video: "video/root-io.mp4", poster: "video/root-io-poster.jpg", still: 11.5,
   link: "https://root.io",
   meta: { role: "Web designer & Webflow developer · Motion", scope: "root.io + open.root.io", launched: "Aug 2024 – Jan 2025" },
   blocks: [
