@@ -132,6 +132,15 @@ window.PROJECTS = [
   meta: { role: "UX/UI designer · Web developer", scope: "Web app: channel, chart, wall", launched: "Live" },
   blocks: [
     { p: ["Jukboxx is a social network where music lovers play music, share their opinions about it, and discover new music through people and influencers instead of algorithms."] },
+    { h: "Jukboxx Channel", p: [
+      "There used to be a mainstream: songs everyone heard, talked about and argued over. Today it feels like each of us lives in a musical world of our own, shaped by an algorithm. What's missing is a place to meet as a community and watch music videos and recommendations together.",
+      "Jukboxx Channel is that place: one shared screen that plays music videos recommended by people, not by a feed. Each video carries who recommended it and the short notes they left, which pop up over the video while it plays. Likes feed a community chart, and \"Surprise me\" jumps to another recommendation."] },
+    { loop: "video/jukboxx-channel.mp4", poster: "video/jukboxx-channel-poster.jpg", caption: "Jukboxx Channel: videos recommended by the community, with their notes on screen, then the Recommend form." },
+    { h: "How recommending works", list: [
+      "Tap + Recommend and paste a YouTube link. A preview of the video appears right away.",
+      "Add your Instagram name, or invent one if you'd rather stay incognito.",
+      "Write a few short comments. They appear over the video, one after another, while others watch.",
+      "Send it, and your pick joins the channel for everyone."] },
     { imgs: ["img/jukboxx-app.webp"], cols: 1 },
     { imgs: ["img/jukboxx-4.webp", "img/jukboxx-3.webp", "img/jukboxx-2.webp"], cols: 3 },
     { h: "The vision", p: [
