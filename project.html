@@ -13,6 +13,7 @@
 .ph{background:var(--c);color:var(--t);border-radius:0 0 var(--r) var(--r);padding-top:120px;padding-bottom:clamp(40px,5vw,72px)}
 .crumbs{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:clamp(36px,5vw,64px);font-weight:700}
 .ph .tagline{font-weight:700;color:var(--a);margin-bottom:18px}
+.ph .tagline .new{display:inline-block;background:#dcff3d;color:#141414;padding:4px 11px;margin-right:12px;font-size:13px;letter-spacing:.04em;line-height:1.4;vertical-align:.1em}
 .ph h1{font-size:clamp(60px,11vw,180px);letter-spacing:-.06em;line-height:.88}
 .ph .line{font-size:clamp(20px,2.2vw,30px);font-weight:600;letter-spacing:-.02em;max-width:24em;margin:26px 0 0;line-height:1.25}
 .metas{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;margin-top:clamp(40px,5vw,64px);padding-top:24px;border-top:1px solid color-mix(in srgb,var(--t) 22%,transparent)}
@@ -120,7 +121,7 @@
       <section class="ph" style="--c:${esc(p.color)};--t:${light ? '#fff' : 'var(--ink)'};--a:${esc(p.accent)}">
         <div class="wrap">
           <div class="crumbs"><a class="link" href="index.html#works">← All work</a><span>${i + 1} / ${P.length}</span></div>
-          <p class="tagline">${esc(p.tag)}</p>
+          <p class="tagline">${p.isNew ? '<span class="new">NEW</span>' : ''}${esc(p.tag)}</p>
           <h1>${esc(p.name)}</h1>
           <p class="line">${esc(p.line)}</p>
           <div class="metas">

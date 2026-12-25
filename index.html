@@ -119,6 +119,7 @@ p{margin:0}a{color:inherit;text-decoration:none}img,video{display:block;max-widt
 .pc .m .gen{position:absolute;inset:0;display:grid;place-items:center;color:#fff;font-weight:800;font-size:clamp(28px,4vw,56px);letter-spacing:-.05em}
 .pc .m .vw{position:absolute;right:14px;bottom:14px;background:#fff;padding:8px 14px;font-size:13px;font-weight:600;transform:translateY(8px);opacity:0;transition:transform .4s var(--ease),opacity .4s}
 .pc:hover .vw,.pc .m:focus-visible .vw{transform:none;opacity:1}
+.pc .m .new{position:absolute;left:14px;top:14px;z-index:1;background:var(--lime);color:var(--ink);padding:6px 12px;font-size:13px;font-weight:700;letter-spacing:.04em;line-height:1.3}
 .pc .row{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap}
 .pc h3{font-size:clamp(26px,2.4vw,36px);letter-spacing:-.035em}
 .pc .yr{color:var(--soft);font-size:14px;font-weight:500}
@@ -171,7 +172,7 @@ p{margin:0}a{color:inherit;text-decoration:none}img,video{display:block;max-widt
       <div><b>10+</b><span>years designing and making, from furniture to the web</span></div>
       <div><b>~30</b><span>pages built and maintained on Chargeflow's live site</span></div>
       <div><b>48</b><span>3D constellation models built with AI for TOTEM</span></div>
-      <div><b>2</b><span>products of my own, live: TOTEM and Jukboxx</span></div>
+      <div><b>3</b><span>products of my own, live: Focal Point, TOTEM and Jukboxx</span></div>
     </div>
   </div>
 </section>
@@ -315,7 +316,7 @@ p{margin:0}a{color:inherit;text-decoration:none}img,video{display:block;max-widt
   };
   $('list').innerHTML = P.map(p => `
     <article class="pc rv">
-      <a class="m" href="project.html#${esc(p.slug)}" style="--c:${esc(p.color)}" aria-label="View ${esc(p.name)}">${media(p)}<span class="vw">View work →</span></a>
+      <a class="m" href="project.html#${esc(p.slug)}" style="--c:${esc(p.color)}" aria-label="View ${esc(p.name)}${p.isNew ? ' (new)' : ''}">${media(p)}${p.isNew ? '<span class="new">NEW</span>' : ''}<span class="vw">View work →</span></a>
       <div class="row"><h3><a href="project.html#${esc(p.slug)}">${esc(p.name)}</a></h3><span class="yr">${esc(p.meta.launched)}</span></div>
       <p>${esc(p.line)}</p>
       <div class="tags">${p.tag.split(' · ').map(t => `<span>${esc(t)}</span>`).join('')}</div>

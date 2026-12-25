@@ -13,6 +13,7 @@
                 card instead of the cover; poster = its still frame;
                 fit: "contain" shows the whole frame (for videos on black);
                 still: the second shown while the video isn't playing.
+     isNew    : optional; true shows a NEW badge on the card and the page.
      blocks   : the case study, in order. Types:
                 { h:"Heading", p:["paragraph", ...] }
                 { imgs:["img/a.webp", ...], cols:1|2|3, caption:"" }
@@ -26,6 +27,39 @@
 ================================================================= */
 
 window.PROJECTS = [
+{
+  slug: "focal-point",
+  name: "Focal Point",
+  isNew: true,
+  tag: "Product design · Web app · Claude API",
+  line: "A calm focus app for busy, easily distracted minds. Tell it everything you need to do, and it hands it back one small step at a time.",
+  color: "#f4ecdc", ink: "dark", accent: "#4f5bbd",
+  cover: "", video: "video/focal-point.mp4", poster: "video/focal-point-poster.jpg", still: 8.1,
+  link: "https://www.focalpoint-app.com",
+  meta: { role: "Concept, design & AI-assisted development", scope: "Web app · English + Hebrew", launched: "2026" },
+  blocks: [
+    { h: "Too many options is the problem", p: [
+      "Most productivity tools assume you can already plan, prioritise, estimate and choose where to start. For people with ADHD, or anyone who feels overwhelmed, the list itself becomes part of the problem.",
+      "Focal Point does the opposite. You write down everything that's on your mind, and it gives you back one small, concrete step. You do it, and then you get the next one."] },
+    { pull: "One thing at a time." },
+    { h: "One circle, one task", p: [
+      "The whole interface is a soft, glowing planet in the middle of the screen. Your eyes have one place to go, and what's there is the only thing you need to do right now.",
+      "The planet is also the control. Its ring counts down a short focus interval, five minutes by default, and you turn the point on the ring to change the time. The colour shifts slowly with the state you're in: thinking, focusing, done."] },
+    { imgs: ["img/focal-focus.webp", "img/focal-focus-he.webp", "img/focal-steps.webp", "img/focal-gallery.webp"], cols: 4, caption: "Focus in English and Hebrew, today's steps, and the gallery (sample tasks)" },
+    { h: "AI you never have to think about", p: [
+      "Claude turns the brain dump into steps of about three to seven minutes. It reads tasks by meaning, keeps names and deadlines, starts with something easy, and answers in the language you wrote in.",
+      "The app never talks about AI. If a step still feels too big, \"I'm stuck\" breaks it into smaller ones. If the AI can't be reached, a simple local split takes over, so you're never blocked."] },
+    { h: "A reward worth coming back for", p: [
+      "No points, no coins and no guilt about the days you miss. When you finish a sequence of steps, another part of a famous painting is uncovered. Completed paintings are kept in your gallery."] },
+    { imgs: ["img/focal-reveal.webp"], cols: 1, caption: "The end of a sequence: another part of The Starry Night is revealed" },
+    { h: "What I did", list: [
+      "Product concept, UX, visual language and motion",
+      "Design and development with Claude, from first prototype to live product",
+      "A full right-to-left Hebrew version alongside the English one",
+      "An installable web app that saves your progress as you go"] },
+    { h: "The stack", p: ["Next.js · React · TypeScript · Claude API · Vercel"] }
+  ]
+},
 {
   slug: "chargeflow",
   name: "Chargeflow",
@@ -97,7 +131,7 @@ window.PROJECTS = [
   slug: "totem",
   name: "TOTEM",
   tag: "AI-built web experience · Three.js · Claude + MCP",
-  line: "48 spirit animals, each a rotating 3D star constellation. Designed and built in conversation with AI.",
+  line: "48 spirit animals, each a rotating 3D star constellation, waiting in a slowly turning ring of cards. Designed and built in conversation with AI.",
   color: "#000000", ink: "light", accent: "#f2c014",
   cover: "", cover_style: "stars",
   video: "video/totem.mp4", poster: "video/totem-poster.jpg", still: 0.3,
@@ -106,11 +140,19 @@ window.PROJECTS = [
   blocks: [
     { h: "The spark", p: [
       "It started at the zoo. My daughter was mesmerised by the wolves, and I was thinking about spirit animals: how cultures around the world gave meaning to the creatures around them. What if there were a place to discover your spirit animal through something more intentional than a quiz?",
-      "TOTEM became a collection of 48 spirit animals, each with bilingual content, personality traits and, at its centre, a unique 3D constellation you can rotate and explore."] },
+      "TOTEM became a collection of 48 spirit animals, each with its own reading, personality traits and, at its centre, a unique 3D constellation you can rotate and explore."] },
+    { h: "Let your animal find you", p: [
+      "The home page is a ring of 48 face-down cards, slowly turning around a ray of light under a moving night sky. Touch a card, or let the star choose for you.",
+      "The ring drifts apart, the chosen card comes forward and turns over, and your animal appears as a live 3D constellation. Then the card opens into the animal's own page."] },
+    { imgs: ["img/totem-ring.webp"], cols: 1, caption: "The new home page: the letters and corner stars light up on the card you point at" },
+    { imgs: ["img/totem-mobile-ring.webp", "img/totem-mobile-card.webp", "img/totem-mobile-page.webp"], cols: 3, caption: "On a phone the cards form two rings that turn against each other" },
     { h: "48 constellations", p: ["Every animal is a hand-tuned set of stars, lines and translucent surfaces, rendered live with Three.js against a night sky."] },
     { imgs: ["img/totem-wolf.webp", "img/totem-eagle.webp", "img/totem-bear.webp", "img/totem-peacock.webp", "img/totem-butterfly.webp", "img/totem-cheetah.webp"], cols: 3, caption: "Wolf, eagle, bear, peacock, butterfly and cheetah" },
-    { h: "The stack: a CMS meets Three.js", p: [
-      "A CMS holds the animal data: names, traits, meanings, compatibility. Custom Three.js code powers the 3D viewer on each animal's page. 48 animals meant 48 unique star models, each needing coordinates for stars, connecting lines and mesh surfaces."] },
+    { h: "Ask your totem", p: [
+      "Every animal page has a question field. Claude answers in that animal's voice, drawing on its meaning in TOTEM and replying in the language you asked in."] },
+    { imgs: ["img/totem-ask.webp"], cols: 1 },
+    { h: "The stack: from a CMS to a static site", p: [
+      "The first version ran on a CMS that held the animal data: names, traits, meanings, compatibility. Today TOTEM is a fast static site, with one small serverless function that passes questions to Claude. Custom Three.js code powers the 3D viewer on each animal's page. 48 animals meant 48 unique star models, each needing coordinates for stars, connecting lines and mesh surfaces."] },
     { pull: "AI didn't just help me code faster. It collapsed the distance between having an idea and seeing it live on the page." },
     { h: "AI as a creative partner", p: [
       "I built TOTEM with Claude connected to the project through MCP, so it could read and change it directly: create pages, edit styles, fill CMS items and write custom code, all through conversation. Structuring the CMS collection, which would normally take an hour of manual setup, happened in a single turn."] },
