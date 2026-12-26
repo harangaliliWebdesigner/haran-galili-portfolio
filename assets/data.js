@@ -134,7 +134,7 @@ window.PROJECTS = [
   line: "48 spirit animals, each a rotating 3D star constellation, waiting in a slowly turning ring of cards. Designed and built in conversation with AI.",
   color: "#000000", ink: "light", accent: "#f2c014",
   cover: "", cover_style: "stars",
-  video: "video/totem.mp4", poster: "video/totem-poster.jpg", still: 0.3,
+  video: "video/totem.mp4", poster: "video/totem-poster.jpg", still: 0,
   link: "https://totem-beige.vercel.app/",
   meta: { role: "Concept, design & AI-assisted development", scope: "48 animals", launched: "2026" },
   blocks: [
