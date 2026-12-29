@@ -1,0 +1,9 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "trailingSlash": true,
+  "redirects": [
+    { "source": "/", "destination": "/en/", "permanent": false },
+    { "source": "/:page(index|index-v1|project).html", "destination": "/en/:page.html", "permanent": false },
+    { "source": "/:dir(assets|documents|fonts|img|video|root-io-archive)/:path*", "destination": "/en/:dir/:path*", "permanent": false }
+  ]
+}

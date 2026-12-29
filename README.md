@@ -1,6 +1,10 @@
 # harangalili — portfolio
 
-Plain HTML/CSS/JS, no build step. Open `index.html` or deploy the folder to Vercel/Netlify as-is.
+Plain HTML/CSS/JS, no build step. The whole site lives in `en/` and is served at `/en/`. Open `en/index.html` locally; Vercel deploys the repo as-is.
+
+`vercel.json` sends `/` and the old root addresses to `/en/` with temporary redirects, and adds the trailing slash to `/en` that the relative links need. To put a new site at the root, add it there and remove the matching redirects.
+
+Paths below are inside `en/`.
 
 - `assets/data.js` – ALL projects and case-study content (edit this to add work)
 - `assets/style.css` – shared design tokens (colours, type, buttons)
