@@ -4,6 +4,7 @@
   "redirects": [
     { "source": "/", "destination": "/en/", "permanent": false },
     { "source": "/:page(index|index-v1|project).html", "destination": "/en/:page.html", "permanent": false },
+    { "source": "/root-io-archive/", "destination": "/en/root-io-archive/", "permanent": false },
     { "source": "/:dir(assets|documents|fonts|img|video|root-io-archive)/:path*", "destination": "/en/:dir/:path*", "permanent": false }
   ]
 }
