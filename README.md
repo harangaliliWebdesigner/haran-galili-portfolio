@@ -1,8 +1,21 @@
 # harangalili — portfolio
 
-Plain HTML/CSS/JS, no build step. The whole site lives in `en/` and is served at `/en/`. Open `en/index.html` locally; Vercel deploys the repo as-is.
+Plain HTML/CSS/JS, no build step. Vercel deploys the repo as-is. Two sites live here:
 
-`vercel.json` sends `/` and the old root addresses to `/en/` with temporary redirects, and adds the trailing slash to `/en` that the relative links need. To put a new site at the root, add it there and remove the matching redirects.
+- **Hebrew, at `/`**: `index.html` (home), `work/index.html` (every project: `/work/#<slug>`), and its files in `he/`.
+- **English, at `/en/`**: everything in `en/`.
+
+`vercel.json` sends old root addresses (for example `/project.html`) to `/en/`, and adds the trailing slash that the relative links need. The Hebrew site uses root-absolute paths, so open it through a local server: `npx serve .`
+
+## Hebrew site (`he/`)
+
+- `data.js`: all projects, in Hebrew. Images and videos are shared with `en/img` and `en/video`.
+- `home.js` / `home.css`: home page, including the three offers, their demos and the WhatsApp message builder.
+- `work.js` / `work.css`: project page. `style.css`: shared colours, type, nav and footer.
+- `toys.js`: the 3D balloon world (layout of the letters is in `home.js`: `HERO`, `PIT`). `balloons.json` holds the inflated shapes and `three-kit.js` is a trimmed three.js 0.180 bundle.
+- When a project changes in `en/assets/data.js`, update `he/data.js` too.
+
+## English site (`en/`)
 
 Paths below are inside `en/`.
 
