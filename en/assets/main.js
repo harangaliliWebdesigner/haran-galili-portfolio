@@ -9,7 +9,7 @@
   const PILLS = { chargeflow: ['Prevent', 'Careers', 'Brand', 'GSAP', 'ScrollTrigger', 'JavaScript'] };
   window.cover = p => {
     if (p.video) return `<video src="${esc(p.video)}" poster="${esc(p.poster || '')}" muted loop playsinline preload="metadata" aria-label="${esc(p.name)} preview" data-loop${p.fit === 'contain' ? ' style="object-fit:contain"' : ''}></video>`;
-    if (p.cover) return `<img src="${esc(p.cover)}" alt="${esc(p.name)}" loading="lazy">`;
+    if (p.cover) return `<img src="${esc(p.cover)}" alt="${esc(p.coverAlt || p.name)}" loading="lazy">`;
     const name = p.name.toLowerCase();
     const pills = (PILLS[p.slug] || []).map((t, i) => {
       const pos = [[8, 14], [70, 10], [12, 72], [74, 70], [40, 84], [44, 6]][i % 6];
@@ -60,6 +60,16 @@
   if (nav) {
     let last = scrollY;
     addEventListener('scroll', () => { const y = scrollY; nav.classList.toggle('hide', y > last && y > 300); last = y; }, { passive: true });
+    // the logo is black over light sections and white over dark ones: each section says which with data-nav.
+    // "paper" is a white section with pictures in it: there the logo also gets a white pill, so it stays readable over a dark picture
+    const logo = nav.querySelector('.logo');
+    const ink = () => {
+      const y = logo.getBoundingClientRect().height / 2 + 24;
+      const s = [...document.querySelectorAll('[data-nav]')].find(e => { const r = e.getBoundingClientRect(); return r.top <= y && r.bottom > y; });
+      nav.classList.toggle('on-light', !!s && s.dataset.nav !== 'light'); nav.classList.toggle('on-paper', s?.dataset.nav === 'paper');
+    };
+    window.navInk = ink;
+    addEventListener('scroll', ink, { passive: true }); addEventListener('resize', ink); ink();
     const links = [...nav.querySelectorAll('.pill a[href^="#"]')];
     const secIO = new IntersectionObserver(es => es.forEach(e => {
       if (e.isIntersecting) links.forEach(a => a.classList.toggle('on', a.getAttribute('href') === '#' + e.target.id));

@@ -24,9 +24,10 @@ Paths below are inside `en/`.
 - `index.html` – home (services, timeline, toolkit and learning lists live in its script)
 - `project.html` – one template for every case study: `project.html#<slug>`
 - `assets/carousel.js`, `assets/carousel.css` – the projects carousel, used by both languages; only the middle project moves: its video plays, or, with no video, its picture drifts gently (`layers` in the data file splits a picture into parts that float separately)
+- `brand/index.html` – `/en/brand/`, brand and graphic design work only; not linked from the home page and not indexed
 - `img/` – optimised WebP images · `fonts/` – Satoshi Variable
 
 ## Add a project
 1. Put images in `img/` (WebP, max ~2000px wide).
-2. Copy a project block in `assets/data.js`, give it a new `slug`, fill in the fields and `blocks`.
+2. Copy a project block in `assets/data.js`, give it a new `slug`, fill in the fields and `blocks`. Every `imgs` block needs an `alt` list: one short description per picture.
 3. Order in the list = order on the home page.

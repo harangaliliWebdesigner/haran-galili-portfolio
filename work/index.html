@@ -103,7 +103,7 @@
   const P = window.PROJECTS, esc = window.esc, $ = id => document.getElementById(id);
 
   const block = (b, p) => {
-    if (b.imgs) return `<figure class="gal rv" style="--n:${b.cols || b.imgs.length}" >${b.imgs.map(u => `<div class="media"><img src="${esc(u)}" alt="${esc(p.name)}" loading="lazy"></div>`).join('')}${b.caption ? `<figcaption>${esc(b.caption)}</figcaption>` : ''}</figure>`;
+    if (b.imgs) return `<figure class="gal rv" style="--n:${b.cols || b.imgs.length}" >${b.imgs.map((u, i) => `<div class="media"><img src="${esc(u)}" alt="${esc(b.alt?.[i] || p.name)}" loading="lazy"></div>`).join('')}${b.caption ? `<figcaption>${esc(b.caption)}</figcaption>` : ''}</figure>`;
     if (b.loop) return `<figure class="gal rv" style="--n:1"><div class="media"><video src="${esc(b.loop)}" poster="${esc(b.poster || '')}" muted loop playsinline preload="metadata" data-loop aria-label="${esc(p.name)}, סיור באתר"></video></div>${b.caption ? `<figcaption>${esc(b.caption)}</figcaption>` : ''}</figure>`;
     if (b.video) return `<div class="rv">${window.video(b.video, b.poster || '', b.caption)}</div>`;
     if (b.pull) return `<p class="pull rv">${esc(b.pull)}</p>`;
@@ -121,7 +121,7 @@
     $('en').href = `/en/project.html#${p.slug}`;
     document.body.style.setProperty('--a2', light ? p.accent : p.accent);
     $('page').innerHTML = `
-      <section class="ph" style="--c:${esc(p.color)};--t:${light ? '#fff' : 'var(--ink)'};--a:${esc(p.accent)}">
+      <section class="ph" data-nav="${light ? 'light' : 'dark'}" style="--c:${esc(p.color)};--t:${light ? '#fff' : 'var(--ink)'};--a:${esc(p.tagInk || p.accent)}">
         <div class="wrap">
           <div class="crumbs"><a class="link" href="/#works">→ כל העבודות</a><bdi class="ltr">${i + 1} / ${P.length}</bdi></div>
           <p class="tagline">${p.isNew ? '<span class="new">חדש</span>' : ''}${esc(p.tag)}</p>
@@ -136,15 +136,15 @@
           <div class="hero-media rv">${p.youtube ? window.video(p.youtube, p.video ? window.cover(p) : (p.cover || window.cover(p)), '') : `<div class="media">${window.cover(p)}</div>`}</div>
         </div>
       </section>
-      <section class="band body"><div class="wrap">${p.blocks.map(b => block(b, p)).join('')}</div></section>
-      <a class="band next" href="/work/#${esc(nx.slug)}" style="--nc:${esc(nx.color)}">
+      <section class="band body" data-nav="paper"><div class="wrap">${p.blocks.map(b => block(b, p)).join('')}</div></section>
+      <a class="band next" data-nav="light" href="/work/#${esc(nx.slug)}" style="--nc:${esc(nx.color)}">
         <div class="wrap">
           <div><small>הפרויקט הבא</small><h2><bdi>${esc(nx.name)}</bdi> ←</h2></div>
           <div class="media">${window.cover(nx)}</div>
         </div>
       </a>
       <div class="endbar"><div class="wrap"><span>© ${new Date().getFullYear()} הרן גלילי</span><a class="link" href="/#contact">מתחילים פרויקט ←</a></div></div>`;
-    window.paintCovers(); window.watchReveal(); scrollTo(0, 0);
+    window.paintCovers(); window.watchReveal(); scrollTo(0, 0); window.navInk();
   }
   addEventListener('hashchange', render);
   render();
@@ -153,7 +153,7 @@
   const lb = $('lb'), lbi = lb.querySelector('img');
   document.addEventListener('click', e => {
     const im = e.target.closest('.gal img');
-    if (im) { lbi.src = im.src; lb.classList.add('on'); }
+    if (im) { lbi.src = im.src; lbi.alt = im.alt; lb.classList.add('on'); }
     else if (e.target.closest('#lb')) lb.classList.remove('on');
   });
   addEventListener('keydown', e => { if (e.key === 'Escape') lb.classList.remove('on'); });

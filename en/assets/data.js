@@ -7,6 +7,8 @@
                 designed cover in the project colour.
      color    : the project's accent colour (cards + page header).
      ink      : "light" if text on that colour should be white.
+     tagInk   : optional colour for the small line above the title, when the
+                accent is hard to read on the project colour.
      meta     : role / scope / launched.
      youtube  : optional YouTube id, shown as a video on the page.
      video    : optional short muted MP4 (in /video) that loops on the
@@ -15,7 +17,8 @@
      isNew    : optional; true shows a NEW badge on the card and the page.
      blocks   : the case study, in order. Types:
                 { h:"Heading", p:["paragraph", ...] }
-                { imgs:["img/a.webp", ...], cols:1|2|3, caption:"" }
+                { imgs:["img/a.webp", ...], cols:1|2|3, caption:"",
+                  alt:["what each picture shows", ...] }
                 { stats:[["75%","label"], ...] }
                 { quotes:[["“quote”","name","role"], ...] }
                 { palette:[["#hex","label"], ...] }
@@ -30,20 +33,20 @@ window.PROJECTS = [
   slug: "chargeflow",
   name: "Chargeflow",
   tag: "SaaS marketing site · JavaScript · GSAP",
-  line: "Took over a complex, bug-heavy marketing site, stabilised it, then built and shipped its most ambitious, animation-heavy pages.",
+  line: "Took over a complex, bug-heavy marketing site, stabilised it, then developed and shipped its most ambitious, animation-heavy pages.",
   color: "#000000", ink: "light", accent: "#2cf51a",
   cover: "", youtube: "W3CwyWPkSKQ",
   video: "video/chargeflow.mp4", poster: "video/chargeflow-poster.jpg", fit: "contain",
   link: "https://www.chargeflow.io/",
-  meta: { role: "Web developer · Creative developer · Motion", scope: "~30 pages", launched: "May 2025 – Feb 2026" },
+  meta: { role: "Web developer · Animation", scope: "~30 pages", launched: "May 2025 – Feb 2026" },
   blocks: [
     { h: "Building a complex SaaS marketing experience", p: [
       "Chargeflow helps e-commerce businesses recover revenue lost to payment disputes and chargebacks.",
       "I joined after its marketing site had gone through a long, highly iterative build with an established agency. The result was a sophisticated but increasingly fragile site: layers of custom code, interactions and functionality, and a long list of bugs and inconsistencies.",
       "My first job was to get under the hood. I traced how the components and interactions fit together, found the sources of the issues, and systematically fixed and stabilised the site. From there my role grew into ongoing ownership of the website's development."] },
     { h: "Pages I built and shipped", p: [
-      "I usually worked from designs by Chargeflow's design team and owned everything after the static frame: development, interaction, motion and the plumbing behind it."] },
-    { imgs: ["img/cf-og-prevent.webp", "img/cf-og-careers.webp", "img/cf-og-brand.webp", "img/cf-og-automation.webp", "img/cf-og-alerts.webp", "img/cf-og-demo.webp", "img/cf-og-integration.webp", "img/cf-og-security.webp", "img/cf-og-customers.webp"], cols: 3, caption: "A selection of the product, campaign and company pages" },
+      "The pages were designed by Chargeflow's design team. My job was development: I built them, wired up the interactions and the plumbing behind them, and had a hand in the animations."] },
+    { imgs: ["img/cf-og-prevent.webp", "img/cf-og-careers.webp", "img/cf-og-brand.webp", "img/cf-og-automation.webp", "img/cf-og-alerts.webp", "img/cf-og-demo.webp", "img/cf-og-integration.webp", "img/cf-og-security.webp", "img/cf-og-customers.webp"], alt: ["Chargeflow Prevent social card: two shopper avatars with risk scores of 12 and 96", "Careers page card: “Let's build the future of payments, together” with a blue foam finger", "Brand page card: “We're not just pretty, we're pretty unforgettable” with neon green stickers", "Chargeflow Automation card: a glowing blue core with dotted orbits around it", "Chargeflow Alerts card: a line chart with an alerts switch turned on", "Request a demo card: a dark calendar with one date picked in blue", "Integrations card: “One click, forget chargebacks” with partner logos around the Chargeflow mark", "Security and ROI card: rings of binary digits around a blue diamond", "Customers page card: customer logos in blue and black circles"], cols: 3, caption: "A selection of the product, campaign and company pages. Design: Chargeflow's design team" },
     { h: "My role", list: [
       "Product and marketing pages: Careers, Pricing, Swag, campaign pages, webinar templates and a knowledge centre",
       "Interactive experiences with JavaScript, GSAP, Lottie and Three.js, including a 3D experience on the Prevent page with a fallback",
@@ -52,10 +55,10 @@ window.PROJECTS = [
       "Reverse-engineering, debugging and maintaining a live, complex production site",
       "Responsive QA and working across design, marketing, development and operations"] },
     { h: "Prevent", p: [
-      "One of the larger initiatives was Prevent, a product marketing experience combining detailed product storytelling with custom interactions, animation and marketing functionality. I owned the front-end implementation, interactions and animation through many iterations."] },
+      "One of the larger initiatives was Prevent, a product marketing experience combining detailed product storytelling with custom interactions, animation and marketing functionality. The design came from Chargeflow's team. I owned the front-end implementation through many iterations and worked on its interactions and animation."] },
     { video: "eW_7JDNOe84", poster: "video/cf-blackfriday-poster.jpg", caption: "Making of the Black Friday campaign page" },
     { h: "Swag page", p: ["A playful page for Chargeflow's merch: product shots that float, react and open in a lightbox."] },
-    { imgs: ["img/cf-swag-glove.webp", "img/cf-swag-keychain.webp"], cols: 2 },
+    { imgs: ["img/cf-swag-glove.webp", "img/cf-swag-keychain.webp"], alt: ["Blue Chargeflow foam finger that reads “Automate your chargebacks without lifting a finger”", "A hand holding keys on a blue keychain shaped like the Chargeflow logo"], cols: 2 },
     { h: "The stack", p: ["JavaScript · GSAP · ScrollTrigger · Lottie · Three.js · CMS · Make · HubSpot · Google Tag Manager · GA4"] },
     { pull: "Reverse engineering → Stabilisation → Development → Motion & interaction → Automation → Launch" },
     { h: "The outcome", p: [
@@ -67,26 +70,26 @@ window.PROJECTS = [
   name: "BonoPro",
   tag: "Brand language · UX/UI · Illustration",
   line: "A light, playful brand for a philanthropy startup that made giving part of every online purchase.",
-  color: "#f684a2", ink: "dark", accent: "#17b8a0",
-  cover: "img/bonopro-cover.webp",
+  color: "#f684a2", ink: "dark", accent: "#17b8a0", tagInk: "#0b0b0b",
+  cover: "img/bonopro-cover.webp", coverAlt: "Three BonoPro banners stacked on pink, each with an illustrated hand",
   layers: [["img/bonopro-banner-recycling.webp", 25, 8, 54, -3], ["img/bonopro-banner-kittens.webp", 17, 35, 54, 2.5], ["img/bonopro-banner-ranked.webp", 27, 64, 54, -3]],
   meta: { role: "Brand designer · UX/UI designer", scope: "Brand language, shop dashboard, landing page", launched: "Unreleased" },
   blocks: [
     { h: "Giving, at checkout", p: [
       "BonoPro was a philanthropy startup with a simple idea: make donating as easy as shopping. Its add-on sat inside online shops, so a customer could add a small donation to a cause right at checkout, and the shop could see the good its customers were doing.",
       "Charity is usually presented as heavy and serious. The founders wanted the opposite: giving that feels light, joyful and a little bit fun."] },
-    { imgs: ["img/bonopro-landing.webp"], cols: 1, caption: "Landing page: a donation step that lives inside the checkout" },
+    { imgs: ["img/bonopro-landing.webp"], alt: ["BonoPro landing page: a teal hand reaching out over a pink shape, with hearts, above a phone checkout"], cols: 1, caption: "Landing page: a donation step that lives inside the checkout" },
     { h: "Building the brand language with the founders", p: [
       "I worked closely with the founders to find a visual language for that lightness. We built the brand around hand gestures as its main character: a peace sign, an OK, a wave, each one a small gesture of doing good, in a loose, expressive illustration style rather than a corporate one.",
       "The copy follows the same spirit. Instead of reports, shops get little moments of celebration: \"OMG!\", \"YAY!\", \"Hmmmm…\""] },
-    { imgs: ["img/bonopro-banner-ranked.webp", "img/bonopro-banner-kittens.webp", "img/bonopro-banner-recycling.webp", "img/bonopro-banner-womens-day.webp"], cols: 2, caption: "In-app banners that turn data into good news and gentle nudges" },
+    { imgs: ["img/bonopro-banner-ranked.webp", "img/bonopro-banner-kittens.webp", "img/bonopro-banner-recycling.webp", "img/bonopro-banner-womens-day.webp"], alt: ["Teal banner with a yellow peace-sign hand: “OMG! You ranked 15th in Retail Shops this month!”", "Pink banner with a hand petting a cat: “YAY! You helped save 15 kittens!”", "Teal banner with a yellow OK hand that has an eye in it: 38% of donating customers are interested in recycling", "Teal banner for International Women's Day with an illustrated woman and a raised fist"], cols: 2, caption: "In-app banners that turn data into good news and gentle nudges" },
     { h: "Colour", p: ["A fresh teal for trust and calm, a warm pink for care, a sunny yellow for the hands and the joy, and a deep blue to keep the product grounded."] },
     { palette: [["#17b8a0", "Teal: calm, trust"], ["#f684a2", "Pink: care, warmth"], ["#ffcd0a", "Yellow: joy, the hands"], ["#344d8f", "Deep blue: product, action"]] },
     { h: "A dashboard that feels like good news", p: [
       "For shop owners I designed a dashboard that makes impact easy to read: total donations, how the giving splits across causes, average donation per cart, where the shop ranks, and which cause to highlight next. Numbers that could feel dry show up with the same playful voice as the rest of the brand."] },
-    { imgs: ["img/bonopro-dashboard.webp"], cols: 1 },
-    { imgs: ["img/bonopro-landing-2.webp"], cols: 1, caption: "Landing page: bridging the gap between organisations, brands and consumers" },
-    { imgs: ["img/bonopro-signup.webp"], cols: 1, caption: "Sign-up modal: the hands follow you all the way in" },
+    { imgs: ["img/bonopro-dashboard.webp"], alt: ["Shop dashboard: a “WOW!” banner, a donut chart of 1,123 donations by cause, and the shop's ranking"], cols: 1 },
+    { imgs: ["img/bonopro-landing-2.webp"], alt: ["Landing page section “Bridging the gap between organizations, brands and consumers” with a yellow hand holding a pink heart"], cols: 1, caption: "Landing page: bridging the gap between organisations, brands and consumers" },
+    { imgs: ["img/bonopro-signup.webp"], alt: ["Sign-up window titled “Well hello there!” on teal, with a yellow hand peeking in from the side"], cols: 1, caption: "Sign-up modal: the hands follow you all the way in" },
     { h: "Where it ended", p: [
       "The startup didn't go ahead, for reasons that had nothing to do with the design work. The brand language stays one of my favourite projects: proof that a serious mission can still feel light."] }
   ]
@@ -112,8 +115,8 @@ window.PROJECTS = [
       "Add your Instagram name, or invent one if you'd rather stay incognito.",
       "Write a few short comments. They appear over the video, one after another, while others watch.",
       "Send it, and your pick joins the channel for everyone."] },
-    { imgs: ["img/jukboxx-app.webp"], cols: 1 },
-    { imgs: ["img/jukboxx-4.webp", "img/jukboxx-3.webp", "img/jukboxx-2.webp"], cols: 3 },
+    { imgs: ["img/jukboxx-app.webp"], alt: ["Jukboxx on a laptop, a tablet and a phone"], cols: 1 },
+    { imgs: ["img/jukboxx-4.webp", "img/jukboxx-3.webp", "img/jukboxx-2.webp"], alt: ["Laptop playing a full-screen music video in Jukboxx, with the song title on a card", "Laptop showing the Jukboxx home page: a grid of colourful article and playlist cards", "Laptop showing a Jukboxx article about Nigerian highlife music, with a red header"], cols: 3 },
     { h: "The vision", p: [
       "I've loved music since I was a kid in the 90s and lived through every way of listening: CDs from Tower Records, mp3s on Napster, and now endless streaming.",
       "Against my expectations, having everything available didn't make me listen more widely. I gave in to convenience and let the algorithm choose. I think most music fans are now stuck in a bubble the algorithm builds for them. To check whether I was alone in feeling this, I ran a survey."] },
@@ -128,10 +131,10 @@ window.PROJECTS = [
     { h: "From a blog to a community", p: [
       "For several years, while teaching myself HTML, CSS, Sass and WordPress, I tried to start a blog where I could write about music. The first finished version went live in 2019, with wonderful illustrations by my partner Nadir Gil Harlap.",
       "I published articles for about a year and got great responses, but it felt lonely. I wanted more people writing alongside me and the blog to become a community. That was the starting point for the Jukboxx app."] },
-    { imgs: ["img/jukboxx-blog-1.webp", "img/jukboxx-blog-2.webp", "img/jukboxx-blog-3.webp", "img/jukboxx-blog-4.webp", "img/jukboxx-blog-5.webp", "img/jukboxx-blog-6.webp"], cols: 3 },
+    { imgs: ["img/jukboxx-blog-1.webp", "img/jukboxx-blog-2.webp", "img/jukboxx-blog-3.webp", "img/jukboxx-blog-4.webp", "img/jukboxx-blog-5.webp", "img/jukboxx-blog-6.webp"], alt: ["First blog version: a yellow page with a hand-drawn pizza slice logo, Music T.A.", "Second blog version, Take Away: a black and yellow page with eight songs of the month", "Blog home page with nine colourful article cards and a drawn jukebox", "The finished blog on a laptop: large illustrations of a hand, a skull and portraits", "A Hebrew article from the blog on a tablet, with a band photo on top", "Hand-drawn wireframe of the app: a list of influencers, a grid of cards and a player"], cols: 3 },
     { h: "The app", p: [
       "A colourful interface with playable playlist links and full articles written by users. A Mix button at the top brings up a fresh set of random articles and videos recommended by the influencers you follow."] },
-    { imgs: ["img/jukboxx-blog-7.webp", "img/jukboxx-blog-8.webp"], cols: 2 }
+    { imgs: ["img/jukboxx-blog-7.webp", "img/jukboxx-blog-8.webp"], alt: ["Grey wireframe of the app's home page with a Mix button on top", "The final dark design of the app's home page, with colourful cards and a music player"], cols: 2 }
   ]
 },
 {
@@ -156,10 +159,10 @@ window.PROJECTS = [
       "Everything delivered as a cloud SaaS, for one branch or a whole chain"] },
     { h: "From wireframe to brand", p: [
       "I started with a one-page wireframe that orders the story: what it is, how it works, the services, then proof. Alongside the build I developed a new visual language, with deep blues, a teal accent and futuristic motion that reflects how sophisticated the product is."] },
-    { imgs: ["img/faceai-wireframe.webp", "img/faceai-attendance.webp"], cols: 2, caption: "One-page wireframe, and a visual for the time-attendance service" },
-    { imgs: ["img/faceai-brand.webp"], cols: 1 },
+    { imgs: ["img/faceai-wireframe.webp", "img/faceai-attendance.webp"], alt: ["Black and white wireframe of the FaceAI page: headline, video, three steps and services", "A man facing the camera with a face-recognition mesh over his face and the time 08:30"], cols: 2, caption: "One-page wireframe, and a visual for the time-attendance service" },
+    { imgs: ["img/faceai-brand.webp"], alt: ["FaceAI logo in a blue to teal gradient, inside camera focus corners"], cols: 1 },
     { h: "Detect → Respond → Act", p: ["The \"How it works\" section tells the whole system in three beats, each with its own image."] },
-    { imgs: ["img/faceai-detect.webp", "img/faceai-response.webp", "img/faceai-action.webp"], cols: 3 }
+    { imgs: ["img/faceai-detect.webp", "img/faceai-response.webp", "img/faceai-action.webp"], alt: ["Detect: a face under a blue digital scan", "Respond: the Telegram logo over a lit blue keyboard", "Act: a security operator seen from behind, facing a wall of monitors"], cols: 3 }
   ]
 },
 {
@@ -177,20 +180,20 @@ window.PROJECTS = [
       "root.io builds automated vulnerability remediation for container images: it finds the security issues in the open-source layers your software runs on and patches them for you.",
       "The technology was strong but hard to picture. The site had to make a complex, invisible process feel simple, and show the product working before anyone booked a call."] },
     { h: "Three steps, one idea", p: ["The whole story was built around one flow: assess the image, triage what matters, resolve it automatically."] },
-    { imgs: ["img/root-process.webp"], cols: 1 },
+    { imgs: ["img/root-process.webp"], alt: ["Flow diagram: my images, then assess, triage and resolve, ending in a “zero effective vulnerabilities” image"], cols: 1 },
     { h: "Making the data readable", p: [
       "For the public images area I designed structured dashboards: how many vulnerabilities each image had, how many Root removed, and what to do next. Big numbers first, details on demand."] },
-    { imgs: ["img/root-dashboard-1.webp", "img/root-dashboard-2.webp"], cols: 2 },
+    { imgs: ["img/root-dashboard-1.webp", "img/root-dashboard-2.webp"], alt: ["Public images dashboard: 89% fewer security findings, a trend chart and a dependency map", "Six image cards, each with a large percentage of findings fixed, before and after"], cols: 2 },
     { h: "Showing what's connected", p: ["Dependency diagrams show how one popular image links to the libraries underneath it, and where the risk sits."] },
-    { imgs: ["img/root-diagram-1.webp", "img/root-diagram-2.webp"], cols: 2 },
+    { imgs: ["img/root-diagram-1.webp", "img/root-diagram-2.webp"], alt: ["Dependency diagram with Redis open, showing the libraries underneath it in purple", "The same diagram with Node.js open, showing its libraries"], cols: 2 },
     { h: "Triage centre", p: ["Product screens for the triage flow: progress at a glance, findings by severity, and a focused view for assessing a single vulnerability."] },
-    { imgs: ["img/root-triage.webp", "img/root-triage-2.webp"], cols: 2 },
+    { imgs: ["img/root-triage.webp", "img/root-triage-2.webp"], alt: ["Triage centre: a 61% progress gauge, time saved, and findings by severity", "Single vulnerability view for CVE-2023-4228 with its details and assessment form"], cols: 2 },
     { h: "My role", list: [
       "End-to-end design and front-end development for root.io and open.root.io",
       "A custom design system for the marketing site and product pages",
       "Complex interactive animations, including the product demo platform",
       "Structured dashboards that support onboarding and brand positioning"] },
-    { imgs: ["img/root-mockup.webp"], cols: 1 }
+    { imgs: ["img/root-mockup.webp"], alt: ["Laptop showing the dark green root.io home page, “Your Image, But Better”"], cols: 1 }
   ]
 },
 {
@@ -210,13 +213,13 @@ window.PROJECTS = [
     { h: "Let your animal find you", p: [
       "The home page is a ring of 48 face-down cards, slowly turning around a ray of light under a moving night sky. Touch a card, or let the star choose for you.",
       "The ring drifts apart, the chosen card comes forward and turns over, and your animal appears as a live 3D constellation. Then the card opens into the animal's own page."] },
-    { imgs: ["img/totem-ring.webp"], cols: 1, caption: "The new home page: the letters and corner stars light up on the card you point at" },
-    { imgs: ["img/totem-mobile-ring.webp", "img/totem-mobile-card.webp", "img/totem-mobile-page.webp"], cols: 3, caption: "On a phone the cards form two rings that turn against each other" },
+    { imgs: ["img/totem-ring.webp"], alt: ["TOTEM home page: a ring of dark cards around a ray of light, one card lit"], cols: 1, caption: "The new home page: the letters and corner stars light up on the card you point at" },
+    { imgs: ["img/totem-mobile-ring.webp", "img/totem-mobile-card.webp", "img/totem-mobile-page.webp"], alt: ["The card ring on a phone, in two rows", "An open Raven card on a phone, with its constellation and a short text", "The Wolf page on a phone, with a field for asking the wolf a question"], cols: 3, caption: "On a phone the cards form two rings that turn against each other" },
     { h: "48 constellations", p: ["Every animal is a hand-tuned set of stars, lines and translucent surfaces, rendered live with Three.js against a night sky."] },
-    { imgs: ["img/totem-wolf.webp", "img/totem-eagle.webp", "img/totem-bear.webp", "img/totem-peacock.webp", "img/totem-butterfly.webp", "img/totem-cheetah.webp"], cols: 3, caption: "Wolf, eagle, bear, peacock, butterfly and cheetah" },
+    { imgs: ["img/totem-wolf.webp", "img/totem-eagle.webp", "img/totem-bear.webp", "img/totem-peacock.webp", "img/totem-butterfly.webp", "img/totem-cheetah.webp"], alt: ["Wolf constellation", "Eagle constellation", "Bear constellation", "Peacock constellation with its tail open", "Butterfly constellation", "Cheetah constellation"], cols: 3, caption: "Wolf, eagle, bear, peacock, butterfly and cheetah" },
     { h: "Ask your totem", p: [
       "Every animal page has a question field. Claude answers in that animal's voice, drawing on its meaning in TOTEM and replying in the language you asked in."] },
-    { imgs: ["img/totem-ask.webp"], cols: 1 },
+    { imgs: ["img/totem-ask.webp"], alt: ["The Owl page: a question about a new job, and an answer in the owl's voice"], cols: 1 },
     { h: "The stack: from a CMS to a static site", p: [
       "The first version ran on a CMS that held the animal data: names, traits, meanings, compatibility. Today TOTEM is a fast static site, with one small serverless function that passes questions to Claude. Custom Three.js code powers the 3D viewer on each animal's page. 48 animals meant 48 unique star models, each needing coordinates for stars, connecting lines and mesh surfaces."] },
     { pull: "AI didn't just help me code faster. It collapsed the distance between having an idea and seeing it live on the page." },
@@ -244,11 +247,11 @@ window.PROJECTS = [
       "Beyond private homeowners, Nisha's main audience is architecture firms, so a clean, minimal site with an architectural character mattered a lot."] },
     { h: "Two directions", p: [
       "I researched successful sites in the field and narrowed the best approaches down to two design directions. Together we chose one."] },
-    { imgs: ["img/nisha-dir-1.webp", "img/nisha-dir-2.webp", "img/nisha-dir-3.webp", "img/nisha-dir-4.webp"], cols: 2 },
+    { imgs: ["img/nisha-dir-1.webp", "img/nisha-dir-2.webp", "img/nisha-dir-3.webp", "img/nisha-dir-4.webp"], alt: ["Home page direction: a garden at sunset under a centred headline", "Projects page direction: a wide garden photo above a tight grid of projects", "Direction with large garden photos and small blocks of text between them", "Projects page direction: a clean three-column grid with a name under each photo"], cols: 2 },
     { h: "A more architectural brand language", p: [
       "I kept the design language they already had, removed the elements that felt too decorative, and chose two new typefaces: one that conveys quality and one that connects to the land. The result is more modern and architectural without losing the warm, personal character that represents them so well."] },
     { pull: "“OMG, this is so accurate!” — Adi, on first seeing the site" },
-    { imgs: ["img/nisha-site-1.webp", "img/nisha-site-2.webp", "img/nisha-site-3.webp"], cols: 3, caption: "Designed and built by me" },
+    { imgs: ["img/nisha-site-1.webp", "img/nisha-site-2.webp", "img/nisha-site-3.webp"], alt: ["Final home page: a pool terrace photo, three projects and a green footer", "Final projects page: nine garden photos in a grid", "Final project page: a collage of garden photos by day and by night"], cols: 3, caption: "Designed and built by me" },
   ]
 },
 {
@@ -265,13 +268,13 @@ window.PROJECTS = [
     { h: "The project", p: [
       "Bidud 360 supplies ecological construction and insulation materials. I redesigned the brand and the website, building a visual language that feels familiar to the construction world but looks ahead, and a modern Hebrew site that quickly became a favourite with their customers."] },
     { h: "Starting on paper", p: ["Before any pixels, I sketched the key pages by hand to agree on structure and priorities with the client."] },
-    { imgs: ["img/bidud-sketch-1.webp", "img/bidud-sketch-2.webp", "img/bidud-sketch-3.webp"], cols: 3, caption: "Hand-drawn wireframes" },
+    { imgs: ["img/bidud-sketch-1.webp", "img/bidud-sketch-2.webp", "img/bidud-sketch-3.webp"], alt: ["Pencil wireframe of a page with a grid of nine products", "Pencil wireframe of a page with a large header, icons and three cards", "Pencil wireframe of the home page, with the A+ system and the circular company sections"], cols: 3, caption: "Hand-drawn wireframes" },
     { h: "Structure, then design", p: ["A site map for around 25 pages, then high-fidelity designs for the home page and the A+ building system."] },
-    { imgs: ["img/bidud-sitemap.webp", "img/bidud-hifi-1.webp", "img/bidud-hifi-2.webp"], cols: 3, caption: "Site map and hi-fi page designs" },
+    { imgs: ["img/bidud-sitemap.webp", "img/bidud-hifi-1.webp", "img/bidud-hifi-2.webp"], alt: ["Site map: five main sections with their pages below them", "Home page design with green icons, the A+ system and a grid of advantages", "Inner page design with a grey header, product cards and a green circular arrow"], cols: 3, caption: "Site map and hi-fi page designs" },
     { h: "Explaining how it's built", p: ["The site needed to speak to contractors and architects too, so it presents the building systems in clear construction-detail drawings."] },
-    { imgs: ["img/bidud-detail-1.webp", "img/bidud-detail-2.webp"], cols: 2 },
+    { imgs: ["img/bidud-detail-1.webp", "img/bidud-detail-2.webp"], alt: ["Construction drawing of the A+ wall system in 3D section", "Construction drawing of insulated sloped roof layers"], cols: 2 },
     { h: "The brand in use", p: ["The new language carried into social media and into the story of the circular economy behind the products."] },
-    { imgs: ["img/bidud-social.webp", "img/bidud-circular.webp"], cols: 2 }
+    { imgs: ["img/bidud-social.webp", "img/bidud-circular.webp"], alt: ["Social image: stacked green insulation boards with the Hebrew headline “Nature that wraps the home”", "“A circular company” section: a ring diagram linking raw material, product and building"], cols: 2 }
   ]
 },
 {
@@ -280,22 +283,60 @@ window.PROJECTS = [
   tag: "Branding · Mini-app · Pitch materials",
   line: "A brand, digital business-card mini-app and pitch materials that helped a solar-tech startup raise funds.",
   color: "#0f2a4a", ink: "light", accent: "#2fbf4a",
-  cover: "img/swipe-cover.webp",
+  cover: "img/swipe-cover.webp", coverAlt: "Phone showing the Swipe digital business card",
   meta: { role: "Team lead · Branding & marketing", scope: "Brand kit", launched: "2018" },
   blocks: [
     { h: "Where it started", p: [
       "Swipe is an engineering startup in solar energy. When I joined, it went by the generic abbreviation AFR and had no visual language at all."] },
-    { imgs: ["img/swipe-before.webp"], cols: 1, caption: "Before" },
+    { imgs: ["img/swipe-before.webp"], alt: ["A slide from before the rebrand: a plain technical drawing of the cleaning robot under the name A.F.R"], cols: 1, caption: "Before" },
     { p: [
       "A team of engineers didn't see why design and visibility mattered, until raising money got hard. Together with business consultant Yaron Sagi, I rebuilt how the company presented itself."] },
     { h: "Logo and colour", p: ["I designed a logo and chose colours that say professional and reliable, but also clean and modern."] },
     { palette: [["#2fbf4a", "Green: innovation, nature"], ["#0f2a4a", "Dark blue: trustworthy, smart"], ["#111111", "Black: serious, professional"], ["#f2c014", "Yellow: energy, the sun"]] },
-    { imgs: ["img/swipe-logo.webp", "img/swipe-app.webp"], cols: 2 },
+    { imgs: ["img/swipe-logo.webp", "img/swipe-app.webp"], alt: ["Swipe Solar Tech logo: green folded wings above dark blue brush lettering", "Three phone screens of the digital business card: about, contact buttons and product"], cols: 2 },
     { h: "A kit for the pitch", p: [
       "To help them present in meetings with investors and customers, I made a brand kit that included a mini-app working as a digital business card for each team member, plus presentations and videos that explain the system simply to non-experts."] },
-    { imgs: ["img/swipe-pres-1.webp", "img/swipe-pres-2.webp", "img/swipe-pres-3.webp"], cols: 3 },
+    { imgs: ["img/swipe-pres-1.webp", "img/swipe-pres-2.webp", "img/swipe-pres-3.webp"], alt: ["Presentation slide: a white street map on green with solar sites marked on it", "Presentation slide: a head with a light bulb thinking of machines, on yellow", "Presentation slide: a drawing of the cleaning robot, “The Big Bird”, with its rotating sweepers marked"], cols: 3 },
     { p: ["I also designed printed business cards, stickers and signage for the offices and meetings."] },
-    { imgs: ["img/swipe-print.webp"], cols: 1 }
+    { imgs: ["img/swipe-print.webp"], alt: ["Two printed Swipe business cards, front and back, in green, white and dark blue"], cols: 1 }
+  ]
+},
+{
+  slug: "better-body",
+  name: "Better Body Butter",
+  tag: "Branding · Packaging · Labels",
+  line: "From a label the founder tried to make in Canva to a packaging system for six jars.",
+  color: "#b5d092", ink: "dark", accent: "#384e34",
+  cover: "img/bbb-jars.webp", coverAlt: "Six Better Body Butter jars, two stacked on four, in rose, cream, sand and green",
+  meta: { role: "Brand & packaging designer", scope: "Six labels, one system", launched: "2026" },
+  blocks: [
+    { h: "It started in Canva", p: [
+      "The founder of Better Body Butter came to me with a label he had tried to design himself in Canva.",
+      "I could have tidied up his file. Instead I took him through a deeper creative process, and kept it quick, the way AI now makes possible."] },
+    { h: "Questions first", p: [
+      "I wrote a questionnaire for him and did a deep round of research of my own before designing anything.",
+      "One idea shaped everything that followed: this is a professional tool, not a lifestyle cosmetic. It is a massage butter in two textures. Grip gives control for precise work, Glide gives long, flowing strokes. The two had to look like one family."] },
+    { h: "Four directions", p: [
+      "I fed everything we had learned into Claude and used it to try out design languages I liked. Each direction carried the same product and the same information, so we could compare the character of each one and not just the colours."] },
+    { imgs: ["img/bbb-dir-1.webp", "img/bbb-dir-2.webp", "img/bbb-dir-3.webp", "img/bbb-dir-4.webp"], alt: ["First direction: bright blocks of lime, orange, purple and blue with heavy type", "Second direction: green and terracotta blocks with a stacked name and a white details panel", "Third direction: neon green on near-black, with outlined letters", "Fourth direction: quiet cream labels with a thin green or blue stripe"], cols: 2, caption: "Playful and bold, editorial colour block, dark and sporty, quiet and natural" },
+    { h: "Back and forth", p: [
+      "After a few rounds together we settled on the direction that was most right for him and worked best: the editorial colour block. A big stacked name, a narrow stripe for the series and a calm panel for the details.",
+      "The layout held from early on. Colour took longer. We moved from purples and near-blacks to softer, earthier tones."] },
+    { imgs: ["img/bbb-round-1.webp", "img/bbb-round-2.webp", "img/bbb-round-3.webp"], alt: ["First colour round: purple, near-black green and dark brown", "Second colour round: sage, dark green and brown with warmer stripes", "Third colour round: rose, green and peach"], cols: 3, caption: "Same layout, three rounds of colour" },
+    { pull: "Same layout, same type, same hierarchy. Only the colour changes." },
+    { h: "One system, six jars", p: [
+      "There are three formulas: Bloom, with lavender and geranium. Restore, with peppermint and eucalyptus. Bare, with no scent at all. Each one comes in Glide and in Grip.",
+      "Every formula has its own pair of colours, and the two series swap them between the stripe and the front. You can tell which jar you're reaching for, and they still belong together."] },
+    { imgs: ["img/bbb-jars-bloom.webp", "img/bbb-jars-restore.webp", "img/bbb-jars-bare.webp"], alt: ["Two Bloom jars, Glide in rose and Grip in cream", "Two Restore jars, Glide in deep green and Grip in fresh green", "Two Bare jars, Glide in sand and Grip in cream"], cols: 3, caption: "Bloom, Restore and Bare (3D renders of the final labels)" },
+    { imgs: ["img/bbb-label-bloom-glide.webp", "img/bbb-label-bloom-grip.webp", "img/bbb-label-restore-glide.webp", "img/bbb-label-restore-grip.webp", "img/bbb-label-bare-glide.webp", "img/bbb-label-bare-grip.webp"], alt: ["Bloom Glide label: rose front with cream type, details panel with a lavender drawing", "Bloom Grip label: cream front with terracotta type and a rose stripe", "Restore Glide label: deep green front with light green type", "Restore Grip label: light green front with deep green type", "Bare Glide label: sand front with cream type and a calendula drawing", "Bare Grip label: cream front with sand type and a sand stripe"], cols: 2, caption: "The six wrap-around labels: Glide first, then Grip" },
+    { palette: [["#c27171", "Rose: Bloom"], ["#384e34", "Deep green: Restore"], ["#b5d092", "Fresh green: Restore"], ["#c4b58f", "Sand: Bare"], ["#fbf8f3", "Cream: the shared base"]] },
+    { h: "A plant for each formula", p: ["One small engraving-style plant sits on the information panel, a different one for each formula."] },
+    { imgs: ["img/bbb-plant-lavender.webp", "img/bbb-plant-marjoram.webp", "img/bbb-plant-calendula.webp"], alt: ["Engraving-style drawing of lavender", "Engraving-style drawing of marjoram", "Engraving-style drawing of calendula"], cols: 3, caption: "The plants on Bloom, Restore and Bare" },
+    { h: "What I did", list: [
+      "Questionnaire and research",
+      "Four design directions, explored with Claude",
+      "A label system for two series and three formulas",
+      "Jar renders and label files"] }
   ]
 },
 {
@@ -316,13 +357,13 @@ window.PROJECTS = [
     { h: "One circle, one task", p: [
       "The whole interface is a soft, glowing planet in the middle of the screen. Your eyes have one place to go, and what's there is the only thing you need to do right now.",
       "The planet is also the control. Its ring counts down a short focus interval, five minutes by default, and you turn the point on the ring to change the time. The colour shifts slowly with the state you're in: thinking, focusing, done."] },
-    { imgs: ["img/focal-focus.webp", "img/focal-focus-he.webp", "img/focal-steps.webp", "img/focal-gallery.webp"], cols: 4, caption: "Focus in English and Hebrew, today's steps, and the gallery (sample tasks)" },
+    { imgs: ["img/focal-focus.webp", "img/focal-focus-he.webp", "img/focal-steps.webp", "img/focal-gallery.webp"], alt: ["Focus screen on a phone: one task inside a glowing blue circle with a 3:40 timer", "The same focus screen in Hebrew", "Today's steps: a short list of four small tasks", "Gallery of famous paintings, partly uncovered"], cols: 4, caption: "Focus in English and Hebrew, today's steps, and the gallery (sample tasks)" },
     { h: "AI you never have to think about", p: [
       "Claude turns the brain dump into steps of about three to seven minutes. It reads tasks by meaning, keeps names and deadlines, starts with something easy, and answers in the language you wrote in.",
       "The app never talks about AI. If a step still feels too big, \"I'm stuck\" breaks it into smaller ones. If the AI can't be reached, a simple local split takes over, so you're never blocked."] },
     { h: "A reward worth coming back for", p: [
       "No points, no coins and no guilt about the days you miss. When you finish a sequence of steps, another part of a famous painting is uncovered. Completed paintings are kept in your gallery."] },
-    { imgs: ["img/focal-reveal.webp"], cols: 1, caption: "The end of a sequence: another part of The Starry Night is revealed" },
+    { imgs: ["img/focal-reveal.webp"], alt: ["“Streak complete” screen with The Starry Night mostly uncovered"], cols: 1, caption: "The end of a sequence: another part of The Starry Night is revealed" },
     { h: "What I did", list: [
       "Product concept, UX, visual language and motion",
       "Design and development with Claude, from first prototype to live product",

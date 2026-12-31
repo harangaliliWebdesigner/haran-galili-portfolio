@@ -24,8 +24,10 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;paddin
 .nav .pill{display:flex;align-items:center;gap:2px;background:#0b0b0bd9;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);color:#fff;border-radius:999px;padding:6px}
 .nav .pill a{padding:9px 16px;border-radius:999px;font-weight:600;font-size:15px;transition:background .25s,color .25s}
 .nav .pill a:hover,.nav .pill a.on{background:#fff;color:var(--ink)}
-.logo{font-weight:900;font-size:22px;letter-spacing:-.04em;color:#fff;mix-blend-mode:difference}
-.logo b{color:var(--green);mix-blend-mode:normal}
+.logo{font-weight:900;font-size:22px;letter-spacing:-.04em;color:#fff;transition:color .25s}
+.on-light .logo{color:var(--ink)}
+.on-paper .logo{background:#ffffffe0;border-radius:999px;padding:5px 14px;margin-inline:-14px}
+.logo b{color:var(--green)}
 @media(max-width:640px){.nav .pill a{padding:8px 11px;font-size:14px}.nav .pill a.hide-s{display:none}}
 
 /* ---------- buttons ---------- */
