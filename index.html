@@ -2,145 +2,453 @@
 <html lang="he" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>הרן גלילי | אתרים, אפליקציות ואוטומציה לעסקים</title>
-<meta name="description" content="עיצוב ובנייה של אתרים ואפליקציות לעסקים: שדרוג אתר קיים, אפליקציה מותאמת אישית ועובד דיגיטלי בוואטסאפ. בגובה העיניים, מהרעיון ועד האוויר.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>הרן גלילי · עיצוב ופיתוח אתרים</title>
+<meta name="description" content="הרן גלילי: עיצוב ובנייה של אתרים ומותגים עם אופי, ו-AI שימושי שעובד בשביל העסק.">
 <link rel="canonical" href="https://www.harangalili.xyz/">
 <link rel="alternate" hreflang="he" href="https://www.harangalili.xyz/"><link rel="alternate" hreflang="en" href="https://www.harangalili.xyz/en/">
 <meta property="og:type" content="website"><meta property="og:locale" content="he_IL"><meta property="og:url" content="https://www.harangalili.xyz/">
-<meta property="og:title" content="יאללה, בואו נבנה לעסק שלכם אתר שכיף להיכנס אליו"><meta property="og:description" content="הרן גלילי. אתרים, אפליקציות ואוטומציה לעסקים.">
+<meta property="og:title" content="הרן גלילי · עיצוב ופיתוח אתרים"><meta property="og:description" content="אתרים, מותגים וחוויות אינטראקטיביות, עם AI שימושי מאחורי הקלעים.">
 <meta property="og:image" content="https://www.harangalili.xyz/he/og.jpg"><meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#ffb3da">
-<link rel="icon" href="/he/icon.png">
-<link rel="preload" href="/he/fonts/fredoka-hebrew-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/he/style.css">
+<link rel="icon" href="/en/img/head-4.webp">
+<link rel="preload" href="/en/fonts/Satoshi-Variable.ttf" as="font" type="font/ttf" crossorigin>
+<style>
+@font-face{font-family:Satoshi;src:url(/en/fonts/Satoshi-Variable.ttf) format("truetype");font-weight:300 900;font-display:swap}
+:root{--bg:#fbfbfb;--ink:#141414;--soft:#6e6e6e;--line:#e6e6e6;--card:#fff;--lime:#dcff3d;--dark:#0e0e0e;--gut:max(4vw,18px);--ease:cubic-bezier(.2,.8,.2,1);color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.55 Satoshi,system-ui,sans-serif;letter-spacing:0;-webkit-font-smoothing:antialiased;overflow-x:clip}
+h1,h2,h3{margin:0;font-weight:700;letter-spacing:-.02em;line-height:.95}
+p{margin:0}a{color:inherit;text-decoration:none}img,video{display:block;max-width:100%}
+.wrap{padding-inline:var(--gut);max-width:1600px;margin:0 auto}
+.count{font-size:.28em;letter-spacing:0;vertical-align:top;font-weight:500;margin-inline-start:.2em}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:44px;padding:0 18px;border:1px solid var(--line);background:#fff;font-weight:500;font-size:14px;transition:background .25s,border-color .25s}
+.btn .ar{transition:transform .3s var(--ease)}
+.btn:hover{background:var(--lime);border-color:var(--lime)}
+.btn:hover .ar{transform:translateX(-4px)}
+:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+.rv{transition:transform .8s var(--ease)}
+.js .rv:not(.in){transform:translateY(24px)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}.js .rv:not(.in){transform:none}}
+</style>
 <link rel="stylesheet" href="/en/assets/carousel.css">
-<link rel="stylesheet" href="/he/home.css">
+<link rel="stylesheet" href="/he/he.css">
+<script>document.documentElement.classList.add('js')</script>
 </head>
 <body>
-<a class="skip" href="#main">דילוג לתוכן</a>
-<header class="nav" id="nav"><div class="wrap">
-  <a class="logo" href="/" aria-label="הרן גלילי, עמוד הבית">הרן גלילי</a>
-  <nav aria-label="ראשי"><a class="h" href="#offers">מה עושים</a><a class="h" href="#works">עבודות</a><a class="h" href="#about">עליי</a><a href="/en/" lang="en" hreflang="en" aria-label="English version">EN</a><a class="go" href="#contact">דברו איתי</a></nav>
-</div></header>
 
-<main id="main">
-<section class="hero" aria-labelledby="h1">
-  <div class="play">
-    <picture class="poster" aria-hidden="true"><source media="(max-width:700px)" srcset="/he/img/hero-m.webp"><img src="/he/img/hero.webp" alt="" fetchpriority="high"></picture>
-    <canvas id="hero" aria-hidden="true"></canvas>
+<style>
+.top{position:sticky;top:0;z-index:20;background:#fbfbfbe6;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.top .wrap{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;height:60px;font-size:13px;font-weight:500;text-transform:uppercase;letter-spacing:.01em}
+.brand{display:flex;align-items:center;gap:10px}
+.brand svg{width:22px;height:22px;transition:transform .8s var(--ease)}
+.brand:hover svg{transform:rotate(90deg)}
+.top nav{display:flex;gap:4px;justify-self:end;align-items:center}
+.top nav a{padding:8px 10px;position:relative}
+.top nav a::after{content:"";position:absolute;left:10px;right:10px;bottom:4px;height:1px;background:currentColor;transform:scaleX(0);transform-origin:right;transition:transform .35s var(--ease)}
+.top nav a:hover::after{transform:scaleX(1)}
+.dot{width:10px;height:10px;border-radius:50%;background:var(--ink);margin-inline-start:10px}
+@media(max-width:700px){.top .wrap{grid-template-columns:1fr auto}.clock{display:none}.top nav a.h{display:none}}
+</style>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#top" aria-label="הרן גלילי, עמוד הבית">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><g fill="currentColor"><rect x="10.5" y="1" width="3" height="22" rx="1.5"/><rect x="10.5" y="1" width="3" height="22" rx="1.5" transform="rotate(60 12 12)"/><rect x="10.5" y="1" width="3" height="22" rx="1.5" transform="rotate(120 12 12)"/></g></svg>
+      <span>מישראל</span>
+    </a>
+    <span class="clock" id="clock" aria-label="השעה בישראל">--:--</span>
+    <nav aria-label="ראשי"><a href="#about" class="h">עליי</a><a href="#works">עבודות</a><a href="#services" class="h">שירותים</a><a href="#contact">צרו קשר</a><a href="/en/" lang="en" hreflang="en" aria-label="English version">EN</a><span class="dot" aria-hidden="true"></span></nav>
   </div>
-  <div class="wrap hero-t">
-    <h1 id="h1"><span class="sr">יאללה, </span>בואו נבנה לעסק שלכם אתר שכיף להיכנס אליו</h1>
-    <div class="hero-s">
-      <p>אני הרן. אתרים, אפליקציות ואוטומציות לעסקים, מהרעיון ועד האוויר. מדברים פשוט, עובדים מסודר, ומותר גם ליהנות בדרך.</p>
-      <div class="acts"><a class="btn" href="#contact">ספרו לי על העסק</a><button class="btn white" id="shake" type="button">להפיל את האותיות</button></div>
+</header>
+
+<style>
+.hero{position:relative;overflow:hidden;border-bottom:1px solid var(--line)}
+.grid-lines{position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(90deg,transparent 0 calc(100%/6 - 1px),var(--line) calc(100%/6 - 1px) calc(100%/6))}
+.name{font-size:clamp(64px,17.4vw,280px);line-height:.82;padding-top:clamp(28px,4vw,56px);white-space:nowrap;position:relative;z-index:1;margin:0;font-weight:700;letter-spacing:-.03em}
+.name span{display:inline-block;color:var(--ink);transition:color 1s var(--ease),transform 1s var(--ease)}
+.js .name:not(.go) span{color:#e2e2e2;transform:translateY(8%)}
+.hero-mid{position:relative;z-index:2;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,400px);align-items:end;gap:24px;margin-top:clamp(-150px,-8vw,-40px)}
+.suf{font-size:clamp(36px,7.4vw,124px);font-weight:700;letter-spacing:-.03em;line-height:1;white-space:nowrap;padding-bottom:clamp(8px,1.5vw,24px)}
+.suf .d{color:#b9d400}
+.suf::after{content:"";display:inline-block;width:.07em;height:.8em;margin-inline-start:.05em;background:var(--lime);vertical-align:-.06em;animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.folio{font-weight:500;margin-top:10px}
+.portrait{aspect-ratio:1/1;justify-self:end;width:100%;position:relative;cursor:pointer}
+.portrait img{width:100%;height:100%;object-fit:contain;transition:opacity .25s}
+.portrait canvas{position:absolute;left:-30%;top:-30%;width:160%;height:160%;pointer-events:none;z-index:2}
+.portrait.morph img{opacity:0}
+.portrait::before,.portrait::after{content:"";position:absolute;background:#d9d9d6;pointer-events:none;z-index:1}
+.portrait::before{left:87.1%;top:70%;width:1px;height:30%}
+.portrait::after{top:100%;right:calc(-1 * var(--toText, 0px));height:1px;width:calc(var(--toText, 0px) + 101%)}
+.hero-meta{position:relative;z-index:2;text-align:center;max-width:42em;margin:28px auto 0;padding-bottom:clamp(36px,5vw,64px);font-size:clamp(17px,1.4vw,20px);font-weight:500;line-height:1.4}
+.avail{display:inline-flex;align-items:center;gap:8px;margin-top:16px;font-size:16px}
+.avail i{width:12px;height:12px;border-radius:50%;background:var(--lime);box-shadow:0 0 0 0 #dcff3d;animation:ping 2.4s infinite}
+@keyframes ping{0%{box-shadow:0 0 0 0 #c8ef1a99}70%{box-shadow:0 0 0 10px #c8ef1a00}100%{box-shadow:0 0 0 0 #c8ef1a00}}
+@media(max-width:700px){.hero-mid{grid-template-columns:minmax(0,1fr);margin-top:8px}.name{font-size:21vw}.portrait{justify-self:end;width:min(70%,280px);order:-1;margin-top:-10px}.suf{font-size:clamp(34px,11vw,60px)}}
+</style>
+<section class="hero" id="top">
+  <div class="grid-lines" aria-hidden="true"></div>
+  <div class="wrap">
+    <h1 class="name" id="name" aria-label="הרן גלילי">הרן גלילי</h1>
+    <div class="hero-mid">
+      <div>
+        <p class="suf" aria-label="עיצוב אתרים, פיתוח, עיצוב UX/UI, מושן, מיתוג, בנייה עם AI"><span class="d">.</span><span id="suf">עיצוב אתרים</span></p>
+        <p class="folio">תיק עבודות 2026</p>
+      </div>
+      <div class="portrait" id="pt"><img src="/en/img/portrait-v3.webp" alt="הרן גלילי" fetchpriority="high"><canvas aria-hidden="true"></canvas></div>
+    </div>
+    <div class="hero-meta">
+      <p>עיצוב ובנייה של אתרים, מותגים וחוויות אינטראקטיביות עם אופי משלהם, ומאחוריהם AI שימושי שעובד.</p>
+      <p class="avail"><i aria-hidden="true"></i>יש מקום לפרויקטים חדשים</p>
     </div>
   </div>
 </section>
 
-<section class="offers" id="offers" aria-labelledby="of-h">
+<style>
+.marq{border-bottom:1px solid var(--line);overflow:hidden;display:flex;mask-image:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent)}
+.marq div{flex:none;display:flex;gap:clamp(40px,6vw,96px);padding:30px clamp(20px,3vw,48px);animation:mq 40s linear infinite;font-weight:700;font-size:clamp(20px,2vw,28px);letter-spacing:-.01em;color:#9a9a9a;white-space:nowrap}
+.marq span{transition:color .3s}
+.marq span:hover{color:var(--ink)}
+.marq:hover div{animation-play-state:paused}
+@keyframes mq{to{transform:translateX(-100%)}}
+</style>
+<div class="marq" dir="ltr" aria-label="לקוחות ופרויקטים"><div id="mq1"></div><div id="mq2" aria-hidden="true"></div></div>
+
+<style>
+.sec-h{font-size:clamp(52px,10vw,150px);padding-top:clamp(64px,8vw,120px);padding-bottom:clamp(28px,4vw,48px)}
+.works .lead{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;font-weight:500;padding-bottom:20px;border-bottom:1px solid var(--line)}
+.works .car{margin-top:clamp(32px,4vw,56px);--o:#fbfbfb}
+.works .car-b{background:var(--ink);color:#fff;transition:background .25s,color .25s}
+.works .car-b:hover{background:var(--lime);color:var(--ink)}
+.works .new{position:absolute;right:14px;top:14px;background:var(--lime);color:var(--ink);padding:6px 12px;font-size:13px;font-weight:700;letter-spacing:.04em;line-height:1.3}
+.works .car-i{width:var(--w);margin:28px auto 0}
+.wi{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr) auto;gap:14px 32px;align-items:start}
+.wi h3{font-size:clamp(30px,3vw,46px);letter-spacing:-.02em}
+.wi .yr{color:var(--soft);font-size:14px;font-weight:500;display:block;margin-bottom:8px}
+.wi p{color:#3c3c3c;max-width:34em}
+.wi .tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.wi .tags span{font-size:12px;font-weight:500;padding:4px 10px;border:1px solid var(--line);border-radius:999px;background:#fff}
+@media(max-width:900px){.wi{grid-template-columns:minmax(0,1fr);align-content:start}.wi .btn{justify-self:start}.works .car-i{width:auto;margin-inline:var(--gut)}}
+</style>
+<section class="works" id="works">
   <div class="wrap">
-    <h2 class="big" id="of-h">שלוש דרכים להתחיל</h2>
-    <div class="o-grid">
-
-      <article class="offer o1" data-toy="window">
-        <canvas class="toy" aria-hidden="true"></canvas>
-        <h3>לאתר שלכם מגיע שדרוג</h3>
-        <p class="lead">יש לכם אתר, אבל אתם מתנצלים לפני ששולחים את הקישור? לא חייבים להתחיל מאפס.</p>
-        <div class="demo ba" id="ba">
-          <div class="site old" aria-hidden="true"><div class="ot">מאפיית השכונה בע"מ</div><div class="on"><span>דף הבית</span><span>אודות</span><span>גלריה</span><span>צור קשר</span></div><div class="ob"><b>ברוכים הבאים לאתרנו!</b><p>המאפייה שלנו מתמחה במגוון רחב של מוצרי מאפה איכותיים ללקוחות פרטיים ומוסדיים כאחד.</p><i></i><i></i><i></i><u>לחץ כאן להמשך</u></div><div class="of">האתר מותאם לרזולוציה 1024x768</div><span class="tg">לפני</span></div>
-          <div class="site new" aria-hidden="true"><div class="nt"><b>מאפיית השכונה</b><span>להזמנה</span></div><div class="nh">חם,<br>טרי,<br>מעבר לפינה.</div><svg viewBox="0 0 200 130"><ellipse cx="100" cy="116" rx="84" ry="9" fill="#d9480f"/><path d="M14 92C8 48 48 18 100 18s92 30 86 74c-2 16-14 22-30 22H44c-16 0-28-6-30-22Z" fill="#ffb347"/><path d="M14 92c-1-8 0-15 2-22 14 22 46 30 84 30s70-8 84-30c2 7 3 14 2 22-2 16-14 22-30 22H44c-16 0-28-6-30-22Z" fill="#f08c2e"/><g stroke="#fff1d6" stroke-width="9" stroke-linecap="round" fill="none"><path d="M62 40c8 6 12 14 12 24M96 32c8 7 12 16 12 28M130 38c8 6 12 14 12 24"/></g></svg><div class="nb"><span>לחמים</span><span>עוגות</span><span>אירועים</span></div></div>
-          
-          <input type="range" id="bar" min="0" max="100" value="52" aria-label="השוואה בין האתר לפני השדרוג ואחריו">
-          <div class="hd" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l-6 6 6 6M15 6l6 6-6 6"/></svg></div>
-        </div>
-        <ul><li>שומרים את מה שעובד, מחליפים את מה שמעכב</li><li>עיצוב חדש, טקסטים ברורים ומהירות, גם בטלפון</li><li>מתחילים מאבחון של האתר הקיים, כדי שתדעו מה באמת שווה לתקן</li></ul>
-        <a class="btn" data-pick="שדרוג לאתר שלנו" href="#contact">בא לי לשדרג</a>
-      </article>
-
-      <article class="offer o2" data-toy="phone">
-        <canvas class="toy" aria-hidden="true"></canvas>
-        <h3>אפליקציה שנתפרה לעסק שלכם</h3>
-        <p class="lead">היומן, הלקוחות והמשימות במקום אחד, במקום בחמישה אקסלים ובקבוצת וואטסאפ.</p>
-        <div class="demo ap">
-          <div class="chips" role="group" aria-label="בחרו סוג עסק" id="biz"></div>
-          <div class="ph" id="ph" aria-live="polite"></div>
-        </div>
-        <ul><li>רק המסכים שאתם והצוות באמת צריכים</li><li>עובדת בטלפון ובמחשב, בלי להוריד מחנות אפליקציות</li><li>מתחילים ממסך אחד שפותר בעיה אחת, וגדלים משם</li></ul>
-        <a class="btn white" data-pick="אפליקציה לעסק" href="#contact">יש לי רעיון למסך הראשון</a>
-      </article>
-
-      <article class="offer o3" data-toy="bubble">
-        <canvas class="toy" aria-hidden="true"></canvas>
-        <h3>עובד דיגיטלי בוואטסאפ</h3>
-        <p class="lead">עונה ללקוחות באחת עשרה בלילה, כשאתם כבר בפיג׳מה. מבין שאלות, אוסף פרטים ומתאם שיחה.</p>
-        <div class="demo wa">
-          <div class="log" id="log" aria-live="polite"></div>
-          <div class="chips" role="group" aria-label="שאלו את העובד הדיגיטלי" id="ask"></div>
-        </div>
-        <ul><li>עונה רק מתוך מידע שאתם אישרתם</li><li>מעביר אליכם פנייה מסודרת, ויודע מתי לקרוא לבן אדם</li><li>הקמה חד-פעמית, ואחריה ליווי חודשי שמשפר אותו עם הזמן</li></ul>
-        <a class="btn" data-pick="עובד דיגיטלי בוואטסאפ" href="#contact">רוצה לגייס אותו</a>
-      </article>
-    </div>
-    <p class="fine">שלוש ההדגמות הן דוגמאות להמחשה. העסקים והשיחות בהן מומצאים.</p>
-  </div>
-</section>
-
-<section class="works" id="works" aria-labelledby="w-h">
-  <div class="wrap">
-    <div class="w-top"><h2 class="big" id="w-h">דברים שכבר באוויר</h2><p>אתרים, מוצרים ומותגים, מעסקים ישראליים ועד סטארטאפים. דפדפו עם החיצים, ולחצו על פרויקט כדי לשמוע את הסיפור.</p></div>
+    <h2 class="sec-h rv">עבודות נבחרות<span class="count" id="wc"></span></h2>
+    <div class="lead"><span>2014 – 2026</span><span>אתרים · מוצרים · מותגים · בנייה עם AI</span></div>
   </div>
   <div id="list"></div>
 </section>
 
-<section class="quote" aria-label="לקוחה מספרת"><div class="wrap">
-  <blockquote>״אומייגאד, זה כל כך מדויק!״</blockquote>
-  <p>עדי מנישה גארדנס, כשראתה את האתר החדש בפעם הראשונה</p>
-</div></section>
-
-<section class="more" aria-labelledby="m-h"><div class="wrap">
-  <h2 class="big" id="m-h">אפשר גם</h2>
-  <dl id="svc"></dl>
-  <p class="wl">יש לכם סטודיו או סוכנות? אפשר לעבוד גם מאחורי הקלעים, כשותף שקט לעיצוב ולבנייה. <a href="#contact">בואו נדבר</a></p>
-</div></section>
-
-<section class="process" id="process" aria-labelledby="p-h"><div class="wrap">
-  <h2 class="big" id="p-h">איך זה עובד</h2>
-  <ol id="steps"></ol>
-</div></section>
-
-<section class="about" id="about" aria-labelledby="a-h"><div class="wrap a-grid">
-  <button class="face" id="face" type="button" aria-label="להחליף תמונה של הרן"><img src="/en/img/portrait-v2.webp" alt="הרן גלילי" width="837" height="837" loading="lazy"><span aria-hidden="true">לחצו עליי</span></button>
-  <div>
-    <h2 class="big" id="a-h">נעים מאוד, הרן</h2>
-    <p>הדרך שלי לאתרים עברה בלימודי אדריכלות ועיצוב פנים, בתצוגות למוזיאונים שתכננתי ובניתי בידיים, ובלא מעט מוזיקה. משם מגיעה הגישה: קודם מבינים איך אנשים זזים בתוך המקום, ורק אז בוחרים צבע לקיר.</p>
-    <p>היום זה קורה על מסכים. הכול מתחיל מהעסק, מהאנשים שמאחוריו ומהלקוחות שלו, ורק אחר כך מגיעים העיצוב, הבנייה והתנועה. ה-AI עוזר לי לבנות מהר יותר, וההחלטות נשארות אנושיות.</p>
-    <ul class="nums"><li><b>10+</b>שנים של עיצוב ועשייה, מרהיטים ועד אתרים</li><li><b>~30</b>עמודים שבניתי ותחזקתי באתר של Chargeflow</li><li><b>48</b>מודלים בתלת-ממד שנבנו עם AI ל-TOTEM</li><li><b>3</b>מוצרים משלי באוויר: Focal Point, TOTEM ו-Jukboxx</li></ul>
-    <a class="cv" href="/en/documents/Haran-Galili-CV.pdf">קורות חיים (PDF, באנגלית)</a>
+<style>
+.svc-row{display:grid;grid-template-columns:90px minmax(0,1.2fr) minmax(0,1fr) 140px;align-items:center;gap:20px;padding:clamp(26px,3vw,40px) 0;border-bottom:1px solid var(--line);position:relative;overflow:hidden}
+.svc-row::before{content:"";position:absolute;inset:0;background:var(--lime);transform:scaleY(0);transform-origin:bottom;transition:transform .5s var(--ease);z-index:-1}
+.svc-row:hover::before{transform:scaleY(1)}
+.svc-row{isolation:isolate}
+.svc-row .n{font-weight:500;color:var(--soft)}
+.svc-row h3{font-size:clamp(26px,3vw,46px);font-weight:500;letter-spacing:-.02em;transition:transform .5s var(--ease)}
+.svc-row:hover h3{transform:translateX(-12px)}
+.svc-row p{color:#3c3c3c;max-width:30em}
+.svc-row .tag{justify-self:end;font-size:13px;font-weight:500;padding:6px 12px;border:1px solid currentColor;border-radius:999px;white-space:nowrap}
+.svc-note{padding:28px 0 0;color:var(--soft)}
+.svc-note a{color:var(--ink);text-decoration:underline;text-underline-offset:4px}
+@media(max-width:800px){.svc-row{grid-template-columns:50px minmax(0,1fr)}.svc-row p,.svc-row .tag{grid-column:2;justify-self:start}}
+</style>
+<section id="services">
+  <div class="wrap">
+    <h2 class="sec-h rv">שירותים<span class="count">(04)</span></h2>
+    <div id="svc" style="border-top:1px solid var(--line)"></div>
+    <p class="svc-note">יש לכם סטודיו או סוכנות? אפשר לעבוד איתי גם כשותף שקט לעיצוב ולבנייה, תחת המותג שלכם. <a href="#contact">בואו נדבר</a></p>
   </div>
-</div></section>
-</main>
+</section>
 
-<footer class="foot" id="contact">
-  <div class="wrap c-grid">
-    <div>
-      <h2 class="big">יאללה, דברו איתי</h2>
-      <p class="c-p">בחרו מה מעניין אתכם, וההודעה תיכתב לבד. נשאר רק ללחוץ על שליחה בוואטסאפ.</p>
+<style>
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin-top:clamp(64px,8vw,120px)}
+.stats div{padding:clamp(24px,3vw,40px) clamp(16px,2vw,28px);border-inline-end:1px solid var(--line)}
+.stats div:last-child{border-inline-end:0}
+.stats b{display:block;font-size:clamp(44px,6vw,96px);font-weight:700;letter-spacing:-.03em;line-height:1}
+.stats span{display:block;margin-top:12px;color:var(--soft);font-weight:500;max-width:16em}
+@media(max-width:800px){.stats{grid-template-columns:1fr 1fr}.stats div:nth-child(2){border-inline-end:0}.stats div:nth-child(-n+2){border-bottom:1px solid var(--line)}}
+</style>
+<section aria-label="במספרים">
+  <div class="wrap">
+    <div class="stats rv">
+      <div><b><bdi class="ltr">10+</bdi></b><span>שנים של עיצוב ועשייה, מרהיטים ועד אתרים</span></div>
+      <div><b><bdi class="ltr">~30</bdi></b><span>עמודים שבניתי ותחזקתי באתר החי של Chargeflow</span></div>
+      <div><b>48</b><span>מודלים של קבוצות כוכבים בתלת-ממד, שנבנו עם AI בשביל TOTEM</span></div>
+      <div><b>3</b><span>מוצרים משלי באוויר: Focal Point, TOTEM ו-Jukboxx</span></div>
     </div>
-    <form id="form">
-      <fieldset><legend>אנחנו רוצים</legend><div class="chips" id="picks"></div></fieldset>
-      <label for="who">שם, ושם העסק</label><input id="who" name="who" type="text" autocomplete="name" placeholder="נועה, הסטודיו של נועה">
-      <p class="msg" id="msg" aria-live="polite"></p>
-      <button class="btn lime" type="submit">לפתוח בוואטסאפ</button>
-      <p class="alt">או במייל: <a class="ltr" href="mailto:harangalilidesign@gmail.com">harangalilidesign@gmail.com</a></p>
-    </form>
   </div>
-  <canvas id="pit" aria-hidden="true"></canvas>
-  <div class="wrap end"><span>© <span id="yr">2026</span> הרן גלילי</span><nav aria-label="קישורים"><a href="https://www.linkedin.com/in/harangalilixyz/">לינקדאין</a><a href="https://www.instagram.com/harangalili/">אינסטגרם</a><a href="https://www.facebook.com/haran.galili/">פייסבוק</a><a href="/en/" lang="en" hreflang="en">English</a><button type="button" id="calm" aria-pressed="false">לעצור תנועה</button></nav></div>
+</section>
+
+<style>
+.process{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:clamp(32px,5vw,96px)}
+.process .intro{position:sticky;top:90px;align-self:start}
+.process .intro p{font-size:clamp(18px,1.5vw,22px);font-weight:500;line-height:1.4;max-width:24em}
+.process .intro p b{font-weight:700}
+.pdiag{margin-top:28px;background:var(--dark,#141414);color:#f2f2f2;position:relative;user-select:none}
+.pdiag svg{display:block;width:100%;height:auto}
+.pdiag .trk{fill:none;stroke:#3a3a3a;stroke-width:1.5}
+.pdiag .trk-on{fill:none;stroke:var(--lime);stroke-width:2;stroke-linecap:round}
+.pdiag .nd{cursor:pointer}
+.pdiag .nd circle{fill:#141414;stroke:#5a5a5a;stroke-width:1.5;transition:fill .35s,stroke .35s}
+.pdiag .nd text{fill:#8c8c8c;font:700 15px Satoshi,sans-serif;letter-spacing:-.01em;transition:fill .35s}
+.pdiag .nd .lb{font:600 16px Satoshi,sans-serif;letter-spacing:0}
+.pdiag .nd.on circle{fill:var(--lime);stroke:var(--lime)}
+.pdiag .nd.on .num{fill:#141414}.pdiag .nd.on .lb{fill:#fff}
+.pdiag .nd:hover circle{stroke:var(--lime)}
+.pdiag .ctr .t{fill:#fff;font:700 26px Satoshi,sans-serif;letter-spacing:-.02em}
+.pdiag .ctr .d{fill:#a9a9a9;font:500 14px Satoshi,sans-serif}
+.pdiag .ctr .k{fill:var(--lime);font:600 12px Satoshi,sans-serif;letter-spacing:.08em;text-transform:uppercase}
+.pdiag .loop{fill:#6b6b6b;font:600 12px Satoshi,sans-serif;letter-spacing:.08em;text-transform:uppercase}
+.pdiag .hint{display:block;text-align:center;padding:0 16px 16px;font-size:12px;color:#6b6b6b}
+.step{cursor:pointer}.step.on b{color:var(--ink)}.step.on h3{text-decoration:underline;text-decoration-color:var(--lime);text-decoration-thickness:4px;text-underline-offset:4px}
+.steps{border-top:1px solid var(--line)}
+.step{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:24px;align-items:center;padding:clamp(20px,2.5vw,36px) 0;border-bottom:1px solid var(--line)}
+.step b{font-size:clamp(72px,9vw,150px);font-weight:700;letter-spacing:-.03em;line-height:.85;color:#d9d9d9;transition:color .5s}
+.step:hover b,.step.in b{color:var(--ink)}
+.step h3{font-size:22px;letter-spacing:-.01em;margin-bottom:6px}
+.step p{color:#3c3c3c}
+@media(max-width:900px){.process{grid-template-columns:minmax(0,1fr)}.process .intro{position:static}}
+</style>
+<section id="about">
+  <div class="wrap">
+    <h2 class="sec-h rv">התהליך<span class="count">(04)</span></h2>
+    <div class="process">
+      <div class="intro rv">
+        <p><b>עיצוב ובנייה במקום אחד.</b> שמי הרן גלילי, והעיסוק שלי הוא עיצוב ופיתוח אתרים. העבודה מתחילה בהיכרות קרובה עם הבעיה: המוצר, האנשים שמאחוריו והאנשים שהוא מיועד להם. משם אני ממשיך לעיצוב, לבנייה ולתנועה.</p>
+        <div class="pdiag" id="pdiag" role="group" aria-label="תרשים אינטראקטיבי של התהליך: מצביעים על שלב או לוחצים עליו"></div>
+      </div>
+      <div class="steps" id="steps"></div>
+    </div>
+  </div>
+</section>
+
+<style>
+.quote{padding:clamp(72px,9vw,140px) 0;text-align:center}
+.quote blockquote{margin:0 auto;max-width:18em;font-size:clamp(34px,4.6vw,72px);font-weight:700;letter-spacing:-.03em;line-height:1.15}
+.quote blockquote mark{background:var(--lime);padding:0 .12em}
+.quote cite{display:block;margin-top:22px;font-style:normal;color:var(--soft);font-weight:500}
+</style>
+<section class="quote" aria-label="לקוחה מספרת">
+  <div class="wrap rv">
+    <blockquote>״אומייגאד, זה <mark>כל כך מדויק!</mark>״</blockquote>
+    <cite>עדי, Nisha Gardens, כשראתה את האתר החדש בפעם הראשונה</cite>
+  </div>
+</section>
+
+<style>
+.foot{background:var(--dark);color:#f2f2f2}
+.foot .top-row{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(32px,5vw,80px);padding-top:clamp(64px,8vw,120px)}
+.foot h2{font-size:clamp(52px,7vw,110px)}
+.foot .cta{display:flex;margin-top:32px;max-width:420px}
+.foot .cta a{flex:1;display:flex;justify-content:center;align-items:center;min-height:56px;background:#fff;color:var(--ink);font-weight:600;transition:background .3s}
+.foot .cta a:hover{background:var(--lime)}
+.foot .bio{margin-top:40px;color:#a9a9a9;max-width:30em}
+.foot nav{display:flex;flex-wrap:wrap;gap:6px 24px;text-transform:uppercase;font-weight:600;font-size:15px;margin-bottom:36px}
+.foot nav a:hover,.foot dl a:hover{color:var(--lime)}
+.foot dl{margin:0;display:grid;gap:22px}
+.foot dt{color:#8c8c8c;font-size:14px}
+.foot dd{margin:2px 0 0;font-size:18px;font-weight:500}
+.foot dd button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+.foot .giant{font-size:clamp(70px,17.8vw,300px);font-weight:700;letter-spacing:-.03em;line-height:.78;padding-bottom:.1em;color:#1f1f1f;margin-top:clamp(56px,7vw,100px);white-space:nowrap;user-select:none}
+.foot .legal{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;padding:20px 0 26px;border-top:1px solid #262626;color:#8c8c8c;font-size:14px}
+.foot .legal nav{margin:0;text-transform:none;font-weight:500;font-size:14px}
+@media(max-width:800px){.foot .top-row{grid-template-columns:minmax(0,1fr)}}
+</style>
+<footer class="foot" id="contact">
+  <div class="wrap">
+    <div class="top-row">
+      <div>
+        <h2>יש לכם פרויקט?</h2>
+        <div class="cta"><a href="https://wa.me/972524572048">דברו איתי</a></div>
+        <p class="bio">עיצוב ופיתוח של אתרים, מותגים וחוויות אינטראקטיביות לסטארטאפים ולעסקים, עם AI שימושי מובנה.</p>
+      </div>
+      <div>
+        <nav aria-label="תחתית העמוד"><a href="#about">עליי</a><a href="#services">שירותים</a><a href="#works">עבודות</a><a href="/en/documents/Haran-Galili-CV.pdf">קורות חיים</a></nav>
+        <dl>
+          <div><dt>וואטסאפ</dt><dd><a href="https://wa.me/972524572048"><bdi class="ltr">+972 52-457-2048</bdi></a></dd></div>
+          <div><dt>מייל</dt><dd><button type="button" id="copy" data-email="harangalilidesign@gmail.com"><bdi class="ltr">harangalilidesign@gmail.com</bdi></button> <small id="copyl" style="color:#8c8c8c;font-size:13px">לחצו להעתקה</small></dd></div>
+        </dl>
+      </div>
+    </div>
+    <p class="giant" aria-hidden="true">הרן גלילי</p>
+    <div class="legal"><span>תיק עבודות 2026 © הרן גלילי</span><nav aria-label="רשתות חברתיות"><a href="https://www.linkedin.com/in/harangalilixyz/">LinkedIn</a><a href="https://www.instagram.com/harangalili/">Instagram</a><a href="https://www.facebook.com/haran.galili/">Facebook</a></nav></div>
+  </div>
 </footer>
+
 <script src="/he/data.js"></script>
 <script src="/en/assets/carousel.js"></script>
-<script type="module" src="/he/home.js"></script>
+<script>
+{
+  const P = window.PROJECTS || [], $ = id => document.getElementById(id);
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+  // live clock (Israel)
+  const clk = $('clock'), tick = () => clk.textContent = new Intl.DateTimeFormat('en-GB', { hour: '2-digit', minute: '2-digit', timeZone: 'Asia/Jerusalem' }).format(new Date()) + ' ישראל';
+  tick(); setInterval(tick, 15000);
+
+  // name: letters ink in one by one
+  const nm = $('name');
+  nm.innerHTML = [...'הרן גלילי'].map((c, i) => `<span aria-hidden="true" style="transition-delay:${i * 70}ms">${c === ' ' ? '&nbsp;' : c}</span>`).join('');
+  requestAnimationFrame(() => setTimeout(() => nm.classList.add('go'), 120));
+
+  // typed titles under the name
+  const TITLES = ['עיצוב אתרים', 'פיתוח', 'עיצוב UX/UI', 'מושן', 'מיתוג', 'בנייה עם AI'], suf = $('suf');
+  if (!reduce) {
+    let w = 0, i = TITLES[0].length, del = true;
+    const step = () => {
+      const t = TITLES[w]; i += del ? -1 : 1; suf.textContent = t.slice(0, i);
+      let d = del ? 40 : 80;
+      if (!del && i === t.length) { del = true; d = 2000; }
+      else if (del && i <= 0) { del = false; w = (w + 1) % TITLES.length; d = 250; }
+      setTimeout(step, d);
+    };
+    setTimeout(step, 2400);
+  }
+
+  // marquee
+  const names = P.map(p => `<span>${esc(p.name)}</span>`).join('');
+  $('mq1').innerHTML = names; $('mq2').innerHTML = names;
+
+  // works
+  $('wc').textContent = `(${String(P.length).padStart(2, '0')})`;
+  Carousel($('list'), {
+    canPlay: () => !reduce,
+    text: { role: 'קרוסלה', label: 'פרויקטים', prev: 'הפרויקט הקודם', next: 'הפרויקט הבא', count: (i, n, name) => `פרויקט ${i} מתוך ${n}: ${name}` },
+    slides: P.map((p, i) => ({ ...p, href: `/work/#${p.slug}`, badge: p.isNew ? '<span class="new">חדש</span>' : '',
+      info: `<div class="wi"><div><span class="yr"><bdi class="ltr">${i + 1} / ${P.length}</bdi> · ${esc(p.meta.launched)}</span><h3><bdi>${esc(p.name)}</bdi></h3></div><div><p>${esc(p.line)}</p><div class="tags">${p.tag.split(' · ').map(t => `<span>${esc(t)}</span>`).join('')}</div></div><a class="btn" href="/work/#${esc(p.slug)}" aria-label="לפרויקט ${esc(p.name)}">לפרויקט <span class="ar">←</span></a></div>` }))
+  });
+
+  // services
+  const SVC = [
+    ['אתרים עם חתימה אישית', 'אתרים שנראים כמוכם ומוכרים כמו איש המכירות הכי טוב שלכם. אסטרטגיה, UX/UI, קוד, תנועה והשקה.', '2 עד 6 שבועות'],
+    ['ספרינט השקה', 'דף נחיתה חד להשקה, לקמפיין או להצעה חדשה: מעוצב, בנוי ובאוויר בתוך שבוע בערך.', 'כשבוע'],
+    ['חילוץ אתרים', 'תקועים על 80%? ה-20% האחרונים עליי: באגים, התאמה למובייל, מהירות והליטוש שעושה את ההבדל.', 'היקף קבוע מראש'],
+    ['AI ואוטומציה', 'AI שימושי במקומות שבהם הוא באמת חוסך שעות: טפסים חכמים, ניתוב לידים, תהליכי תוכן ובנייה בעזרת AI.', 'חדש']
+  ];
+  $('svc').innerHTML = SVC.map(([h, p, t], i) => `<div class="svc-row rv"><span class="n">(0${i + 1})</span><h3>${esc(h)}</h3><p>${esc(p)}</p><span class="tag">${esc(t)}</span></div>`).join('');
+
+  // process
+  const STEPS = [
+    ['היכרות', 'קודם כול מטרות, משתמשים ומגבלות. מה צריך להשתנות בעסק, ואיך נדע שזה עבד.'],
+    ['עיצוב', 'קודם מבנה, אחר כך מראה ותחושה: שרטוטים, שפה חזותית ברורה ואבות טיפוס שאפשר להגיב אליהם.'],
+    ['בנייה', 'קוד בעבודת יד, שנבנה מהר בעזרת AI, עם תנועה שיש לה משמעות, מערכת ניהול תוכן נקייה והחיבורים שמאחורי הטפסים.'],
+    ['השקה ואוטומציה', 'בדיקות, מהירות ויסודות SEO, ואחריהם האוטומציות הקטנות שחוסכות לצוות שלכם זמן אחרי ההשקה.']
+  ];
+  $('steps').innerHTML = STEPS.map(([h, p], i) => `<div class="step rv" data-i="${i}"><b>0${i + 1}</b><div><h3>${esc(h)}</h3><p>${esc(p)}</p></div></div>`).join('');
+
+  // process diagram: a loop of the four steps; a lime pulse travels it, hover/tap a node or a step to focus it
+  (() => {
+    const box = $('pdiag'); if (!box) return;
+    const OUT = [['פגישת פתיחה', 'מיפוי המצב הקיים', 'מטרות ומדדים'], ['שרטוטים', 'שפה חזותית', 'אב טיפוס'], ['קוד + AI', 'ניהול תוכן', 'חיבורים'], ['בדיקות ו-SEO', 'אנליטיקס', 'אוטומציות']];
+    const P = [[490, 110], [150, 110], [150, 330], [490, 330]], R = 60;
+    // rounded-rectangle loop through the four nodes, counterclockwise from the first step, as the page reads right to left
+    const d = `M${P[0][0] - R},${P[0][1]} H${P[1][0] + R} A${R},${R} 0 0 0 ${P[1][0]},${P[1][1] + R} V${P[2][1] - R} A${R},${R} 0 0 0 ${P[2][0] + R},${P[2][1]} H${P[3][0] - R} A${R},${R} 0 0 0 ${P[3][0]},${P[3][1] - R} V${P[0][1] + R} A${R},${R} 0 0 0 ${P[0][0] - R},${P[0][1]}`;
+    const lab = [[0, -44, 'middle'], [0, -44, 'middle'], [0, 56, 'middle'], [0, 56, 'middle']];
+    box.innerHTML = `<svg viewBox="0 0 640 440" aria-hidden="false">
+      <path class="trk" d="${d}"/><path class="trk-on" id="pdOn" d="${d}"/>
+      <circle id="pdDot" r="6" fill="var(--lime)"/>
+      <text class="loop" x="320" y="${P[2][1] + 4}" text-anchor="middle" dy="26">↻ מודדים ומשפרים</text>
+      ${STEPS.map(([h], i) => `<g class="nd" data-i="${i}" tabindex="0" role="button" aria-label="${esc(h)}"><circle cx="${P[i][0]}" cy="${P[i][1]}" r="26"/><text class="num" x="${P[i][0]}" y="${P[i][1] + 5}" text-anchor="middle">0${i + 1}</text><text class="lb" x="${P[i][0] + lab[i][0]}" y="${P[i][1] + lab[i][1]}" text-anchor="${lab[i][2]}">${esc(h)}</text></g>`).join('')}
+      <g class="ctr"><text class="k" x="320" y="176" text-anchor="middle" id="pdK"></text><text class="t" x="320" y="214" text-anchor="middle" id="pdT"></text>
+      ${[0, 1, 2].map(j => `<text class="d" x="320" y="${248 + j * 24}" text-anchor="middle" id="pdD${j}"></text>`).join('')}</g>
+    </svg><span class="hint">מצביעים על שלב או לוחצים עליו</span>`;
+    const path = box.querySelector('#pdOn'), dot = box.querySelector('#pdDot'), L = path.getTotalLength(), nodes = [...box.querySelectorAll('.nd')], rows = [...document.querySelectorAll('.step[data-i]')];
+    path.style.strokeDasharray = `0 ${L}`;
+    // length along the path where each node sits
+    const seg = []; { let best = []; for (let i = 0; i < 4; i++) best[i] = { d: 1e9, l: 0 }; for (let l = 0; l <= L; l += 2) { const p = path.getPointAtLength(l); P.forEach(([x, y], i) => { const dd = Math.hypot(p.x - x, p.y - y); if (dd < best[i].d) best[i] = { d: dd, l }; }); } best.forEach((b, i) => seg[i] = b.l); }
+    let cur = -1, pos = 0, paused = false, last = performance.now();
+    const show = i => {
+      if (i === cur) return; cur = i;
+      nodes.forEach((n, j) => n.classList.toggle('on', j === i)); rows.forEach((r, j) => r.classList.toggle('on', j === i));
+      box.querySelector('#pdK').textContent = `שלב 0${i + 1}`; box.querySelector('#pdT').textContent = STEPS[i][0];
+      OUT[i].forEach((t, j) => box.querySelector('#pdD' + j).textContent = t);
+    };
+    const place = l => { const p = path.getPointAtLength(l); dot.setAttribute('cx', p.x); dot.setAttribute('cy', p.y); path.style.strokeDasharray = `${l} ${L}`; let i = 0; for (let k = 0; k < 4; k++) if (l + 1 >= seg[k]) i = k; show(i); };
+    const go = i => { paused = true; pos = seg[i]; place(pos); };
+    nodes.forEach((n, i) => { n.addEventListener('mouseenter', () => go(i)); n.addEventListener('click', () => go(i)); n.addEventListener('focus', () => go(i)); n.addEventListener('mouseleave', () => paused = false); n.addEventListener('blur', () => paused = false); });
+    rows.forEach((r, i) => { r.addEventListener('mouseenter', () => go(i)); r.addEventListener('click', () => go(i)); r.addEventListener('mouseleave', () => paused = false); });
+    place(0);
+    if (reduce) return;
+    let vis = false; new IntersectionObserver(es => vis = es[0].isIntersecting).observe(box);
+    const tick = now => { const dt = Math.min(50, now - last); last = now; if (vis && !paused) { pos = (pos + dt * .09) % L; place(pos); } requestAnimationFrame(tick); };
+    requestAnimationFrame(tick);
+  })();
+
+  // reveal (motion only; content is never hidden)
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -10% 0px' });
+  document.querySelectorAll('.rv').forEach(el => io.observe(el));
+
+
+  // bottom guide line under the portrait runs right to where the hero text starts
+  (() => { const pt = document.getElementById('pt'), mid = pt && pt.closest('.hero-mid'); if (!mid) return;
+    const fit = () => pt.style.setProperty('--toText', Math.max(0, mid.getBoundingClientRect().right - pt.getBoundingClientRect().right) + 'px');
+    fit(); addEventListener('resize', fit); })();
+
+  // portrait hover: photo → white mosaic → site-palette mosaic → gentle explode → reassemble → white mosaic → photo
+  (() => {
+    const box = document.getElementById('pt'); if (!box || reduce) return;
+    const cv = box.querySelector('canvas'), ctx = cv.getContext('2d'), photo = box.querySelector('img');
+    const PAL = '--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------655767--------------------------------------------------6a5a5a4c504d716f----------------------------------------795a5c4347383c323c3c43--------------------------------------4f463838303e3a372f353a47----------------------------------6f3a3c48576574726735323a3e----------------------------------544257949b96908c8a6938424f----------------------------------4f5a92a7aaa39e97917f4b35485a--------------------------------4b6b9fadaeaba4978d8579424153--------------------------------4a88a7aea89360505a717f5e426765------------------------------4b96938d9c6d45555270897c5a7977--------------------------------713f41a8906f7d7d9c9b896b7989--------------------------------61626baea199a4adaca186658e9b--------------------------------8e8a94b1a49a9faaa391795c8287--------------------------------93a7aaa17c7798a0987f6e5d2b2e324975----------------------------94996e5a5a6b626d6b705c2b2d3232485981------------------------757c4d635e5c645753573f2530352b3c3a5a------------------------564f6493878481544233262333352537323a4d------------------------3f6b64647e7145301f222f35302f3131353c------------------------3245717f6b502b17242533372b352f2e3141--------------------------2b41423a220a1228303535323326292f72------------------------3515140a090509232a32372e372f25254477------------------------2815130e1511152b3232312932251c2b5c67------------------------1e1a1f1315131a2b32302b252a1a1f5d6569------------------------191919110c13262b2b2a2919222856646769------------------------170e12171f22292b2624240f265c6f6f6d6b--------------------------0e070c1f192826221f1d2e7d7975716d71--------'; // brightness of each tile, sampled from the portrait (30×30)
+    const N = 30, T = { tile: 650, color: 600, out: 1000, hold: 180, back: 1100, uncolor: 500, fadeOut: 650 };
+    const INK = ['#141414', '#2b2b2b', '#4a4a48'], MID = ['#8c8c88', '#b3b3ae', '#cfcfca'], LIGHT = ['#e6e6e2', '#f2f2ef'], LIME = ['#dcff3d', '#c8ee2a', '#eaff8a'];
+    let tiles = null, S = 0, busy = false;
+    const ease = x => x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2, eo = x => 1 - Math.pow(1 - x, 3), cl = x => Math.max(0, Math.min(1, x));
+    function build() {
+      const r = box.getBoundingClientRect(), dpr = Math.min(2, devicePixelRatio || 1); S = r.width * dpr;
+      cv.width = cv.height = Math.round(S * 1.6);
+      const ts = S / N; tiles = []; let seed = (Math.random() * 1e6 | 0) + 1; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+      for (let y = 0; y < N; y++) for (let x = 0; x < N; x++) {
+        const hx = PAL.substr((y * N + x) * 2, 2); if (hx[0] === '-') continue; const lum = parseInt(hx, 16) / 255;
+        const cx = (x + .5) / N - .5, cy = (y + .5) / N - .5, ang = Math.atan2(cy, cx) + (rnd() - .5) * .9, dist = (.05 + Math.hypot(cx, cy) * .32) * (.6 + rnd() * .6);
+        const pick = a => a[rnd() * a.length | 0], c = rnd() < .22 ? pick(LIME) : lum < .3 ? pick(INK) : lum < .62 ? pick(MID) : pick(LIGHT); // site palette: ink, greys and lime, by brightness
+        const wl = 86 + lum * 12 + (rnd() - .5) * 4; // white mosaic: near-white stone, a touch darker where the face is darker
+        tiles.push({ x: x * ts, y: y * ts, s: ts, c, w: `hsl(40 8% ${wl | 0}%)`, cd: rnd() * .5,
+          dx: Math.cos(ang) * dist * S, dy: Math.sin(ang) * dist * S - .02 * S, rot: (rnd() - .5) * 1.6, delay: rnd() * .45 + Math.hypot(cx, cy) * .4 });
+      }
+    }
+    function drawTiles(k, appear, col) { // col: 0 = white mosaic, 1 = palette
+      const o = S * .3, g = S / N * .1;
+      for (const t of tiles) {
+        const a = cl((appear - t.delay * .6) / .4); if (a <= 0) continue;
+        const kk = cl(k * 1.25 - t.delay * .25);
+        ctx.save(); ctx.globalAlpha = a * (1 - kk * .15);
+        ctx.translate(o + t.x + t.s / 2 + t.dx * kk, o + t.y + t.s / 2 + t.dy * kk); ctx.rotate(t.rot * kk); const sc = (.6 + .4 * a) * (1 - kk * .12); ctx.scale(sc, sc);
+        const q = t.s - 2 * g, cc = cl((col - t.cd) / .5);
+        ctx.fillStyle = 'rgba(20,20,20,.07)'; ctx.fillRect(-t.s / 2 + g + 1, -t.s / 2 + g + 1.5, q, q);
+        ctx.fillStyle = t.w; ctx.fillRect(-t.s / 2 + g, -t.s / 2 + g, q, q);
+        if (cc > 0) { ctx.globalAlpha *= cc; ctx.fillStyle = t.c; ctx.fillRect(-t.s / 2 + g, -t.s / 2 + g, q, q); ctx.globalAlpha /= cc; }
+        ctx.fillStyle = 'rgba(255,255,255,.22)'; ctx.fillRect(-t.s / 2 + g, -t.s / 2 + g, t.s - 2 * g, (t.s - 2 * g) * .22);
+        ctx.restore();
+      }
+    }
+    function play() {
+      if (busy || !photo.complete) return; busy = true; build(); box.classList.add('morph');
+      const t0 = performance.now(), o = S * .3, e1 = T.tile, e1b = e1 + T.color, e2 = e1b + T.out, e3 = e2 + T.hold, e4 = e3 + T.back, e4b = e4 + T.uncolor, e5 = e4b + T.fadeOut;
+      const frame = now => {
+        const t = now - t0; ctx.clearRect(0, 0, cv.width, cv.height);
+        if (t < e1) { const k = t / e1; ctx.globalAlpha = 1 - cl(k * 1.4 - .3); ctx.drawImage(photo, o, o, S, S); ctx.globalAlpha = 1; drawTiles(0, k * 1.7, 0); }
+        else if (t < e1b) drawTiles(0, 2, (t - e1) / T.color);
+        else if (t < e2) drawTiles(eo((t - e1b) / T.out), 2, 1);
+        else if (t < e3) drawTiles(1, 2, 1);
+        else if (t < e4) drawTiles(1 - ease((t - e3) / T.back), 2, 1);
+        else if (t < e4b) drawTiles(0, 2, 1 - (t - e4) / T.uncolor);
+        else if (t < e5) { const k = ease((t - e4b) / T.fadeOut); drawTiles(0, 2, 0); ctx.globalAlpha = k; ctx.drawImage(photo, o, o, S, S); ctx.globalAlpha = 1; }
+        else { box.classList.remove('morph'); ctx.clearRect(0, 0, cv.width, cv.height); busy = false; return; }
+        requestAnimationFrame(frame);
+      };
+      requestAnimationFrame(frame);
+    }
+    box.addEventListener('mouseenter', play); box.addEventListener('click', play);
+  })();
+
+  // copy email
+  $('copy').addEventListener('click', async () => {
+    const em = $('copy').dataset.email, l = $('copyl');
+    try { await navigator.clipboard.writeText(em); l.textContent = 'הועתק ✓'; } catch { location.href = 'mailto:' + em; }
+    setTimeout(() => l.textContent = 'לחצו להעתקה', 2000);
+  });
+}
+</script>
 </body>
 </html>

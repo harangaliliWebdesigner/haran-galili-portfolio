@@ -2,18 +2,17 @@
 
 Plain HTML/CSS/JS, no build step. Vercel deploys the repo as-is. Two sites live here:
 
-- **Hebrew, at `/`**: `index.html` (home), `work/index.html` (every project: `/work/#<slug>`), and its files in `he/`.
+- **Hebrew, at `/`**: `index.html` (home) and `work/index.html` (every project: `/work/#<slug>`). Same design as the English site, translated and mirrored right to left.
 - **English, at `/en/`**: everything in `en/`.
 
 `vercel.json` sends old root addresses (for example `/project.html`) to `/en/`, and adds the trailing slash that the relative links need. The Hebrew site uses root-absolute paths, so open it through a local server: `npx serve .`
 
-## Hebrew site (`he/`)
+## Hebrew site
 
-- `data.js`: all projects, in Hebrew. Images and videos are shared with `en/img` and `en/video`.
-- `home.js` / `home.css`: home page, including the three offers, their demos and the WhatsApp message builder.
-- `work.js` / `work.css`: project page. `style.css`: shared colours, type, nav and footer.
-- `toys.js`: the 3D balloon world (layout of the letters is in `home.js`: `HERO`, `PIT`). `balloons.json` holds the inflated shapes and `three-kit.js` is a trimmed three.js 0.180 bundle.
-- When a project changes in `en/assets/data.js`, update `he/data.js` too.
+- `index.html` and `work/index.html` mirror `en/index.html` and `en/project.html`. When the design of one changes, change its twin too.
+- `he/data.js`: all projects, in Hebrew. When a project changes in `en/assets/data.js`, update it here as well.
+- `he/he.css`: the Hebrew font (Heebo, used under the name Satoshi). Everything else, including images, videos, the carousel and `main.js`, is shared from `en/`.
+- An earlier, playful design of the Hebrew site is kept on the branch `hebrew-playful`.
 
 ## English site (`en/`)
 

@@ -3,6 +3,7 @@
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   window.esc = esc;
+  const he = document.documentElement.lang === 'he';
 
   /* ---------- covers: image, or a designed cover in the project colour ---------- */
   const PILLS = { chargeflow: ['Prevent', 'Careers', 'Brand', 'GSAP', 'ScrollTrigger', 'JavaScript'] };
@@ -86,7 +87,7 @@
   /* ---------- video: poster first, YouTube loads only when clicked ---------- */
   window.video = (id, poster, caption) => `
     <figure class="vid" data-yt="${esc(id)}">
-      <button type="button" aria-label="Play video${caption ? ': ' + esc(caption) : ''}">
+      <button type="button" aria-label="${he ? 'ניגון הסרטון' : 'Play video'}${caption ? ': ' + esc(caption) : ''}">
         ${poster ? (poster.startsWith('<') ? poster : `<img src="${esc(poster)}" alt="" loading="lazy">`) : ''}
         <img src="https://i.ytimg.com/vi/${esc(id)}/maxresdefault.jpg" alt="" loading="lazy" onerror="this.remove()">
         <span class="play"></span>

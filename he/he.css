@@ -1,0 +1,5 @@
+/* The Hebrew pages use the English design. Satoshi has no Hebrew letters, so Heebo fills them in under the same name. */
+@font-face{font-family:Satoshi;src:url(fonts/heebo-hebrew-wght-normal.woff2) format("woff2");font-weight:100 900;font-display:swap;unicode-range:U+307-308,U+590-5FF,U+200C-2010,U+20AA,U+25CC,U+FB1D-FB4F}
+bdi{unicode-bidi:isolate}
+.ltr{direction:ltr;unicode-bidi:isolate;display:inline-block}
+.hero-meta p{text-wrap:balance}
