@@ -24,9 +24,10 @@ Paths below are inside `en/`.
 - `assets/main.js` – shared interactions (nav, reveals, magnetic buttons, covers, video)
 - `index.html` – home (services, timeline, toolkit and learning lists live in its script)
 - `project.html` – one template for every case study: `project.html#<slug>`
+- `assets/carousel.js`, `assets/carousel.css` – the projects carousel, used by both languages; only the middle video plays
 - `img/` – optimised WebP images · `fonts/` – Satoshi Variable
 
 ## Add a project
 1. Put images in `img/` (WebP, max ~2000px wide).
 2. Copy a project block in `assets/data.js`, give it a new `slug`, fill in the fields and `blocks`.
-3. Order in the list = order on the home page; the first three show as large cards.
+3. Order in the list = order on the home page.

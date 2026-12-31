@@ -26,6 +26,7 @@ p{margin:0}a{color:inherit;text-decoration:none}img,video{display:block;max-widt
 .js .rv:not(.in){transform:translateY(24px)}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}.js .rv:not(.in){transform:none}}
 </style>
+<link rel="stylesheet" href="assets/carousel.css">
 <script>document.documentElement.classList.add('js')</script>
 </head>
 <body>
@@ -110,30 +111,25 @@ p{margin:0}a{color:inherit;text-decoration:none}img,video{display:block;max-widt
 <style>
 .sec-h{font-size:clamp(52px,10vw,150px);padding-top:clamp(64px,8vw,120px);padding-bottom:clamp(28px,4vw,48px)}
 .works .lead{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;font-weight:500;padding-bottom:20px;border-bottom:1px solid var(--line)}
-.pgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(40px,5vw,72px) clamp(16px,2vw,28px);padding-top:clamp(32px,4vw,56px)}
-.pc{display:flex;flex-direction:column;gap:14px}
-.pc .m{display:block;position:relative;overflow:hidden;aspect-ratio:16/9;background:var(--c,#eee)}
-.pc .m img,.pc .m video{width:100%;height:100%;object-fit:cover;transition:transform 1s var(--ease)}
-.pc .m video{object-fit:contain}
-.pc:hover .m img,.pc:hover .m video{transform:scale(1.04)}
-.pc .m .gen{position:absolute;inset:0;display:grid;place-items:center;color:#fff;font-weight:800;font-size:clamp(28px,4vw,56px);letter-spacing:-.05em}
-.pc .m .vw{position:absolute;right:14px;bottom:14px;background:#fff;padding:8px 14px;font-size:13px;font-weight:600;transform:translateY(8px);opacity:0;transition:transform .4s var(--ease),opacity .4s}
-.pc:hover .vw,.pc .m:focus-visible .vw{transform:none;opacity:1}
-.pc .m .new{position:absolute;left:14px;top:14px;z-index:1;background:var(--lime);color:var(--ink);padding:6px 12px;font-size:13px;font-weight:700;letter-spacing:.04em;line-height:1.3}
-.pc .row{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap}
-.pc h3{font-size:clamp(26px,2.4vw,36px);letter-spacing:-.035em}
-.pc .yr{color:var(--soft);font-size:14px;font-weight:500}
-.pc p{color:#3c3c3c;max-width:34em}
-.pc .tags{display:flex;flex-wrap:wrap;gap:6px}
-.pc .tags span{font-size:12px;font-weight:500;padding:4px 10px;border:1px solid var(--line);border-radius:999px;background:#fff}
-@media(max-width:760px){.pgrid{grid-template-columns:minmax(0,1fr)}}
+.works .car{margin-top:clamp(32px,4vw,56px);--o:#fbfbfb}
+.works .car-b{background:var(--ink);color:#fff;transition:background .25s,color .25s}
+.works .car-b:hover{background:var(--lime);color:var(--ink)}
+.works .new{position:absolute;left:14px;top:14px;background:var(--lime);color:var(--ink);padding:6px 12px;font-size:13px;font-weight:700;letter-spacing:.04em;line-height:1.3}
+.works .car-i{width:var(--w);margin:28px auto 0}
+.wi{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr) auto;gap:14px 32px;align-items:start}
+.wi h3{font-size:clamp(30px,3vw,46px);letter-spacing:-.04em}
+.wi .yr{color:var(--soft);font-size:14px;font-weight:500;display:block;margin-bottom:8px}
+.wi p{color:#3c3c3c;max-width:34em}
+.wi .tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.wi .tags span{font-size:12px;font-weight:500;padding:4px 10px;border:1px solid var(--line);border-radius:999px;background:#fff}
+@media(max-width:900px){.wi{grid-template-columns:minmax(0,1fr);align-content:start}.wi .btn{justify-self:start}.works .car-i{width:auto;margin-inline:var(--gut)}}
 </style>
 <section class="works" id="works">
   <div class="wrap">
     <h2 class="sec-h rv">Selected works<span class="count" id="wc"></span></h2>
     <div class="lead"><span>2014 – 2026</span><span>Websites · Products · Brands · AI builds</span></div>
-    <div class="pgrid" id="list"></div>
   </div>
+  <div id="list"></div>
 </section>
 
 <style>
@@ -274,6 +270,7 @@ p{margin:0}a{color:inherit;text-decoration:none}img,video{display:block;max-widt
 </footer>
 
 <script src="assets/data.js"></script>
+<script src="assets/carousel.js"></script>
 <script>
 {
   const P = window.PROJECTS || [], $ = id => document.getElementById(id);
@@ -309,18 +306,12 @@ p{margin:0}a{color:inherit;text-decoration:none}img,video{display:block;max-widt
 
   // works
   $('wc').textContent = `(${String(P.length).padStart(2, '0')})`;
-  const media = p => {
-    if (p.video) return `<video src="${esc(p.video)}" poster="${esc(p.poster || '')}" muted loop playsinline preload="metadata" data-loop data-still="${Number(p.still) || 0}" aria-label="${esc(p.name)} preview"></video>`;
-    if (p.cover) return `<img src="${esc(p.cover)}" alt="${esc(p.name)}" loading="lazy">`;
-    return `<span class="gen" style="background:${esc(p.color)}">${esc(p.name.toLowerCase())}</span>`;
-  };
-  $('list').innerHTML = P.map(p => `
-    <article class="pc rv">
-      <a class="m" href="project.html#${esc(p.slug)}" style="--c:${esc(p.color)}" aria-label="View ${esc(p.name)}${p.isNew ? ' (new)' : ''}">${media(p)}${p.isNew ? '<span class="new">NEW</span>' : ''}<span class="vw">View work →</span></a>
-      <div class="row"><h3><a href="project.html#${esc(p.slug)}">${esc(p.name)}</a></h3><span class="yr">${esc(p.meta.launched)}</span></div>
-      <p>${esc(p.line)}</p>
-      <div class="tags">${p.tag.split(' · ').map(t => `<span>${esc(t)}</span>`).join('')}</div>
-    </article>`).join('');
+  Carousel($('list'), {
+    canPlay: () => !reduce,
+    text: { role: 'carousel', label: 'Projects', prev: 'Previous project', next: 'Next project', count: (i, n, name) => `Project ${i} of ${n}: ${name}` },
+    slides: P.map((p, i) => ({ ...p, href: `project.html#${p.slug}`, badge: p.isNew ? '<span class="new">NEW</span>' : '',
+      info: `<div class="wi"><div><span class="yr">${i + 1} / ${P.length} · ${esc(p.meta.launched)}</span><h3>${esc(p.name)}</h3></div><div><p>${esc(p.line)}</p><div class="tags">${p.tag.split(' · ').map(t => `<span>${esc(t)}</span>`).join('')}</div></div><a class="btn" href="project.html#${esc(p.slug)}" aria-label="View ${esc(p.name)}">View work <span class="ar">→</span></a></div>` }))
+  });
 
   // services
   const SVC = [
@@ -381,18 +372,6 @@ p{margin:0}a{color:inherit;text-decoration:none}img,video{display:block;max-widt
   // reveal (motion only; content is never hidden)
   const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -10% 0px' });
   document.querySelectorAll('.rv').forEach(el => io.observe(el));
-
-  // videos play only when fully on screen; otherwise they rest on their best scene
-  const rest = v => { v.pause(); const t = +v.dataset.still || 0; if (Math.abs(v.currentTime - t) > .05) v.currentTime = t; };
-  const vio = new IntersectionObserver(es => es.forEach(e => {
-    const v = e.target;
-    if (e.intersectionRatio >= .98 && !reduce) { v.muted = true; const pr = v.play(); if (pr) pr.catch(() => {}); }
-    else rest(v);
-  }), { threshold: [0, .5, .98, 1] });
-  document.querySelectorAll('video[data-loop]').forEach(v => {
-    v.addEventListener('loadedmetadata', () => { if (v.paused) rest(v); }, { once: true });
-    vio.observe(v);
-  });
 
 
   // bottom guide line under the portrait runs left to where the hero text starts

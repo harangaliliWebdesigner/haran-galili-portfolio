@@ -8,14 +8,12 @@ $('yr').textContent = new Date().getFullYear();
 { let last = scrollY; addEventListener('scroll', () => { const y = scrollY; $('nav').classList.toggle('hide', y > last && y > 400); last = y; }, { passive: true }); }
 
 /* ---------- עבודות ---------- */
-const src = u => '/en/' + u;
-$('list').innerHTML = P.map(p => `<a class="wc" href="/work/#${esc(p.slug)}" style="--c:${esc(p.color)}"><div class="m">${p.video
-  ? `<video src="${esc(src(p.video))}" poster="${esc(src(p.poster))}" class="${p.fit === 'contain' ? 'ct' : ''}" muted loop playsinline preload="none" aria-hidden="true"></video>`
-  : `<img src="${esc(src(p.cover))}" alt="" loading="lazy">`}${p.isNew ? '<span class="nw">חדש</span>' : ''}</div><h3><bdi>${esc(p.name)}</bdi></h3><p>${esc(p.line)}</p><small>${esc(p.tag)}</small></a>`).join('');
-const vids = [...document.querySelectorAll('.wc video')];
-const vio = new IntersectionObserver(es => es.forEach(e => { e.target.vis = e.intersectionRatio > .6; playVid(e.target); }), { threshold: [0, .6, 1] });
-const playVid = v => { if (v.vis && motion.on) v.play()?.catch(() => {}); else v.pause(); };
-vids.forEach(v => vio.observe(v));
+const works = window.Carousel($('list'), {
+  base: '/en/', canPlay: () => motion.on,
+  text: { role: 'קרוסלה', label: 'פרויקטים', prev: 'הפרויקט הקודם', next: 'הפרויקט הבא', count: (i, n, name) => `פרויקט ${i} מתוך ${n}: ${name}` },
+  slides: P.map((p, i) => ({ ...p, href: `/work/#${p.slug}`, badge: p.isNew ? '<span class="nw">חדש</span>' : '',
+    info: `<div class="wi"><div><small><bdi>${i + 1} / ${P.length}</bdi></small><h3><bdi>${esc(p.name)}</bdi></h3></div><div><p>${esc(p.line)}</p><small>${esc(p.tag)}</small></div><a class="btn" href="/work/#${esc(p.slug)}" aria-label="לסיפור של ${esc(p.name)}">לסיפור המלא</a></div>` }))
+});
 
 /* ---------- שירותים נוספים ותהליך ---------- */
 $('svc').innerHTML = [
@@ -89,7 +87,7 @@ $('form').onsubmit = e => { e.preventDefault(); window.open(`https://wa.me/${WA}
 document.querySelectorAll('[data-pick]').forEach(a => a.addEventListener('click', () => { on.clear(); pick(a.dataset.pick, true); }));
 
 /* ---------- תנועה ---------- */
-const calm = () => { document.documentElement.classList.toggle('still', !motion.on); $('calm').setAttribute('aria-pressed', !motion.on); $('calm').textContent = motion.on ? 'לעצור תנועה' : 'להחזיר תנועה'; $('shake').hidden = !motion.on || !toys.hero; vids.forEach(playVid); };
+const calm = () => { document.documentElement.classList.toggle('still', !motion.on); $('calm').setAttribute('aria-pressed', !motion.on); $('calm').textContent = motion.on ? 'לעצור תנועה' : 'להחזיר תנועה'; $('shake').hidden = !motion.on || !toys.hero; works.play(); };
 $('calm').onclick = () => { setMotion(!motion.on); calm(); };
 
 /* ---------- עולם הבלונים ---------- */
