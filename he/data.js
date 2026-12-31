@@ -41,6 +41,7 @@ window.PROJECTS = [
   line: "מותג קליל ומשחקי לסטארטאפ שהפך נתינה לחלק מכל קנייה באינטרנט.",
   color: "#f684a2", ink: "dark", accent: "#17b8a0",
   cover: "/en/img/bonopro-cover.webp",
+  layers: [["/en/img/bonopro-banner-recycling.webp", 25, 8, 54, -3], ["/en/img/bonopro-banner-kittens.webp", 17, 35, 54, 2.5], ["/en/img/bonopro-banner-ranked.webp", 27, 64, 54, -3]],
   meta: { role: "עיצוב מותג · עיצוב UX/UI", scope: "שפת מותג, דשבורד לחנויות, דף נחיתה", launched: "לא הושק" },
   blocks: [
     { h: "לתרום בקופה", p: [

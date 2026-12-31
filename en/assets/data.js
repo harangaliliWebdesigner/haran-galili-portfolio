@@ -69,6 +69,7 @@ window.PROJECTS = [
   line: "A light, playful brand for a philanthropy startup that made giving part of every online purchase.",
   color: "#f684a2", ink: "dark", accent: "#17b8a0",
   cover: "img/bonopro-cover.webp",
+  layers: [["img/bonopro-banner-recycling.webp", 25, 8, 54, -3], ["img/bonopro-banner-kittens.webp", 17, 35, 54, 2.5], ["img/bonopro-banner-ranked.webp", 27, 64, 54, -3]],
   meta: { role: "Brand designer · UX/UI designer", scope: "Brand language, shop dashboard, landing page", launched: "Unreleased" },
   blocks: [
     { h: "Giving, at checkout", p: [

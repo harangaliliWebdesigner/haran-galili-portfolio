@@ -23,7 +23,7 @@ Paths below are inside `en/`.
 - `assets/main.js` – shared interactions (nav, reveals, magnetic buttons, covers, video)
 - `index.html` – home (services, timeline, toolkit and learning lists live in its script)
 - `project.html` – one template for every case study: `project.html#<slug>`
-- `assets/carousel.js`, `assets/carousel.css` – the projects carousel, used by both languages; only the middle video plays
+- `assets/carousel.js`, `assets/carousel.css` – the projects carousel, used by both languages; only the middle project moves: its video plays, or, with no video, its picture drifts gently (`layers` in the data file splits a picture into parts that float separately)
 - `img/` – optimised WebP images · `fonts/` – Satoshi Variable
 
 ## Add a project

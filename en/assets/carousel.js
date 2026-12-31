@@ -1,17 +1,19 @@
 /* Projects carousel, shared by the Hebrew and the English home pages.
    The current project is in the middle; its two neighbours are smaller, at the sides, under a light cover.
-   Only the video in the middle plays. In a right-to-left page the next project is on the left.
+   Only the middle one moves: its video plays, or, with no video, its picture drifts gently (carousel.css).
+   layers: [[src, left %, top %, width %, degrees]] builds the picture from parts that float separately. In a right-to-left page the next project is on the left.
 
-   Carousel(el, { slides: [{ href, name, color, video, poster, fit, cover, badge, info }], base, text, canPlay }) */
+   Carousel(el, { slides: [{ href, name, color, video, poster, fit, cover, layers, badge, info }], base, text, canPlay }) */
 window.Carousel = (el, { slides, base = '', text, canPlay = () => true }) => {
   const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-  const n = slides.length, dir = getComputedStyle(el).direction === 'rtl' ? -1 : 1, SIDE = .76, STEP = 85;
-  const arrow = l => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${l ? 'M15 5l-7 7 7 7' : 'M9 5l7 7-7 7'}"/></svg>`;
+  const n = slides.length, dir = getComputedStyle(el).direction === 'rtl' ? -1 : 1, SIDE = .8, STEP = 92.5;
+  const arrow = l => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${l ? 'M15 5l-7 7 7 7' : 'M9 5l7 7-7 7'}"/></svg>`;
   el.classList.add('car');
   el.setAttribute('role', 'group'); el.setAttribute('aria-roledescription', text.role); el.setAttribute('aria-label', text.label);
   el.innerHTML = `<div class="car-stage">${slides.map(s => `<a class="car-s" href="${esc(s.href)}" draggable="false" aria-label="${esc(s.name)}" style="--c:${esc(s.color)}">${s.video
     ? `<video src="${esc(base + s.video)}" poster="${esc(base + s.poster)}" class="${s.fit === 'contain' ? 'ct' : ''}" muted loop playsinline preload="none" aria-hidden="true"></video>`
-    : `<img src="${esc(base + s.cover)}" alt="" draggable="false">`}${s.badge || ''}</a>`).join('')}</div>
+    : s.layers ? s.layers.map(([src, x, y, w, r]) => `<span class="car-l" style="--lx:${x}%;--ly:${y}%;--lw:${w}%;--lr:${r}deg"><img src="${esc(base + src)}" alt="" draggable="false"></span>`).join('')
+    : `<img class="car-m" src="${esc(base + s.cover)}" alt="" draggable="false">`}${s.badge || ''}</a>`).join('')}</div>
     <button type="button" class="car-b l" aria-label="${esc(dir > 0 ? text.prev : text.next)}">${arrow(1)}</button>
     <button type="button" class="car-b r" aria-label="${esc(dir > 0 ? text.next : text.prev)}">${arrow(0)}</button>
     <div class="car-i">${slides.map(s => `<div>${s.info}</div>`).join('')}</div>
@@ -28,6 +30,7 @@ window.Carousel = (el, { slides, base = '', text, canPlay = () => true }) => {
     c.classList.toggle('off', a > 1.6);
   });
   const play = () => vids.forEach((v, i) => {
+    cards[i].classList.toggle('live', i === cur && seen && canPlay());
     if (!v) return;
     if (i === cur && seen && canPlay()) v.play().catch(() => {}); else v.pause();
     if (Math.abs(dist(i, cur)) > 1 && v.currentTime) v.currentTime = 0;
