@@ -5,9 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>פרויקט · הרן גלילי</title>
 <meta name="description" content="פרויקט של הרן גלילי: האתגר, הדרך והתוצאה.">
-<link rel="icon" href="/en/img/head-4.webp">
-<link rel="preload" href="/en/fonts/Satoshi-Variable.ttf" as="font" type="font/ttf" crossorigin>
-<link rel="stylesheet" href="/en/assets/style.css">
+<link rel="icon" href="/img/head-4.webp">
+<link rel="preload" href="/fonts/Satoshi-Variable.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="stylesheet" href="/assets/style.css">
 <link rel="stylesheet" href="/he/he.css">
 <style>h1,h2,h3,h4,.logo{letter-spacing:-.02em}.btn:hover .arr{transform:translateX(-5px)}</style>
 <script>document.documentElement.classList.add('js')</script>
@@ -86,9 +86,9 @@
 
 <header class="nav" id="nav">
   <div class="wrap">
-    <a class="logo" href="/" aria-label="עמוד הבית">הרן גלילי<b>.</b></a>
+    <a class="logo" href="/he/" aria-label="עמוד הבית">הרן גלילי<b>.</b></a>
     <nav class="pill" aria-label="ראשי">
-      <a href="/#works">עבודות</a><a href="/#about" class="hide-s">עליי</a><a href="/#contact">צרו קשר</a><a href="/en/" id="en" lang="en" hreflang="en" aria-label="This project in English">EN</a>
+      <a href="/he/#works">עבודות</a><a href="/he/#about" class="hide-s">עליי</a><a href="/he/#contact">צרו קשר</a><a href="/" id="en" lang="en" hreflang="en" aria-label="This project in English">EN</a>
     </nav>
   </div>
 </header>
@@ -97,7 +97,7 @@
 <div class="lb" id="lb" role="dialog" aria-label="תמונה מוגדלת"><img alt=""></div>
 
 <script src="/he/data.js"></script>
-<script src="/en/assets/main.js"></script>
+<script src="/assets/main.js"></script>
 <script>
 {
   const P = window.PROJECTS, esc = window.esc, $ = id => document.getElementById(id);
@@ -118,12 +118,12 @@
     const slug = location.hash.slice(1), i = Math.max(0, P.findIndex(p => p.slug === slug)), p = P[i], nx = P[(i + 1) % P.length];
     const light = p.ink === 'light';
     document.title = `${p.name} · הרן גלילי`;
-    $('en').href = `/en/project.html#${p.slug}`;
+    $('en').href = `/project.html#${p.slug}`;
     document.body.style.setProperty('--a2', light ? p.accent : p.accent);
     $('page').innerHTML = `
       <section class="ph" style="--c:${esc(p.color)};--t:${light ? '#fff' : 'var(--ink)'};--a:${esc(p.accent)}">
         <div class="wrap">
-          <div class="crumbs"><a class="link" href="/#works">→ כל העבודות</a><bdi class="ltr">${i + 1} / ${P.length}</bdi></div>
+          <div class="crumbs"><a class="link" href="/he/#works">→ כל העבודות</a><bdi class="ltr">${i + 1} / ${P.length}</bdi></div>
           <p class="tagline">${p.isNew ? '<span class="new">חדש</span>' : ''}${esc(p.tag)}</p>
           <h1><bdi>${esc(p.name)}</bdi></h1>
           <p class="line">${esc(p.line)}</p>
@@ -137,13 +137,13 @@
         </div>
       </section>
       <section class="band body"><div class="wrap">${p.blocks.map(b => block(b, p)).join('')}</div></section>
-      <a class="band next" href="/work/#${esc(nx.slug)}" style="--nc:${esc(nx.color)}">
+      <a class="band next" href="/he/work/#${esc(nx.slug)}" style="--nc:${esc(nx.color)}">
         <div class="wrap">
           <div><small>הפרויקט הבא</small><h2><bdi>${esc(nx.name)}</bdi> ←</h2></div>
           <div class="media">${window.cover(nx)}</div>
         </div>
       </a>
-      <div class="endbar"><div class="wrap"><span>© ${new Date().getFullYear()} הרן גלילי</span><a class="link" href="/#contact">מתחילים פרויקט ←</a></div></div>`;
+      <div class="endbar"><div class="wrap"><span>© ${new Date().getFullYear()} הרן גלילי</span><a class="link" href="/he/#contact">מתחילים פרויקט ←</a></div></div>`;
     window.paintCovers(); window.watchReveal(); scrollTo(0, 0);
   }
   addEventListener('hashchange', render);
