@@ -31,36 +31,35 @@ window.PROJECTS = [
   slug: "chargeflow",
   name: "Chargeflow",
   tag: "SaaS marketing site · JavaScript · GSAP",
-  line: "Took over a complex, bug-heavy marketing site, stabilised it, then built and shipped its most ambitious, animation-heavy pages.",
+  line: "Development, motion and the technical upkeep of a complex marketing site: fixing it, building new pages on it, and wiring up the APIs and tracking behind them.",
   color: "#000000", ink: "light", accent: "#2cf51a",
   cover: "", youtube: "W3CwyWPkSKQ",
   video: "video/chargeflow.mp4", poster: "video/chargeflow-poster.jpg", fit: "contain",
   link: "https://www.chargeflow.io/",
-  meta: { role: "Web developer · Creative developer · Motion", scope: "~30 pages", launched: "May 2025 – Feb 2026" },
+  meta: { role: "Web developer · Motion", scope: "~30 pages", launched: "May 2025 – Feb 2026" },
   blocks: [
-    { h: "Building a complex SaaS marketing experience", p: [
+    { h: "Keeping a complex site running", p: [
       "Chargeflow helps e-commerce businesses recover revenue lost to payment disputes and chargebacks.",
-      "I joined after its marketing site had gone through a long, highly iterative build with an established agency. The result was a sophisticated but increasingly fragile site: layers of custom code, interactions and functionality, and a long list of bugs and inconsistencies.",
-      "My first job was to get under the hood. I traced how the components and interactions fit together, found the sources of the issues, and systematically fixed and stabilised the site. From there my role grew into ongoing ownership of the website's development."] },
-    { h: "Pages I built and shipped", p: [
-      "I usually worked from designs by Chargeflow's design team and owned everything after the static frame: development, interaction, motion and the plumbing behind it."] },
+      "I joined after an established agency had built its marketing site over many rounds. It was sophisticated but fragile: layers of custom code and interactions, and a long list of bugs.",
+      "I started by tracing how everything fitted together, finding where the problems came from and fixing them. From there I took on the site's ongoing development and maintenance."] },
+    { h: "Pages I built", p: [
+      "The designs came from Chargeflow's design team. My part was mainly development and motion: building the pages, animating them, and connecting the forms, APIs and tracking behind them."] },
     { imgs: ["img/cf-og-prevent.webp", "img/cf-og-careers.webp", "img/cf-og-brand.webp", "img/cf-og-automation.webp", "img/cf-og-alerts.webp", "img/cf-og-demo.webp", "img/cf-og-integration.webp", "img/cf-og-security.webp", "img/cf-og-customers.webp"], cols: 3, caption: "A selection of the product, campaign and company pages" },
     { h: "My role", list: [
-      "Product and marketing pages: Careers, Pricing, Swag, campaign pages, webinar templates and a knowledge centre",
-      "Interactive experiences with JavaScript, GSAP, Lottie and Three.js, including a 3D experience on the Prevent page with a fallback",
-      "A multi-step quiz on the Automation page, UTM handling, and lead flows connected through Make and HubSpot",
-      "GA4 events, form behaviour and duplicate-submission prevention",
-      "Reverse-engineering, debugging and maintaining a live, complex production site",
-      "Responsive QA and working across design, marketing, development and operations"] },
+      "Development: product and marketing pages, including Careers, Pricing, Swag, campaign pages, webinar templates and a knowledge centre",
+      "Motion and interaction with GSAP, Lottie and Three.js, including a 3D experience on the Prevent page with a fallback",
+      "Maintenance: keeping the company's live site working, debugging it and untangling existing code",
+      "APIs and integrations: lead flows through Make and HubSpot, and a multi-step quiz on the Automation page",
+      "Tracking: GA4 events, Google Tag Manager and UTM handling",
+      "Forms that behave, with no duplicate submissions, and QA across screen sizes"] },
     { h: "Prevent", p: [
-      "One of the larger initiatives was Prevent, a product marketing experience combining detailed product storytelling with custom interactions, animation and marketing functionality. I owned the front-end implementation, interactions and animation through many iterations."] },
+      "Prevent was one of the larger projects: a product page with a detailed story, custom interactions and a lot of animation. I developed it and worked on its motion through many iterations."] },
     { video: "eW_7JDNOe84", poster: "video/cf-blackfriday-poster.jpg", caption: "Making of the Black Friday campaign page" },
     { h: "Swag page", p: ["A playful page for Chargeflow's merch: product shots that float, react and open in a lightbox."] },
     { imgs: ["img/cf-swag-glove.webp", "img/cf-swag-keychain.webp"], cols: 2 },
     { h: "The stack", p: ["JavaScript · GSAP · ScrollTrigger · Lottie · Three.js · CMS · Make · HubSpot · Google Tag Manager · GA4"] },
-    { pull: "Reverse engineering → Stabilisation → Development → Motion & interaction → Automation → Launch" },
     { h: "The outcome", p: [
-      "A website that had become hard to maintain turned into a platform that could keep evolving with the business, with me taking increasing ownership of its technical execution and ongoing development."] }
+      "A site that had become hard to maintain turned into one the company could keep building on."] }
   ]
 },
 {
@@ -103,19 +102,19 @@ window.PROJECTS = [
   link: "https://jukboxx.vercel.app/",
   meta: { role: "UX/UI designer · Web developer", scope: "Web app: channel, chart, wall", launched: "Live" },
   blocks: [
-    { p: ["Jukboxx is a social network where music lovers play music, share their opinions about it, and discover new music through people and influencers instead of algorithms."] },
+    { p: ["Jukboxx is a place for music lovers to share music, say what they think of it, and discover something new through people instead of algorithms. It has three parts: the channel, the chart and the wall."] },
     { h: "Jukboxx Channel", p: [
       "There used to be a mainstream: songs everyone heard, talked about and argued over. Today it feels like each of us lives in a musical world of our own, shaped by an algorithm. What's missing is a place to meet as a community and watch music videos and recommendations together.",
       "Jukboxx Channel is that place: one shared screen that plays music videos recommended by people, not by a feed. Each video carries who recommended it and the short notes they left, which pop up over the video while it plays. Likes feed a community chart, and \"Surprise me\" jumps to another recommendation."] },
     { loop: "video/jukboxx-channel.mp4", poster: "video/jukboxx-channel-poster.jpg", caption: "Jukboxx Channel: videos recommended by the community, with their notes on screen, then the Recommend form." },
     { h: "How recommending works", list: [
       "Tap + Recommend and paste a YouTube link. A preview of the video appears right away.",
+      "Write what you think of it. Your words appear over the video while others watch.",
       "Add your Instagram name, or invent one if you'd rather stay incognito.",
-      "Write a few short comments. They appear over the video, one after another, while others watch.",
-      "Send it, and your pick joins the channel for everyone."] },
+      "Send it. Once it's approved, your pick joins the channel for everyone."] },
     { imgs: ["img/jukboxx-app.webp"], cols: 1 },
     { imgs: ["img/jukboxx-4.webp", "img/jukboxx-3.webp", "img/jukboxx-2.webp"], cols: 3 },
-    { h: "The vision", p: [
+    { h: "Where it came from", p: [
       "I've loved music since I was a kid in the 90s and lived through every way of listening: CDs from Tower Records, mp3s on Napster, and now endless streaming.",
       "Against my expectations, having everything available didn't make me listen more widely. I gave in to convenience and let the algorithm choose. I think most music fans are now stuck in a bubble the algorithm builds for them. To check whether I was alone in feeling this, I ran a survey."] },
     { h: "What the survey showed", stats: [
@@ -125,13 +124,14 @@ window.PROJECTS = [
     { list: [
       "People find music through streaming, social networks and radio, but still rely on personal recommendations.",
       "More than half want to share their thoughts about music.",
-      "Focus the product on Spotify and YouTube integration."] },
+      "Most already listen on YouTube or Spotify, so that is where the product had to connect. The channel now runs on YouTube links."] },
     { h: "From a blog to a community", p: [
       "For several years, while teaching myself HTML, CSS, Sass and WordPress, I tried to start a blog where I could write about music. The first finished version went live in 2019, with wonderful illustrations by my partner Nadir Gil Harlap.",
-      "I published articles for about a year and got great responses, but it felt lonely. I wanted more people writing alongside me and the blog to become a community. That was the starting point for the Jukboxx app."] },
+      "I published articles for about a year and got great responses, but it felt lonely. I wanted more people writing alongside me and the blog to become a community. That was the starting point for Jukboxx."] },
     { imgs: ["img/jukboxx-blog-1.webp", "img/jukboxx-blog-2.webp", "img/jukboxx-blog-3.webp", "img/jukboxx-blog-4.webp", "img/jukboxx-blog-5.webp", "img/jukboxx-blog-6.webp"], cols: 3 },
-    { h: "The app", p: [
-      "A colourful interface with playable playlist links and full articles written by users. A Mix button at the top brings up a fresh set of random articles and videos recommended by the influencers you follow."] },
+    { h: "From the first design to the wall", p: [
+      "I first designed Jukboxx as a colourful board of playlists, videos and full articles written by its users, with a Mix button at the top for a fresh set of random picks.",
+      "That idea lives on today in the wall: articles, playlists and videos by people who love the music, with the same Mix button."] },
     { imgs: ["img/jukboxx-blog-7.webp", "img/jukboxx-blog-8.webp"], cols: 2 }
   ]
 },
@@ -197,36 +197,39 @@ window.PROJECTS = [
 {
   slug: "totem",
   name: "TOTEM",
-  tag: "AI-built web experience · Three.js · Claude + MCP",
-  line: "48 spirit animals, each a rotating 3D star constellation, waiting in a slowly turning ring of cards. Designed and built in conversation with AI.",
+  tag: "AI-built web experience · Three.js · Claude API",
+  line: "It began with an old book on shamanism from Berlin and a habit of drawing a spirit animal for each period of life. Now it is a ring of 48 cards, and each one opens into an animal made of stars.",
   color: "#000000", ink: "light", accent: "#f2c014",
   cover: "", cover_style: "stars",
   video: "video/totem.mp4", poster: "video/totem-poster.jpg",
   link: "https://totem-beige.vercel.app/",
-  meta: { role: "Concept, design & AI-assisted development", scope: "48 animals", launched: "2026" },
+  meta: { role: "Concept, design & AI-assisted development", scope: "48 animals · English + Hebrew", launched: "2026" },
   blocks: [
-    { h: "The spark", p: [
-      "It started at the zoo. My daughter was mesmerised by the wolves, and I was thinking about spirit animals: how cultures around the world gave meaning to the creatures around them. What if there were a place to discover your spirit animal through something more intentional than a quiz?",
-      "TOTEM became a collection of 48 spirit animals, each with its own reading, personality traits and, at its centre, a unique 3D constellation you can rotate and explore."] },
+    { h: "A book from Berlin", p: [
+      "My partner and I bought an old book on shamanism in Berlin, and it drew us in. It reminded me of the opening of The Clan of the Cave Bear, where a tribe of hunter-gatherers reaches a new place to sleep and its shaman chooses a new spirit animal for them.",
+      "So I started drawing one for myself. In every period I picked an animal at random, read what kind of character I got, and carried it with me. Somehow it gave me an emotional and spiritual frame for whatever I was going through at the time. There is something deep in that."] },
+    { h: "When the book stopped surprising me", p: [
+      "Over time I got to know the book too well. I knew where each animal was and where it sat in the list, so I could no longer really pick at random.",
+      "I began to think about making an index of my own, and a game that would give me the randomness back. That is how TOTEM was born: 48 spirit animals, each with its own reading, its own character and its own constellation."] },
     { h: "Let your animal find you", p: [
       "The home page is a ring of 48 face-down cards, slowly turning around a ray of light under a moving night sky. Touch a card, or let the star choose for you.",
       "The ring drifts apart, the chosen card comes forward and turns over, and your animal appears as a live 3D constellation. Then the card opens into the animal's own page."] },
-    { imgs: ["img/totem-ring.webp"], cols: 1, caption: "The new home page: the letters and corner stars light up on the card you point at" },
+    { imgs: ["img/totem-ring.webp"], cols: 1, caption: "The home page: the letters and corner stars light up on the card you point at" },
     { imgs: ["img/totem-mobile-ring.webp", "img/totem-mobile-card.webp", "img/totem-mobile-page.webp"], cols: 3, caption: "On a phone the cards form two rings that turn against each other" },
     { h: "48 constellations", p: ["Every animal is a hand-tuned set of stars, lines and translucent surfaces, rendered live with Three.js against a night sky."] },
     { imgs: ["img/totem-wolf.webp", "img/totem-eagle.webp", "img/totem-bear.webp", "img/totem-peacock.webp", "img/totem-butterfly.webp", "img/totem-cheetah.webp"], cols: 3, caption: "Wolf, eagle, bear, peacock, butterfly and cheetah" },
     { h: "Ask your totem", p: [
-      "Every animal page has a question field. Claude answers in that animal's voice, drawing on its meaning in TOTEM and replying in the language you asked in."] },
+      "Every animal page has a question field. Claude answers in that animal's voice, drawing on its meaning in TOTEM and replying in the language you asked in. Each time you visit, the animal also greets you with a new invitation to ask."] },
     { imgs: ["img/totem-ask.webp"], cols: 1 },
-    { h: "The stack: from a CMS to a static site", p: [
-      "The first version ran on a CMS that held the animal data: names, traits, meanings, compatibility. Today TOTEM is a fast static site, with one small serverless function that passes questions to Claude. Custom Three.js code powers the 3D viewer on each animal's page. 48 animals meant 48 unique star models, each needing coordinates for stars, connecting lines and mesh surfaces."] },
-    { pull: "AI didn't just help me code faster. It collapsed the distance between having an idea and seeing it live on the page." },
-    { h: "AI as a creative partner", p: [
-      "I built TOTEM with Claude connected to the project through MCP, so it could read and change it directly: create pages, edit styles, fill CMS items and write custom code, all through conversation. Structuring the CMS collection, which would normally take an hour of manual setup, happened in a single turn."] },
-    { h: "The bug that nearly broke everything", p: [
-      "Halfway through, every constellation stopped rendering. No console errors, just blank canvases. The cause turned out to be the CMS's rich-text editor silently encoding arrow functions. The fix meant rewriting the functions across every model, and that refactor ran across all the CMS items in one session."] },
-    { h: "A new workflow", p: [
-      "The traditional loop is think, plan, open tools, execute, review, iterate. Here it became think, describe, review. It's not magic, and it doesn't replace creativity. It's a collaborator that never gets tired, remembers every detail, and turns rough ideas into working code while you're still explaining them."] }
+    { pull: "I knew where every animal was. I needed a game that could surprise me again." },
+    { h: "It grew up alongside AI", p: [
+      "TOTEM was built over the same period in which AI tools kept changing, and each version of it was made in a different way."] },
+    { list: [
+      "Copy and paste. I learned to work with Three.js through conversations with an AI chat, copying code from the chat into the site and back again.",
+      "Claude inside the site builder. Through MCP, Claude could work directly on the site in the visual builder I was using, without me carrying code back and forth.",
+      "Code. I migrated the whole site out of the builder and into code, and carried on building it with Claude.",
+      "The Claude API. The newest layer is the conversation itself: AI is no longer only how TOTEM is made, it is also the voice of the animals."] },
+    { h: "The stack", p: ["HTML · CSS · JavaScript · Three.js · Claude API · Vercel"] }
   ]
 },
 {
@@ -285,7 +288,7 @@ window.PROJECTS = [
   meta: { role: "Team lead · Branding & marketing", scope: "Brand kit", launched: "2018" },
   blocks: [
     { h: "Where it started", p: [
-      "Swipe is an engineering startup in solar energy. When I joined, it went by the generic abbreviation AFR and had no visual language at all."] },
+      "When I joined this solar-energy engineering startup, it went by the generic abbreviation AFR and had no visual language at all."] },
     { imgs: ["img/swipe-before.webp"], cols: 1, caption: "Before" },
     { p: [
       "A team of engineers didn't see why design and visibility mattered, until raising money got hard. Together with business consultant Yaron Sagi, I rebuilt how the company presented itself."] },
