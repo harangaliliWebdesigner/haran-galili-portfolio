@@ -307,22 +307,28 @@ window.PROJECTS = [
   tag: "Branding · Packaging · Labels",
   line: "From a label the founder tried to make in Canva to a packaging system for six jars.",
   color: "#b5d092", ink: "dark", accent: "#384e34",
-  cover: "img/bbb-jars.webp", coverAlt: "Six Better Body Butter jars, two stacked on four, in rose, cream, sand and green",
+  cover: "img/bbb-jars.webp", video: "video/better-body.mp4", poster: "video/better-body-poster.jpg", coverAlt: "Six Better Body Butter jars, two stacked on four, in rose, cream, sand and green",
   meta: { role: "Brand & packaging designer", scope: "Six labels, one system", launched: "2026" },
   blocks: [
     { h: "It started in Canva", p: [
       "The founder of Better Body Butter came to me with a label he had tried to design himself in Canva.",
       "I could have tidied up his file. Instead I took him through a deeper creative process, and kept it quick, the way AI now makes possible."] },
+    { imgs: ["img/bbb-start.webp"], alt: ["The starting label: bright pink with white type, a repeating Grip stripe, three round badges and a Hebrew slogan"], cols: 1, caption: "The label he came with" },
     { h: "Questions first", p: [
       "I wrote a questionnaire for him and did a deep round of research of my own before designing anything.",
-      "One idea shaped everything that followed: this is a professional tool, not a lifestyle cosmetic. It is a massage butter in two textures. Grip gives control for precise work, Glide gives long, flowing strokes. The two had to look like one family."] },
+      "One idea shaped everything that followed: this is a professional tool, not a lifestyle cosmetic. It is a massage butter in two textures. Grip gives control for precise work, Glide gives long, flowing strokes. The two had to look like one family.",
+      "Next to the answers I built a wall of references: packaging, colour and type that felt close to where this could go."] },
+    { imgs: ["img/bbb-refs.webp"], alt: ["Reference wall of eleven pictures: boxes, bottles, tubes and colour swatches by other brands"], cols: 1, caption: "Part of my reference wall. All work shown here is by other brands and studios" },
     { h: "Four directions", p: [
       "I fed everything we had learned into Claude and used it to try out design languages I liked. Each direction carried the same product and the same information, so we could compare the character of each one and not just the colours."] },
     { imgs: ["img/bbb-dir-1.webp", "img/bbb-dir-2.webp", "img/bbb-dir-3.webp", "img/bbb-dir-4.webp"], alt: ["First direction: bright blocks of lime, orange, purple and blue with heavy type", "Second direction: green and terracotta blocks with a stacked name and a white details panel", "Third direction: neon green on near-black, with outlined letters", "Fourth direction: quiet cream labels with a thin green or blue stripe"], cols: 2, caption: "Playful and bold, editorial colour block, dark and sporty, quiet and natural" },
     { h: "Back and forth", p: [
-      "After a few rounds together we settled on the direction that was most right for him and worked best: the editorial colour block. A big stacked name, a narrow stripe for the series and a calm panel for the details.",
-      "The layout held from early on. Colour took longer. We moved from purples and near-blacks to softer, earthier tones."] },
+      "The first feedback changed the task. None of the four directions said which scent was in the jar, and that had to be on the front and lead the colour.",
+      "So the editorial colour block became the base: a big stacked name, a narrow stripe for the series, a calm panel for the details, and now a formula name with colours of its own. The softer, earthier palette came from the quiet cream direction. Two directions became one."] },
     { imgs: ["img/bbb-round-1.webp", "img/bbb-round-2.webp", "img/bbb-round-3.webp"], alt: ["First colour round: purple, near-black green and dark brown", "Second colour round: sage, dark green and brown with warmer stripes", "Third colour round: rose, green and peach"], cols: 3, caption: "Same layout, three rounds of colour" },
+    { h: "Finding the green", p: [
+      "The light green for Restore took a few tries. It started as a mint, went through an olive lime and a greyer sage, and landed on a fresh green that sits well beside the rose and the sand."] },
+    { imgs: ["img/bbb-greens.webp"], alt: ["Four Restore Grip fronts: mint, olive lime, grey sage and the final fresh green"], cols: 1, caption: "Mint, olive lime, sage, and the final green" },
     { pull: "Same layout, same type, same hierarchy. Only the colour changes." },
     { h: "One system, six jars", p: [
       "There are three formulas: Bloom, with lavender and geranium. Restore, with peppermint and eucalyptus. Bare, with no scent at all. Each one comes in Glide and in Grip.",
@@ -330,8 +336,12 @@ window.PROJECTS = [
     { imgs: ["img/bbb-jars-bloom.webp", "img/bbb-jars-restore.webp", "img/bbb-jars-bare.webp"], alt: ["Two Bloom jars, Glide in rose and Grip in cream", "Two Restore jars, Glide in deep green and Grip in fresh green", "Two Bare jars, Glide in sand and Grip in cream"], cols: 3, caption: "Bloom, Restore and Bare (3D renders of the final labels)" },
     { imgs: ["img/bbb-label-bloom-glide.webp", "img/bbb-label-bloom-grip.webp", "img/bbb-label-restore-glide.webp", "img/bbb-label-restore-grip.webp", "img/bbb-label-bare-glide.webp", "img/bbb-label-bare-grip.webp"], alt: ["Bloom Glide label: rose front with cream type, details panel with a lavender drawing", "Bloom Grip label: cream front with terracotta type and a rose stripe", "Restore Glide label: deep green front with light green type", "Restore Grip label: light green front with deep green type", "Bare Glide label: sand front with cream type and a calendula drawing", "Bare Grip label: cream front with sand type and a sand stripe"], cols: 2, caption: "The six wrap-around labels: Glide first, then Grip" },
     { palette: [["#c27171", "Rose: Bloom"], ["#384e34", "Deep green: Restore"], ["#b5d092", "Fresh green: Restore"], ["#c4b58f", "Sand: Bare"], ["#fbf8f3", "Cream: the shared base"]] },
-    { h: "A plant for each formula", p: ["One small engraving-style plant sits on the information panel, a different one for each formula."] },
-    { imgs: ["img/bbb-plant-lavender.webp", "img/bbb-plant-marjoram.webp", "img/bbb-plant-calendula.webp"], alt: ["Engraving-style drawing of lavender", "Engraving-style drawing of marjoram", "Engraving-style drawing of calendula"], cols: 3, caption: "The plants on Bloom, Restore and Bare" },
+    { h: "A plant for each formula", p: ["One small engraving-style plant sits on the information panel, a different one for each formula.",
+      "The drawings followed the recipe. Restore started with a mango branch and ended with mint, and Bare got its calendula late in the process."] },
+    { imgs: ["img/bbb-plant-lavender.webp", "img/bbb-plant-marjoram.webp", "img/bbb-plant-calendula.webp"], alt: ["Engraving-style drawing of lavender", "Engraving-style drawing of mint", "Engraving-style drawing of calendula"], cols: 3, caption: "Lavender for Bloom, mint for Restore, calendula for Bare" },
+    { h: "One lid for all", p: ["I tried carrying the colours and the plants up onto the lid. In the end it went quiet: one cream lid with the logo, shared by all six jars, so the label does the talking."] },
+    { imgs: ["img/bbb-lids.webp"], alt: ["Three round lid studies in rose and cream with a pale lavender shape"], cols: 1, caption: "Lid studies that didn't make it" },
+    { imgs: ["img/bbb-jars.webp"], alt: ["Six Better Body Butter jars, two stacked on four, in rose, cream, sand and green"], cols: 1, caption: "The whole family (3D render)" },
     { h: "What I did", list: [
       "Questionnaire and research",
       "Four design directions, explored with Claude",
