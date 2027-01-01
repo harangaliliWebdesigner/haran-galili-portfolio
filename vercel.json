@@ -2,7 +2,9 @@
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "trailingSlash": true,
   "redirects": [
+    { "source": "/en/", "destination": "/", "permanent": false },
+    { "source": "/en/:path*/", "destination": "/:path*/", "permanent": false },
     { "source": "/en/:path*", "destination": "/:path*", "permanent": false },
-    { "source": "/work/:path*", "destination": "/he/work/:path*", "permanent": false }
+    { "source": "/work/", "destination": "/he/work/", "permanent": false }
   ]
 }
