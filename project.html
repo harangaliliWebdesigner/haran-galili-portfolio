@@ -101,7 +101,7 @@
   const P = window.PROJECTS, esc = window.esc, $ = id => document.getElementById(id);
 
   const block = (b, p) => {
-    if (b.imgs) return `<figure class="gal rv" style="--n:${b.cols || b.imgs.length}" >${b.imgs.map(u => `<div class="media"><img src="${esc(u)}" alt="${esc(p.name)}" loading="lazy"></div>`).join('')}${b.caption ? `<figcaption>${esc(b.caption)}</figcaption>` : ''}</figure>`;
+    if (b.imgs) return `<figure class="gal rv" style="--n:${b.cols || b.imgs.length}" >${b.imgs.map((u, i) => `<div class="media"><img src="${esc(u)}" alt="${esc(b.alt?.[i] || p.name)}" loading="lazy"></div>`).join('')}${b.caption ? `<figcaption>${esc(b.caption)}</figcaption>` : ''}</figure>`;
     if (b.loop) return `<figure class="gal rv" style="--n:1"><div class="media"><video src="${esc(b.loop)}" poster="${esc(b.poster || '')}" muted loop playsinline preload="metadata" data-loop aria-label="${esc(p.name)} site walkthrough"></video></div>${b.caption ? `<figcaption>${esc(b.caption)}</figcaption>` : ''}</figure>`;
     if (b.video) return `<div class="rv">${window.video(b.video, b.poster || '', b.caption)}</div>`;
     if (b.pull) return `<p class="pull rv">${esc(b.pull)}</p>`;
